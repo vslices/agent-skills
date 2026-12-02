@@ -166,6 +166,39 @@ class ContextTests(unittest.TestCase):
         data=json.loads(output)['value'];self.assertNotIn('questions',data)
         out=subprocess.check_output([sys.executable,str(HERE/'context.py'),'tree',str(self.path)],text=True)
         self.assertEqual(json.loads(out)[0]['questions'][0]['id'],'Q1')
+    def test_previous_revision_rejects_disallowed_state_jump(self):
+        self.setup_question()
+        self.mutate(op_transition('A1','Rejected'))
+        old=copy.deepcopy(self.data)
+        changed=copy.deepcopy(old)
+        changed['revision']+=1
+        changed['previousRevision']=old['revision']
+        a=changed['topics'][0]['questions'][0]['answers'][0]
+        a['history'].append({'field':'state','before':'Rejected','actor':'user',
+                             'reason':'forged transition','approval':APPROVED['approval']})
+        a['state']='Answered'
+        changed['topics'][0]['questions'][0]['currentAnswerId']='A1'
+        changed['events'].append({'id':'forged','revision':changed['revision'],
+            'type':'transition-answer','targetIds':['A1'],'metadata':APPROVED,'before':{}})
+        with self.assertRaisesRegex(ContextError,'prohibited answer transition'):
+            validate(changed,old)
+    def test_unchanged_orientation_edit_does_not_revoke_confirmation(self):
+        self.mutate(op_transition('ori','Confirmed'))
+        unchanged=self.data['orientation']['text']
+        self.mutate({'op':'edit','id':'ori','changes':{'text':unchanged},'metadata':AGENT})
+        self.assertTrue(self.data['orientation']['confirmed'])
+        self.assertEqual(self.data['activity']['phase'],'exploring')
+    def test_summary_citation_rewrite_requires_preserved_history(self):
+        self.setup_question()
+        old=copy.deepcopy(self.data)
+        changed=copy.deepcopy(old)
+        changed['revision']+=1
+        changed['previousRevision']=old['revision']
+        changed['topics'][0]['summary']['citations']=['A1']
+        changed['events'].append({'id':'fake-summary','revision':changed['revision'],
+            'type':'edit-summary','targetIds':['T1-summary'],'metadata':APPROVED,'before':{}})
+        with self.assertRaisesRegex(ContextError,'prior citations'):
+            validate(changed,old)
     def test_disallowed_terminal_transition(self):
         self.setup_question();self.mutate(op_transition('A1','Rejected'))
         with self.assertRaises(ContextError):self.mutate(op_transition('A1','Answered'))
