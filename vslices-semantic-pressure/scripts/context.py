@@ -103,7 +103,7 @@ def apply_one(data, operation):
                 k, c, *_ = item(data, dep)
                 if k != 'consequence' or c['state'] != 'Approved':
                     raise ContextError(f'consequence not approved: {dep}')
-        if kind == 'orientation' and obj['confirmed']:
+        if kind == 'orientation' and obj['confirmed'] and patch.get('text', obj['text']) != obj['text']:
             # New orientation requires re-confirmation, never silently carry approval.
             change(obj, 'confirmed', False, meta)
             data['activity']['phase'] = 'awaitingOrientation'
