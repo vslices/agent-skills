@@ -30,7 +30,7 @@ def convert(old):
             questions.append({'id':q['id'],'text':q['text'],'history':[],
                               'currentAnswerId':None,'answers':answers})
         return {'id':t['id'],'title':t['title'],
-            'summary':{'id':t['id']+'-summary', 'text':t.get('summary',{}).get('text',''),
+            'summary':{'id':t['id']+'-summary', 'text':'[Resumen histórico reconstruido; ratificación pendiente] '+t.get('summary',{}).get('text',''),
                        'citations':t.get('summary',{}).get('citations',[]), 'history':[]},
             'questions':questions,'subtopics':[topic(x) for x in t.get('subtopics',[])]}
     new={'schemaVersion':'1.0.0','id':ident,'contextId':ident,
