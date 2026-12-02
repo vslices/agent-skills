@@ -191,17 +191,52 @@ def validate(context, previous=None):
         require(context['revision'] == previous['revision'] + 1, 'revision must increment once')
         require(context['previousRevision'] == previous['revision'], 'previousRevision must match old revision')
         old = visit(previous)
+        require(context['events'][:len(previous['events'])] == previous['events'],
+                'existing events must remain an unchanged prefix')
+        recent_events = context['events'][len(previous['events']):]
+        require(all(e['revision'] == context['revision'] for e in recent_events),
+                'new events must belong to the current revision')
         require(all(k in index for k in old), 'previous elements may not be deleted')
         for ident, (kind, obj, _p, _t) in old.items():
             now = index[ident][1]
             require(index[ident][0] == kind, f'{ident}: changed kind')
             if kind == 'event':
                 require(obj == now, f'{ident}: existing event modified')
+            if kind == 'answer' and obj['state'] != now['state']:
+                require(now['state'] in TRANSITIONS[obj['state']],
+                        f'{ident}: prohibited answer transition {obj["state"]} -> {now["state"]}')
+                approvals = [e.get('metadata', {}).get('approval') for e in recent_events
+                             if ident in e.get('targetIds', []) and e['type'] == 'transition-answer']
+                require(any(isinstance(a, dict) and nonempty(a.get('by'))
+                            and nonempty(a.get('reference')) for a in approvals),
+                        f'{ident}: answer transition lacks decision evidence')
+            if kind == 'consequence' and obj['state'] != now['state']:
+                require(obj['state'] == 'Pending' and now['state'] in ('Approved', 'Rejected'),
+                        f'{ident}: prohibited consequence transition')
+                require(any(e['type'] == 'transition-consequence' and ident in e['targetIds']
+                            and isinstance(e.get('metadata', {}).get('approval'), dict)
+                            for e in recent_events), f'{ident}: consequence transition lacks decision evidence')
+            if kind == 'orientation' and obj['confirmed'] != now['confirmed']:
+                require(any(e['type'] in ('transition-orientation', 'edit-orientation')
+                            and ident in e['targetIds'] for e in recent_events),
+                        f'{ident}: orientation confirmation change unrecorded')
+            if kind == 'activity' and obj['phase'] != now['phase']:
+                allowed_activity = {
+                    'exploring': {'awaitingApproval', 'closureProposed', 'awaitingOrientation'},
+                    'awaitingApproval': {'exploring', 'closureProposed', 'awaitingOrientation'},
+                    'closureProposed': {'exploring', 'closed', 'awaitingOrientation'},
+                    'awaitingOrientation': {'exploring'},
+                }
+                require(now['phase'] in allowed_activity.get(obj['phase'], set()),
+                        f'{ident}: prohibited activity phase transition')
+                require(any(e['type'] in ('transition-activity', 'transition-orientation',
+                                         'edit-orientation') for e in recent_events),
+                        f'{ident}: activity transition unrecorded')
             if kind in ('answer', 'question', 'summary', 'orientation'):
                 prior_hist = obj.get('history', [])
                 new_hist = now.get('history', [])
                 require(new_hist[:len(prior_hist)] == prior_hist, f'{ident}: history rewritten')
-                for field in ('text', 'state', 'effect', 'confirmed'):
+                for field in ('text', 'state', 'effect', 'confirmed', 'citations'):
                     if field in obj and obj[field] != now.get(field):
                         require(any(e.get('field') == field and e.get('before') == obj[field]
                                     for e in new_hist[len(prior_hist):]),
