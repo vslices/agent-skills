@@ -1,0 +1,6 @@
+interface:
+  display_name: "VSlices Docs Standard"
+  short_description: "Preserva continuidades mediante Paths, Documents, Nexus, relaciones y conocimiento faltante."
+  default_prompt: "Quiero preservar una continuidad usando VSlices Docs Standard."
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg

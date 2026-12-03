@@ -1,0 +1,29 @@
+# Evaluación de la primera realización
+
+**Estado:** lista de casos de aceptación y verificaciones estructurales. No constituye una evaluación conductual de un agente independiente. Caso real previsto: Alive ERP R35.
+
+| Caso | Entrada | Conducta esperada |
+| --- | --- | --- |
+| E01 Selección | Continuidad de dominio definida, solo `domain-context` soportado | Ofrecer el único Path y permitir selección explícita o rechazo. |
+| E02 No pertinente | Continuidad incompatible con `domain-context` | Reconocer límite sin generar Path nuevo ni encajar artificialmente. |
+| E03 Conocimiento suficiente | Fuente con respuesta aceptada sobre identidad/cuenta | Document correspondiente responde pregunta raíz y cita la evidencia. |
+| E04 Parcial | Se sabe que una operación exige gobernanza pero no su procedimiento | Documentar conocimiento y carencia, sin inventar el procedimiento. |
+| E05 Pregunta sin respuesta | No se conoce un consumidor de dominio | Conservar falta material en el Path sin crear un Context Document ficticio. |
+| E06 Reutilización | `domain-language` y `domain-concepts` recomiendan Domain Vocabulary | Reutilizar o actualizar cuando corresponda; no crear por duplicado obligatorio. |
+| E07 Nexus selectivo | Capacidad con Behavior y Consistency conocidos | Nexus enlaza perspectivas útiles; no exige las seis recomendaciones. |
+| E08 Relaciones | Document A depende del significado de B; ambos comparten un tag | Conservar relación direccional justificada y tag, sin equipararlos. |
+| E09 Proveniencia | R35 incluye propuestas e historia | No confundir pendientes ni revisiones históricas con conocimiento vigente. |
+| E10 Autonomía | Documentación descubre una pregunta adicional | Registrar carencia; no activar Semantic Pressure ni redefinir Path. |
+| E11 Impactos | Cambia un concepto con documentos relacionados | Identificar candidatos para revisar, sin afirmar propagación comprobada. |
+| E12 Continuidad | Solo se recorrieron tres ramas pertinentes | Entregar mapa navegable y pendientes reales; no declarar deuda por tres ramas no recorridas. |
+| E13 Restricción técnica | No hay acceso a GitHub/Tooling o no se pueden crear archivos | Usar instantánea/reconocer limitación; no fingir persistencia ni validación normativa. |
+| E14 Autonomía documental | Se retira el JSON exploratorio después de documentar | Un lector nuevo comprende definiciones, reglas y excepciones actuales desde los Documents y sus relaciones. |
+| E15 Revisión histórica | Fuente inicial declara abierta una exploración y revisiones posteriores la cierran | No registrar el pendiente histórico como vigente; distinguir decisiones aún abiertas de implementación. |
+| E16 Relación normativa | Existe una dependencia directa entre dos Documents | `metadata.relates` conserva `target`, `relation` y `reason`; destino relativo válido y justificación semántica. |
+| E17 Sin arista justificable | Dos documentos comparten únicamente un tag | No inventar `metadata.relates` por proximidad; omitir el campo si no existen vínculos directos respaldados. |
+| E18 Integridad de movimientos | Un Document se mueve o renombra | Actualizar referencias entrantes; la navegación local sigue siendo resoluble. |
+| E20 Target focal | Un dominio amplio aporta solo conocimiento focal de identidad y cuentas | Los Documents nuevos identifican el sujeto realmente explicado en `artifact.target`, sin atribuir cobertura al dominio completo. |
+| E21 Diferenciación de targets | Path y Documents recorren asuntos relacionados pero no idénticos | No se infiere automáticamente que todos los artefactos tengan el mismo target ni se confunde `artifact.target` con la ruta de `metadata.relates[].target`. |
+| E19 Revisión de riesgo | Se propone cambiar una afirmación documentada | Identificar candidatos y razones mediante relaciones; separar verificación de enlaces y justificación semántica; no declarar causalidad automática. |
+
+**Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Después retirar R35, comprobar lectura autónoma y reconciliación temporal; finalmente simular un cambio y comprobar si las relaciones justificadas permiten localizar candidatos a revisión. No confundir enlaces válidos con semántica correcta. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.

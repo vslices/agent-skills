@@ -1,0 +1,31 @@
+# Proyección mínima de las preguntas raíz de documentos recomendados por
+# domain-context y por capability-nexus. No reemplaza las definiciones completas.
+kind: vslices-docs-standard-document-root-projection
+source: vslices/docs-standard
+version: 0.1
+
+documents:
+  - type: domain-vocabulary
+    question: ¿Cómo hablamos?
+    source: documents/domain-vocabulary.yml
+  - type: consistency
+    question: ¿Qué debe mantenerse coherente?
+    source: documents/consistency-document.yml
+  - type: behavior
+    question: ¿Qué debe ocurrir?
+    source: documents/behavior-document.yml
+  - type: context
+    question: ¿Dónde existe?
+    source: documents/context-document.yml
+  - type: decision-record
+    question: ¿Qué se decidió?
+    source: documents/decision-record.yml
+  - type: scope
+    question: ¿Hasta dónde llega?
+    source: documents/scope-document.yml
+  - type: structure
+    question: ¿Cómo se organiza?
+    source: documents/structure-document.yml
+  - type: viability
+    question: ¿Es viable?
+    source: documents/viability-document.yml

@@ -19,7 +19,7 @@ La responsabilidad de **definir o cambiar** la arquitectura sigue en sus respons
 
 ## Conocimiento incremental y continuidad documental
 
-[Semantic Pressure](vslices-semantic-pressure/SKILL.md) y [Docs Standard](https://github.com/vslices/agent-skills/pull/5) son **capacidades atómicas** con responsabilidades diferentes y complementarias:
+[Semantic Pressure](vslices-semantic-pressure/SKILL.md) y [Docs Standard](vslices-docs-standard/SKILL.md) son **capacidades atómicas** con responsabilidades diferentes y complementarias:
 
 - **Semantic Pressure desarrolla conocimiento** mediante exploración orientada. Su contexto incremental conserva preguntas, alternativas, determinaciones, revisiones, razones y procedencia, incluida la atribución a quienes sostienen o aprueban afirmaciones. Una posición revisada no elimina el conocimiento histórico de que se sostuvo ni el motivo de su revisión.
 - **Docs Standard conserva el conocimiento documental vigente** mediante Documents, Nexus, Continuity Paths y relaciones semánticas. Esa representación es la **fuente primaria de consulta del conocimiento actual para agentes y personas**: debe ser comprensible sin reconstruir íntegramente la exploración que la alimentó.
@@ -51,6 +51,12 @@ Los contratos específicos de un repositorio conservan sus responsabilidades con
 ## Registro de cambios
 
 Las mejoras de las Skills y su justificación se registran en [notas/](notas/README.md). Cada nota describe ubicación, motivo, mecanismo de resolución y riesgos reducidos y aumentados; no debe confundir una propuesta con una validación ejecutada.
+
+## Skill de continuidad documental (primera realización)
+
+- [`vslices-docs-standard`](vslices-docs-standard/SKILL.md) conserva conocimiento y carencias desde una continuidad seleccionada explícitamente. La v1 soporta `domain-context`, incorpora la definición del recorrido y de Capability Nexus, y utiliza solo las preguntas base de ocho Documents recomendados.
+- Las recomendaciones de Documents/Nexus son opcionales. Los tags agrupan temas; las relaciones directas expresan vínculos justificados entre artefactos para facilitar futuras revisiones de impacto. Su convención Markdown es provisional, no un nuevo contrato normativo de Tooling.
+- Es una capacidad independiente de Semantic Pressure. La generación autónoma de nuevos Continuity Paths se ha diferido al [issue #4](https://github.com/vslices/agent-skills/issues/4). La evaluación con agentes reales continúa pendiente.
 
 ## Estado
 
