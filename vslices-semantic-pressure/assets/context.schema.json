@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vslices/agent-skills/vslices-semantic-pressure/assets/context.schema.json",
+  "title": "VSlices Semantic Pressure incrementable context v1",
+  "type": "object",
+  "required": ["schemaVersion", "id", "contextId", "revision", "previousRevision", "activity", "orientation", "topics", "pendingConsequences", "events", "sources"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"$ref": "#/$defs/id"},
+    "contextId": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 0},
+    "previousRevision": {"type": ["integer", "null"], "minimum": 0},
+    "activity": {"$ref": "#/$defs/activity"},
+    "orientation": {"$ref": "#/$defs/orientation"},
+    "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}},
+    "pendingConsequences": {"type": "array", "items": {"$ref": "#/$defs/consequence"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "string": {"type": "string", "minLength": 1},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "history": {"type": "array", "items": {"type": "object", "required": ["field", "before", "reason", "actor"], "properties": {"field": {"type": "string"}, "before": {}, "reason": {"type": "string"}, "actor": {"type": "string"}, "approval": {"type": ["object", "null"]}}, "additionalProperties": false}},
+    "activity": {"type": "object", "required": ["id", "phase"], "properties": {"id": {"$ref": "#/$defs/id"}, "phase": {"enum": ["awaitingOrientation", "exploring", "awaitingApproval", "closureProposed", "closed"]}}, "additionalProperties": false},
+    "orientation": {"type": "object", "required": ["id", "text", "confirmed", "history"], "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/string"}, "confirmed": {"type": "boolean"}, "history": {"$ref": "#/$defs/history"}, "provenance": {"type": "string"}}, "additionalProperties": false},
+    "topic": {"type": "object", "required": ["id", "title", "summary", "questions", "subtopics"], "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/string"}, "summary": {"$ref": "#/$defs/summary"}, "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}, "subtopics": {"type": "array", "items": {"$ref": "#/$defs/topic"}}}, "additionalProperties": false},
+    "summary": {"type": "object", "required": ["id", "text", "citations", "history"], "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"type": "string"}, "citations": {"$ref": "#/$defs/ids"}, "history": {"$ref": "#/$defs/history"}}, "additionalProperties": false},
+    "question": {"type": "object", "required": ["id", "text", "history", "answers", "currentAnswerId"], "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/string"}, "history": {"$ref": "#/$defs/history"}, "answers": {"type": "array", "items": {"$ref": "#/$defs/answer"}}, "currentAnswerId": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "state": {"enum": ["InvalidQuestion", "Answered", "Partial", "IncorrectAnswer", "Incongruent", "Pending", "Unanswered"]}}, "additionalProperties": false},
+    "answer": {"type": "object", "required": ["id", "state", "effect", "text", "author", "provenance", "citations", "history"], "properties": {"id": {"$ref": "#/$defs/id"}, "state": {"enum": ["Pending", "Rejected", "Partial", "Answered", "Incongruent", "Incorrect", "Absorbed"]}, "effect": {"enum": ["answersQuestion", "invalidatesQuestion"]}, "text": {"type": "string"}, "author": {"$ref": "#/$defs/string"}, "provenance": {"$ref": "#/$defs/string"}, "citations": {"$ref": "#/$defs/ids"}, "history": {"$ref": "#/$defs/history"}, "absorbedInto": {"$ref": "#/$defs/id"}, "legacyState": {"type": "string"}, "legacyProvenance": {"type": "string"}}, "additionalProperties": false},
+    "consequence": {"type": "object", "required": ["id", "proposal", "state", "originAnswerIds", "affectedTopicIds", "dependsOn"], "properties": {"id": {"$ref": "#/$defs/id"}, "proposal": {"$ref": "#/$defs/string"}, "state": {"enum": ["Pending", "Approved", "Rejected"]}, "originAnswerIds": {"$ref": "#/$defs/ids"}, "affectedTopicIds": {"$ref": "#/$defs/ids"}, "dependsOn": {"$ref": "#/$defs/ids"}, "decision": {"type": "object"}}, "additionalProperties": false},
+    "event": {"type": "object", "required": ["id", "revision", "type", "targetIds", "metadata", "before"], "properties": {"id": {"$ref": "#/$defs/id"}, "revision": {"type": "integer", "minimum": 0}, "type": {"$ref": "#/$defs/string"}, "targetIds": {"$ref": "#/$defs/ids"}, "metadata": {"type": "object"}, "before": {"type": "object"}}, "additionalProperties": false},
+    "source": {"type": "object", "required": ["id", "uri", "role"], "properties": {"id": {"$ref": "#/$defs/id"}, "uri": {"$ref": "#/$defs/string"}, "role": {"$ref": "#/$defs/string"}}, "additionalProperties": false}
+  }
+}

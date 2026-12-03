@@ -1,0 +1,5 @@
+interface:
+  display_name: "VSlices Semantic Pressure"
+  short_description: "Exploración semántica orientada y contexto JSON incrementable"
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
