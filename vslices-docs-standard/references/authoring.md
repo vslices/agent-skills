@@ -7,6 +7,12 @@
 - Utilizar `capability-nexus.yml` para componer perspectivas sobre una capacidad solamente si tal composición contribuye a entenderla. Sus seis Documents son recomendaciones, no archivos obligatorios.
 - Un único Document puede servir a varias preguntas del Path; una pregunta puede aportar a varios documentos; múltiples instancias del mismo tipo son válidas si tienen targets distintos. No duplicar un artefacto porque una recomendación aparezca dos veces.
 
+## Primacía documental y reconciliación temporal
+
+- **Primero el estado vigente**: los Documents contienen definiciones, reglas, límites y excepciones suficientes para consultar y continuar conocimiento sin abrir el JSON de Semantic Pressure. Las referencias a esa fuente permiten auditar, no completan por sí mismas una respuesta insuficiente.
+- **Después la trayectoria**: reconstruir revisiones y decisiones posteriores antes de llamar actual a una formulación histórica. Distinguir posición anterior, evidencia o tensión, cambio y posición vigente; separar cierre de la exploración de cuestiones de implementación pendientes.
+- Si distintas fuentes discrepan sin una resolución posterior respaldada, documentar el conflicto atribuido y reconocer que la posición vigente no está determinada; no forzar consenso.
+
 ## Estados de conocimiento, sin introducir una nueva máquina normativa
 
 | Situación observada | Conservación correcta |
@@ -24,9 +30,9 @@ Una pregunta del Path puede quedar sin respuesta y seguir siendo útil. Conserva
 - **Punto de entrada del Path** (p. ej., `continuity-path.md`): continuidad y target, tipo `domain-context`, recorrido efectivamente realizado mediante IDs estables de preguntas del YAML, nodos/conexiones significativas, enlaces a Documents/Nexus, preguntas materiales pendientes, fuentes y fecha o versión si se conoce. Mantener la posibilidad de volver a recorrerlo; no convertirlo en un checklist de completitud.
 - **Document**: título/target concreto, tipo, **pregunta base de su tipo y respuesta**, fuentes/referencias; apartados libres para preservar sentido y faltantes. Si el entorno tolera front-matter, conservar al menos `artifact.kind: document` y `artifact.type` como identidad de tipo. No copiar la definición del árbol de preguntas dentro del documento.
 - **Nexus**: target de la composición, tipo `capability` y enlaces explicados a perspectivas documentales pertinentes. No copiar el contenido de sus miembros. Documentar una perspectiva ausente solo cuando esa ausencia sea material.
-- **Índice de relaciones**: puede estar distribuido en el front-matter de los Documents y Nexus, más enlaces visibles en el Path. Los enlaces relativos deben resolver realmente a los archivos generados.
+- **Relaciones directas**: registrar vínculos justificados entre Documents en `metadata.relates` conforme al contrato normativo, y enlaces legibles entre Nexus/Path y las perspectivas pertinentes sin inventar otros contratos. Los enlaces relativos deben resolver realmente a archivos generados o existentes.
 
-La materialización Markdown y la representación de relaciones son convenios de **este skill**, no afirmaciones de conformidad con una versión ejecutable de Tooling. No imponer nombres de carpetas, esquemas de DB, tipos C# ni componentes técnicos del dominio.
+Markdown es la realización de **este skill**; el contrato de `metadata.relates` sí pertenece a Docs Standard. No atribuir al Tooling actual implementación de análisis o propagación de impactos. No imponer nombres de carpetas, esquemas de DB, tipos C# ni componentes técnicos del dominio.
 
 ## Revisión de continuidad
 
@@ -36,4 +42,5 @@ La materialización Markdown y la representación de relaciones son convenios de
 4. ¿Los tags delimitan ámbitos reales y las relaciones declaran un significado específico y una razón?
 5. ¿Las decisiones, cambios de interpretación, contradicciones y cuestiones abiertas conservan procedencia?
 6. ¿Se evitaron artefactos sin responsabilidad y la repetición del conocimiento por completar listas?
-7. ¿Podría otro agente identificar **qué documentos revisar primero** ante un cambio sin que lo documentado pretenda haber demostrado el impacto?
+7. ¿Puede otro agente **comprender el dominio sin abrir las fuentes exploratorias**, y detectar regresiones temporales entre posiciones históricas y vigentes?
+8. ¿Puede otro agente identificar **qué documentos revisar primero** ante un cambio, usando relaciones explícitas y sus razones, sin que lo documentado pretenda haber demostrado el impacto?
