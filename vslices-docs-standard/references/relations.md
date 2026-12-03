@@ -39,6 +39,46 @@ El campo puede omitirse cuando **no existen relaciones directas justificadas**: 
 
 Verificar **(1)** presencia de campos y resolución de rutas y **(2)** justificación semántica de cada arista por separado. Un enlace funcional no demuestra que la relación es verdadera.
 
+## Discernimiento antes de materializar una arista
+
+**No trasladar directamente predicados entre entidades del dominio a relaciones entre documentos.** `Cuenta participa en Tenant` es una proposición del dominio; por sí sola no demuestra que `participacion.md participa-en tenancy.md`. Los Documents conservan conocimiento **sobre** esas entidades, no se convierten en ellas.
+
+Para cada relación candidata:
+
+1. **Explicar el conocimiento de origen y destino** que se conecta, sin usar únicamente los nombres de los archivos o los sujetos que describen.
+2. **Distinguir el nivel semántico:** ¿la frase describe conceptos del dominio o dependencia/contraste/derivación entre afirmaciones documentadas? Reescribir la relación al nivel documental o descartarla.
+3. **Probar la dirección y el alcance:** si cambia la afirmación concreta del documento destino, ¿qué parte del conocimiento origen merecería *examinarse*, y por qué? Si solo comparten vocabulario, usar tags o un enlace de navegación, no afirmar dependencia.
+4. **Considerar selectividad:** plantear un cambio localizado; justificar al menos un candidato material a revisión y un documento que no necesita revisión, si existe evidencia suficiente. No exigir que todo grafo sea disperso ni penalizar densidad justificada, pero rechazar conexiones completas construidas por comodidad.
+5. **Persistir solo relaciones defendibles:** elegir predicado direccional preciso, `target` existente y `reason` que explique el conocimiento conectado. Los vínculos navegacionales legítimos pueden ser más débiles que una dependencia; no etiquetarlos falsamente como dependencia o impacto.
+
+**Contraejemplo — relación entre entidades disfrazada de relación documental**
+
+```yaml
+# Incorrecto: el motivo se refiere a conceptos, no al vínculo entre Documents.
+metadata:
+  relates:
+    - target: tenancy.md
+      relation: participa-en
+      reason: La cuenta participa en un tenant
+```
+
+**Ejemplo contextual — vínculo entre conocimientos**
+
+```yaml
+# Solo si el contenido de ambos documentos realmente respalda la razón.
+metadata:
+  relates:
+    - target: tenancy.md
+      relation: depende-de
+      reason: Las reglas de participación aquí expuestas presuponen la definición de frontera y autoridad del tenant conservada en tenancy.md
+```
+
+**Contraejemplo — proximidad temática sin dependencia**
+
+Dos documentos que hablan sobre acceso pueden compartir el tag `acceso`; si sus reglas no dependen una de otra, no crear arista solo para conectar todo el grafo. Una relación `relacionado-con` solo es útil si explica una conexión **más informativa** que el tag compartido.
+
+**Límite:** imaginar un cambio hipotético permite identificar candidatos a revisión, no demostrar efectos causales ni ejecutar Documentary Reinterpretation.
+
 ## Revisión orientada a impactos
 
 Al producir o actualizar un documento:
