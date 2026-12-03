@@ -70,9 +70,47 @@ Distribuir:
 
 Evitar duplicar contratos de los repositorios de servicios/productos/composiciones. Explicar cómo consultarlos al trabajar. Incorporar scripts **solo** cuando la operación sea repetitiva/determinista y se beneficie de ejecución, no para sustituir juicio semántico.
 
+## Dos modalidades de ejecución experimental
+
+**No confundir descubrimiento de defectos con medición de mejora.** La evaluación continua utiliza dos protocolos complementarios; ambos conservan configuraciones, evidencia y límites de interpretación.
+
+### Modalidad I — Discovery Runs (explorar defectos)
+
+**Pregunta:** ¿qué está fallando, qué conocimiento falta y qué casos todavía no entendemos?
+
+- Comenzar, si existe una responsabilidad suficientemente delimitada, con una Skill pequeña y *semánticamente coherente*. No degradarla artificialmente para fabricar fallos ni imponer requisitos no justificados.
+- Usar varios agentes/escenarios que produzcan comportamientos diversos. Se puede cambiar de caso, prompt y modelo buscando nuevos límites, **registrando qué cambió**.
+- Conservar una **matriz acumulativa de clases de error** independiente de la versión: identificador, conducta esperada/observada, evidencia, severidad, propietario candidato (Skill / harness / autoridad normativa / evaluación humana), alcance y estado.
+- Medir sobre todo **hallazgos nuevos no redundantes, relevancia y costo por hallazgo**. Repeticiones confirman o delimitan un defecto, pero no equivalen a defectos nuevos.
+- Registrar resultados satisfactorios también: no convertir la ausencia de error en una declaración de calidad universal.
+
+**Campeones (jubilación experimental):** cuando una configuración aporta poco descubrimiento marginal, puede dejar de ejecutarse sistemáticamente en Discovery. Esto **no** la declara mejor ni certifica que produzca documentación correcta. Conservar salida, entorno y errores como baseline; reactivarla ante una nueva frontera o hipótesis. Conservar diversidad, no solo modelos que fallen mucho.
+
+### Modalidad II — Improvement Runs (medir evolución)
+
+**Pregunta:** ¿qué cambió realmente tras modificar la Skill y qué empeoró?
+
+- Congelar un **baseline reproducible** por versión: entrada, archivos/fuentes y sus hashes cuando correspondan, prompt, modelo/configuración, esfuerzo, herramientas, versión exacta de Skill, salida y rúbrica.
+- Repetir un conjunto controlado para comparar antes/después. Distinguir diferencias debidas a Skill de cambios de modelo, contexto, herramientas y variabilidad; con una sola corrida, atribuir causalidad con cautela.
+- Medir correcciones, defectos persistentes, regresiones, calidad del resultado, trazabilidad, capacidad de uso por un lector independiente y costo cuando sea pertinente.
+- Incorporar **controles negativos** y pruebas reservadas/no expuestas al agente autor; no entrenar únicamente sobre las frases literales de nuestra matriz.
+- Utilizar un conjunto pequeño de campeones representativos para regresiones recurrentes, reactivando otros cuando el cambio alcance su antigua falla. No gastar por defecto un run completo de cada configuración jubilada.
+
+### Separar evaluación estructural y semántica
+
+La verificación de esquema, formato, enlaces e identificadores puede automatizarse; la interpretación, la pertinencia y las afirmaciones sobre impacto exigen evidencia y, cuando corresponda, **lectura/adjudicación independiente**. Una autoevaluación del propio agente es evidencia de su razonamiento, no una prueba ciega. Las métricas estructurales no sustituyen la calidad semántica.
+
+Mantener para cada defecto la trayectoria:
+
+```text
+defecto observado → causa hipotética → intervención → resultado medido → estado revisado
+```
+
+Una corrección textual sin nueva corrida queda **implementada, no verificada**. No reescribir retrospectivamente el historial para aparentar progreso.
+
 ### 5. Evaluar activación y comportamiento
 
-Ejecutar los mismos casos **con Skill y sin Skill** en una sesión/agente de prueba, procurando no entregar las respuestas esperadas como parte de la solicitud. Revisar:
+En **Improvement Runs**, ejecutar casos controlados **con Skill y sin Skill** (cuando sea una comparación pertinente), o entre versiones exactas de la Skill, procurando no entregar las respuestas esperadas como parte de la solicitud. En **Discovery Runs**, priorizar casos que puedan revelar defectos nuevos y registrar cambios de condiciones; no presentar esas corridas heterogéneas como experimento controlado. Revisar:
 - **activación:** se usa cuando corresponde; no interrumpe tareas ajenas;
 - **exactitud:** la clasificación Service/Product/Composition o Spaces/Work/Grounding concuerda con las fuentes;
 - **aplicación:** los cambios de código/contratos respetan las fronteras;
