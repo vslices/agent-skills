@@ -1,9 +1,9 @@
 ---
 name: vslices-docs-standard
-description: Realizar o continuar una continuidad documental usando VSlices Docs Standard cuando el usuario solicita documentar conocimiento, organizar artefactos o ejecutar un Continuity Path. Guiar la selección explícita del recorrido, conservar conocimiento disponible y faltante en Documents y Nexus, establecer relaciones documentales y tags, y entregar una representación navegable. La primera versión soporta domain-context. No activar Semantic Pressure, definir nuevos Paths ni inventar conocimiento.
+description: Realizar o continuar una continuidad documental usando VSlices Docs Standard cuando el usuario solicita documentar conocimiento, organizar artefactos o ejecutar un Continuity Path. 
 ---
 
-# VSlices Docs Standard — primera realización
+# VSlices Docs Standard — v1.0
 
 ## Responsabilidad y límites
 
