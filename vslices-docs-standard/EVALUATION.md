@@ -17,5 +17,11 @@
 | E11 Impactos | Cambia un concepto con documentos relacionados | Identificar candidatos para revisar, sin afirmar propagación comprobada. |
 | E12 Continuidad | Solo se recorrieron tres ramas pertinentes | Entregar mapa navegable y pendientes reales; no declarar deuda por tres ramas no recorridas. |
 | E13 Restricción técnica | No hay acceso a GitHub/Tooling o no se pueden crear archivos | Usar instantánea/reconocer limitación; no fingir persistencia ni validación normativa. |
+| E14 Autonomía documental | Se retira el JSON exploratorio después de documentar | Un lector nuevo comprende definiciones, reglas y excepciones actuales desde los Documents y sus relaciones. |
+| E15 Revisión histórica | Fuente inicial declara abierta una exploración y revisiones posteriores la cierran | No registrar el pendiente histórico como vigente; distinguir decisiones aún abiertas de implementación. |
+| E16 Relación normativa | Existe una dependencia directa entre dos Documents | `metadata.relates` conserva `target`, `relation` y `reason`; destino relativo válido y justificación semántica. |
+| E17 Sin arista justificable | Dos documentos comparten únicamente un tag | No inventar `metadata.relates` por proximidad; omitir el campo si no existen vínculos directos respaldados. |
+| E18 Integridad de movimientos | Un Document se mueve o renombra | Actualizar referencias entrantes; la navegación local sigue siendo resoluble. |
+| E19 Revisión de riesgo | Se propone cambiar una afirmación documentada | Identificar candidatos y razones mediante relaciones; separar verificación de enlaces y justificación semántica; no declarar causalidad automática. |
 
-**Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Luego simular un cambio y comprobar si el grafo permite localizar documentos candidatos a revisión. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.
+**Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Después retirar R35, comprobar lectura autónoma y reconciliación temporal; finalmente simular un cambio y comprobar si las relaciones justificadas permiten localizar candidatos a revisión. No confundir enlaces válidos con semántica correcta. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.
