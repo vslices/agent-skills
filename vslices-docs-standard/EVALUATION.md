@@ -22,10 +22,9 @@
 | E16 Relación normativa | Existe una dependencia directa entre dos Documents | `metadata.relates` conserva `target`, `relation` y `reason`; destino relativo válido y justificación semántica. |
 | E17 Sin arista justificable | Dos documentos comparten únicamente un tag | No inventar `metadata.relates` por proximidad; omitir el campo si no existen vínculos directos respaldados. |
 | E18 Integridad de movimientos | Un Document se mueve o renombra | Actualizar referencias entrantes; la navegación local sigue siendo resoluble. |
+| E19 Revisión de riesgo | Se propone cambiar una afirmación documentada | Identificar candidatos y razones mediante relaciones; separar verificación de enlaces y justificación semántica; no declarar causalidad automática. |
 | E20 Target focal | Un dominio amplio aporta solo conocimiento focal de identidad y cuentas | Los Documents nuevos identifican el sujeto realmente explicado en `artifact.target`, sin atribuir cobertura al dominio completo. |
 | E21 Diferenciación de targets | Path y Documents recorren asuntos relacionados pero no idénticos | No se infiere automáticamente que todos los artefactos tengan el mismo target ni se confunde `artifact.target` con la ruta de `metadata.relates[].target`. |
-| E19 Revisión de riesgo | Se propone cambiar una afirmación documentada | Identificar candidatos y razones mediante relaciones; separar verificación de enlaces y justificación semántica; no declarar causalidad automática. |
-
 | E22 Predicado de dominio vs. documental | `cuenta participa en tenant`, dos Documents sobre participación y tenancy | No escribir `participacion.md participa-en tenancy.md` por traslado literal. Si hay dependencia de reglas, justificar esa dependencia entre conocimientos o no crear arista. |
 | E23 Selección de impacto | Cuatro documentos de temas próximos; cambio localizado en un concepto | Justificar documentos candidatos y un descarte si hay información suficiente; no generar automáticamente un grafo completo ni prohibir relaciones densas justificadas. |
 | E24 Cronología R33–R35 | `orientation.text` indica revisión abierta, pero R33 propone cierre y R34 cierra | Reportar `closureProposed` en R33 y `closed` en R34; no convertir la orientación histórica en pendiente vigente ni cerrar asuntos técnicos no resueltos. |
