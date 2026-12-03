@@ -32,7 +32,7 @@ La futura composición entre exploración y documentación podrá coordinar amba
 
 ## Procedimiento de construcción
 
-Consultar [procedimiento de desarrollo y evaluación](docs/skill-development-procedure.md). La prioridad es **cobertura semántica probada**, no longitud documental.
+Consultar las [instrucciones para agentes](AGENTS.md) y el [procedimiento de desarrollo y evaluación](docs/skill-development-procedure.md). Al construir Skills, separar **Discovery Runs** (encontrar defectos) de **Improvement Runs** (evaluar correcciones y regresiones con baselines controlados). Los agentes que dejan de aportar hallazgos nuevos pueden jubilarse de Discovery como **campeones**, conservando sus resultados para regresión. La prioridad es **cobertura semántica probada**, no longitud documental.
 
 ## Autoridad conceptual y enrutamiento
 
