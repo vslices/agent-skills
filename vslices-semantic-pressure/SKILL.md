@@ -1,6 +1,6 @@
 ---
 name: vslices-semantic-pressure
-description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente. Conducir preguntas materiales, distinguir propuestas de conocimiento aceptado, conservar historias y consecuencias entre temas, y entregar un JSON incrementable verificable. No activar por la mera utilidad de preguntar ni para análisis generales sin autorización; no redefinir Method ni realizar Docs Standard.
+description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente.
 ---
 
 # VSlices Semantic Pressure — realización v1.1
