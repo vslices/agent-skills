@@ -9,6 +9,10 @@
 
 La [auditoría focalizada de v1.2 (2026-12-03)](2026-12-03-third-run-v1-2.md) contrasta **seis** realizaciones adicionales contra esta matriz. Mejoras observadas: reconstrucción R33/R34/R35, fidelidad de preguntas normativas, identificadores de procedencia localizables y relaciones con predicados documentales. **DS-E04 no está cerrado**: Luna 6 aún mantiene 10/12 aristas posibles. **DS-E11, DS-E12 y DS-E15–16 no están cerrados**: faltan evaluaciones ciegas y controles reproducibles. La tabla de errores de la segunda ronda se conserva como evidencia histórica, no se reescribe retrospectivamente.
 
+## Seguimiento de cuarta ronda
+
+La [cuarta ronda de Discovery (2026-12-03)](2026-12-03-fourth-run-discovery.md) evaluó las cuatro configuraciones todavía activas. En total, **19→20 Documents y 34→24 relaciones**; sin enlaces rotos ni IDs inexistentes detectados. **DS-E04 continúa abierto:** GPT-6 Luna mantiene 10/12 aristas posibles, esta vez cubriendo los 6/6 pares documentales con 4 pares bidireccionales. **DS-E01 ofrece una regresión de trazabilidad:** GPT-5.6 Luna conserva el estado final `closed`, pero omite las transiciones precisas R33/R34. Terra 6.1 y Sol 6.2 son candidatos a jubilación de Discovery, sin declarar superioridad de modelo ni calidad certificada. Los cambios no prueban la efectividad del helper bilateral sin una traza de su uso.
+
 ## Propósito y clasificación
 
 Conservar **observación → evidencia → severidad → evolución → candidato de resolución → criterio de aceptación**, sin convertir conjeturas en fallos confirmados. Distinguir:
