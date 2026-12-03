@@ -8,7 +8,7 @@
 - Capability Nexus (instantánea local literal): https://github.com/vslices/docs-standard/blob/main/nexus/capability-nexus.yml — blob SHA observado `c6a7177e689835fa3f08b5ed443948df813e677b`.
 - Preguntas base de Documents: rutas indicadas en `documents.yml`, dentro de https://github.com/vslices/docs-standard/tree/main/documents . La proyección local solo recoge **tipo y pregunta raíz**, no el árbol documental completo.
 - Semántica de preguntas y recomendaciones de Paths: https://github.com/vslices/docs-standard/blob/main/continuity-paths/README.md . Las recomendaciones no son requisitos ni lista exhaustiva.
-- Contrato de relaciones y estado de front-matter: https://github.com/vslices/docs-standard/blob/main/documents/front-matter.md . `metadata.relates` es ahora contrato persistido para vínculos justificados entre Documents; `metadata.tags` permanece como agrupación operacional no normativa en esta realización.
+- Contrato de relaciones y estado de front-matter: https://github.com/vslices/docs-standard/blob/main/documents/front-matter.md . `artifact.target` identifica el sujeto concreto de cada nuevo Document sin exigir jerarquías o cobertura total; `metadata.relates` es contrato persistido para vínculos justificados entre Documents; `metadata.tags` permanece como agrupación operacional no normativa en esta realización.
 - Investigación candidata sobre impactos: https://github.com/the-alive-lab/vslices/blob/main/mechanisms/documentary-reinterpretation.md . Es un mecanismo candidato, no un algoritmo demostrado.
 - Evolución futura (no realizada): https://github.com/vslices/agent-skills/issues/4 — generación autónoma de Continuity Paths.
 
