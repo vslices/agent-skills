@@ -1,0 +1,3 @@
+interface:
+  display_name: "VSlices Semantic Pressure"
+  short_description: "Exploración semántica orientada y contexto JSON incrementable"
