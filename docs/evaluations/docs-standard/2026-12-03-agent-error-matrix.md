@@ -5,6 +5,10 @@
 **Skill evaluada:** Docs Standard v1.0 (8 realizaciones) y v1.1 (7 realizaciones). GPT-6.1 Sol Medium se excluyó de la segunda ronda por decisión experimental, **no por error ni superioridad demostrada**.  
 **Fuente del caso:** `alive-saas-semantic-pressure-r35` (Alive ERP), con historia R33–R35.
 
+## Seguimiento de tercera ronda
+
+La [auditoría focalizada de v1.2 (2026-12-03)](2026-12-03-third-run-v1-2.md) contrasta **seis** realizaciones adicionales contra esta matriz. Mejoras observadas: reconstrucción R33/R34/R35, fidelidad de preguntas normativas, identificadores de procedencia localizables y relaciones con predicados documentales. **DS-E04 no está cerrado**: Luna 6 aún mantiene 10/12 aristas posibles. **DS-E11, DS-E12 y DS-E15–16 no están cerrados**: faltan evaluaciones ciegas y controles reproducibles. La tabla de errores de la segunda ronda se conserva como evidencia histórica, no se reescribe retrospectivamente.
+
 ## Propósito y clasificación
 
 Conservar **observación → evidencia → severidad → evolución → candidato de resolución → criterio de aceptación**, sin convertir conjeturas en fallos confirmados. Distinguir:
