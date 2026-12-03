@@ -17,6 +17,19 @@ Las Skills deben permitir a un agente nuevo comprender **qué decisión arquitec
 
 La responsabilidad de **definir o cambiar** la arquitectura sigue en sus responsables humanos/organizacionales; una Skill ayuda a comprenderla, aplicarla, detectar tensiones y proponer revisiones, sin declarar decisiones nuevas como aprobadas.
 
+## Conocimiento incremental y continuidad documental
+
+[Semantic Pressure](vslices-semantic-pressure/SKILL.md) y [Docs Standard](https://github.com/vslices/agent-skills/pull/5) son **capacidades atómicas** con responsabilidades diferentes y complementarias:
+
+- **Semantic Pressure desarrolla conocimiento** mediante exploración orientada. Su contexto incremental conserva preguntas, alternativas, determinaciones, revisiones, razones y procedencia, incluida la atribución a quienes sostienen o aprueban afirmaciones. Una posición revisada no elimina el conocimiento histórico de que se sostuvo ni el motivo de su revisión.
+- **Docs Standard conserva el conocimiento documental vigente** mediante Documents, Nexus, Continuity Paths y relaciones semánticas. Esa representación es la **fuente primaria de consulta del conocimiento actual para agentes y personas**: debe ser comprensible sin reconstruir íntegramente la exploración que la alimentó.
+- Los resultados de Semantic Pressure son **materia prima para incrementos documentales**, no la base de lectura ordinaria del estado actual. Las fuentes y sus responsables conservan autoridad sobre los hechos y decisiones que respaldan; el hecho de documentar una interpretación no la convierte automáticamente en verdad o decisión aprobada.
+- **Semantic Pressure también puede leer Docs Standard** como conocimiento de partida para una exploración posterior. Docs Standard puede incorporar conocimiento de Semantic Pressure o de otras fuentes, sin depender de ejecutar ese skill.
+
+La distinción es entre **trayectoria acumulativa** y **estado documental revisable**. Se puede revisar una interpretación vigente sin borrar sus antecedentes: lo anterior permanece como conocimiento sobre la evolución de nuestras posiciones. «Append-only» describe aquí esa conservación semántica de la trayectoria; **no impone un mecanismo físico particular de almacenamiento** ni implica que cualquier propuesta pase automáticamente al conocimiento vigente.
+
+La futura composición entre exploración y documentación podrá coordinar ambas capacidades, pero no cambia sus responsabilidades individuales. Las relaciones entre documentos permitirán reconocer candidatos de influencia, revisión e impacto; no constituyen por sí solas prueba de causalidad ni autorizan propagaciones automáticas.
+
 ## Procedimiento de construcción
 
 Consultar [procedimiento de desarrollo y evaluación](docs/skill-development-procedure.md). La prioridad es **cobertura semántica probada**, no longitud documental.
