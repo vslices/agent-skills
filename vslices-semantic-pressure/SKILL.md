@@ -3,7 +3,7 @@ name: vslices-semantic-pressure
 description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente.
 ---
 
-# VSlices Semantic Pressure — realización v1.1
+# VSlices Semantic Pressure — v1.1
 
 ## Autoridad y comienzo
 
