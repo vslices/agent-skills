@@ -39,6 +39,12 @@ Los contratos específicos de un repositorio conservan sus responsabilidades con
 
 Las mejoras de las Skills y su justificación se registran en [notas/](notas/README.md). Cada nota describe ubicación, motivo, mecanismo de resolución y riesgos reducidos y aumentados; no debe confundir una propuesta con una validación ejecutada.
 
+## Skill de continuidad documental (primera realización)
+
+- [`vslices-docs-standard`](vslices-docs-standard/SKILL.md) conserva conocimiento y carencias desde una continuidad seleccionada explícitamente. La v1 soporta `domain-context`, incorpora la definición del recorrido y de Capability Nexus, y utiliza solo las preguntas base de ocho Documents recomendados.
+- Las recomendaciones de Documents/Nexus son opcionales. Los tags agrupan temas; las relaciones directas expresan vínculos justificados entre artefactos para facilitar futuras revisiones de impacto. Su convención Markdown es provisional, no un nuevo contrato normativo de Tooling.
+- Es una capacidad independiente de Semantic Pressure. La generación autónoma de nuevos Continuity Paths se ha diferido al [issue #4](https://github.com/vslices/agent-skills/issues/4). La evaluación con agentes reales continúa pendiente.
+
 ## Estado
 
 **30-10-2026:** primeros borradores de ambas Skills publicados con referencias y casos de evaluación. **No instaladas ni evaluadas todavía con agentes reales**. Spaces, Work y Grounding pertenecen conceptualmente a VSlices Framework; Language Specification articula su expresión en el lenguaje sin asumir ownership. No adoptar como norma definitiva los nombres de las dimensiones sin contrastarlos con el vocabulario canónico.
