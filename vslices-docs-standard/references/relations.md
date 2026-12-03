@@ -79,6 +79,18 @@ Dos documentos que hablan sobre acceso pueden compartir el tag `acceso`; si sus 
 
 **Límite:** imaginar un cambio hipotético permite identificar candidatos a revisión, no demostrar efectos causales ni ejecutar Documentary Reinterpretation.
 
+## Autoría asistida de vínculos dirigidos
+
+Para vincular A (emisor) con B (receptor) se puede utilizar el [script auxiliar](../scripts/README.md). Se inspira en el ciclo **discovery → update → discovery** de VSlices CLI, pero **no es** un comando oficial de Tooling. Este procedimiento se aplica únicamente a Documents en Markdown con el contrato `metadata.relates`.
+
+- A → B requiere su propio predicado y `reason` que fundamente el significado documental.
+- B → A es **opcional**: su predicado y razón son una afirmación **distinta** que debe justificarse independientemente. No deducir el inverso del predicado A → B por diccionario, por proximidad ni por orden espacial.
+- Materializar las dos direcciones en una invocación es una comodidad transaccional, **no** una regla de simetría del estándar.
+- El script verifica estructura y rutas y muestra un dry-run antes de aplicar; el agente sigue siendo responsable de examinar la evidencia y la pertinencia de las relaciones.
+- Una relación bidireccional escrita no prueba causalidad ni mejora automáticamente la selectividad: utilizar los tests de impacto para decidir su utilidad.
+
+Por ejemplo, `participa-en` y `contiene` pueden ser predicados **si** describen efectivamente la conexión entre los conocimientos documentados. El script no puede convertir automáticamente `cuenta participa en tenant` en `participacion.md participa-en tenancy.md`.
+
 ## Revisión orientada a impactos
 
 Al producir o actualizar un documento:
