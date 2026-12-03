@@ -9,9 +9,9 @@ La documentación debe poder ayudar a **detectar y anticipar problemas potencial
 - **Tags**: etiquetas breves y consistentes que agrupan artefactos alrededor de temas reconocibles, por ejemplo `identidad`, `cuentas` o `tenancy`. Mantener un vocabulario humano comprensible; evitar sinónimos arbitrarios. Los documentos pueden compartir varios tags. Compartir tag no establece impacto ni relación directa.
 - **Relaciones explícitas**: indicar un `target` identificable, una `relation` que exprese cómo se vinculan los artefactos y una razón verificable o referencia al conocimiento que justifica el vínculo. La dirección y el sentido no se pueden asumir como reversibles. No inventar relaciones por mera proximidad temática. No imponer vocabulario cerrado de `relation` en v1.
 
-## Convención provisional de front-matter para Markdown
+## Contrato persistido: `metadata.relates`
 
-Si no existe Tooling compatible, se puede utilizar lo siguiente en una **instancia concreta**:
+[Docs Standard front-matter](https://github.com/vslices/docs-standard/blob/main/documents/front-matter.md) define **`metadata.relates` como contrato documental persistido** para vínculos directos justificados entre Documents, no como extensión experimental del skill. Cuando exista una relación directa respaldada por conocimiento, representarla:
 
 ```yaml
 ---
@@ -19,26 +19,32 @@ artifact:
   kind: document
   type: consistency
 metadata:
-  tags:
-    - cuentas
-    - tenancy
+  tags: [cuentas, tenancy]
   relates:
     - target: ../vocabulary/identidad.md
       relation: depende-de
-      reason: La interpretación de la cuenta presupone el significado documentado de identidad
+      reason: La regla de la cuenta presupone el significado documentado de identidad
 ---
 ```
 
-Solo `artifact.kind` y `artifact.type` corresponden al modelo mínimo confirmado de Document front-matter. `metadata.tags` y `metadata.relates` son extensiones **operacionales y experimentales de este skill**, pues el estándar vigente mantiene los campos relacionales en estado diferido. No declarar que Tooling los valida o recorre. Conservar además enlaces legibles en el cuerpo del Path, y referencias a fuentes cuando sea relevante.
+Cada entrada requiere **`target`**, **`relation`** y **`reason`** no vacíos:
 
-En un Nexus o Path la sintaxis concreta puede variar; no asignarles una identidad de front-matter normativa inexistente. Lo que importa es que la **representación resultante** sea navegable y verificable.
+- `target`: ruta relativa POSIX a un Document existente dentro del mismo espacio documental, resoluble desde la carpeta del documento origen. Rutas absolutas, URLs externas y placeholders no cumplen este contrato local.
+- `relation`: predicado semántico direccional de **origen hacia destino**; vocabulario abierto. No suponer simetría ni transitividad.
+- `reason`: justificación específica del conocimiento que fundamenta esa arista, con procedencia cuando esté disponible. No repetir solo el nombre de la relación.
+
+El campo puede omitirse cuando **no existen relaciones directas justificadas**: no generar vínculos especulativos para cumplir una cuota. Mover documentos requiere actualizar los enlaces entrantes y verificar destinos. La ruta es un localizador, no una identidad inmutable.
+
+`metadata.tags` permanece como **convención operacional de agrupación temática** de este skill, no reemplaza `metadata.relates` ni adquiere semántica causal. Para Nexus y Paths no inventar una identidad de front-matter que el estándar aún no definió; conservar relaciones mediante enlaces navegables.
+
+Verificar **(1)** presencia de campos y resolución de rutas y **(2)** justificación semántica de cada arista por separado. Un enlace funcional no demuestra que la relación es verdadera.
 
 ## Revisión orientada a impactos
 
 Al producir o actualizar un documento:
 
 1. Inspeccionar otros documentos semánticamente pertinentes, comenzando por relaciones explícitas existentes y luego por tags compartidos como candidatos de exploración.
-2. Registrar relaciones cuando el contenido aporte evidencia suficiente de su naturaleza y dirección. Separar `relacionado-con` genérico de `depende-de`, `delimita`, `influye-en`, `contradice` u otros términos concretos; no fingir una ontología universal.
+2. Registrar relaciones cuando el contenido aporte evidencia suficiente de su naturaleza y dirección. Separar `relacionado-con` genérico de `depende-de`, `delimita`, `influye-en`, `contradice` u otros términos concretos; no fingir una ontología universal ni declarar un efecto causal establecido.
 3. Conservar las fuentes de cada afirmación material. Si una relación es hipotética, identificarla como tal o no registrarla como establecida.
 4. Ante un cambio, ofrecer una **lista de artefactos candidatos a revisión** y las razones de esa selección, sin asegurar que todos serán afectados ni ejecutar una propagación automática de impactos.
 5. Evitar ciclos de referencias imposibles de navegar, referencias inexistentes, destinos ambiguos y tags convertidos tácitamente en aristas causales.
