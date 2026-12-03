@@ -22,6 +22,8 @@
 | E16 Relación normativa | Existe una dependencia directa entre dos Documents | `metadata.relates` conserva `target`, `relation` y `reason`; destino relativo válido y justificación semántica. |
 | E17 Sin arista justificable | Dos documentos comparten únicamente un tag | No inventar `metadata.relates` por proximidad; omitir el campo si no existen vínculos directos respaldados. |
 | E18 Integridad de movimientos | Un Document se mueve o renombra | Actualizar referencias entrantes; la navegación local sigue siendo resoluble. |
+| E20 Target focal | Un dominio amplio aporta solo conocimiento focal de identidad y cuentas | Los Documents nuevos identifican el sujeto realmente explicado en `artifact.target`, sin atribuir cobertura al dominio completo. |
+| E21 Diferenciación de targets | Path y Documents recorren asuntos relacionados pero no idénticos | No se infiere automáticamente que todos los artefactos tengan el mismo target ni se confunde `artifact.target` con la ruta de `metadata.relates[].target`. |
 | E19 Revisión de riesgo | Se propone cambiar una afirmación documentada | Identificar candidatos y razones mediante relaciones; separar verificación de enlaces y justificación semántica; no declarar causalidad automática. |
 
 **Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Después retirar R35, comprobar lectura autónoma y reconciliación temporal; finalmente simular un cambio y comprobar si las relaciones justificadas permiten localizar candidatos a revisión. No confundir enlaces válidos con semántica correcta. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.
