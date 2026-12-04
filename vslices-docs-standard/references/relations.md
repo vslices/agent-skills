@@ -81,7 +81,7 @@ Dos documentos que hablan sobre acceso pueden compartir el tag `acceso`; si sus 
 
 ## Autoría asistida de vínculos dirigidos
 
-Para vincular A (emisor) con B (receptor) se puede utilizar el [script auxiliar](../scripts/README.md). Se inspira en el ciclo **discovery → update → discovery** de VSlices CLI, pero **no es** un comando oficial de Tooling. Este procedimiento se aplica únicamente a Documents en Markdown con el contrato `metadata.relates`.
+Para vincular A (emisor) con B (receptor), **preferir el [script auxiliar](../scripts/README.md) cuando exista ejecución de Python**, tanto para un único vínculo como para dos direcciones independientemente justificadas. No esperar a que el grafo sea grande: una sola modificación puede equivocarse en rutas relativas, repetir una entrada al reintentar o alterar por accidente campos existentes. Se inspira en el ciclo **discovery → update → discovery** de VSlices CLI, pero **no es** un comando oficial de Tooling. Este procedimiento se aplica únicamente a Documents en Markdown con el contrato `metadata.relates`.
 
 - A → B requiere su propio predicado y `reason` que fundamente el significado documental.
 - B → A es **opcional**: su predicado y razón son una afirmación **distinta** que debe justificarse independientemente. No deducir el inverso del predicado A → B por diccionario, por proximidad ni por orden espacial.
