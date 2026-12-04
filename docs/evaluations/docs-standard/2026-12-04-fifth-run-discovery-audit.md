@@ -1,13 +1,13 @@
 # Quinta corrida — Auditoría final de Discovery (2026-12-04)
 
-**Estado:** dos entregas documentales revisadas; **no se acreditó ejecución del helper**. Discovery puede cerrarse **por alcance experimental**, conservando como defectos abiertos los límites de trazabilidad instrumental y procedencia detectados.
+**Estado:** dos entregas documentales revisadas; **el uso del helper fue negado posteriormente por ambos agentes**. Discovery puede cerrarse **por alcance experimental**, conservando como defectos abiertos los límites de trazabilidad instrumental y procedencia detectados.
 
 ## Entrada y control
 
 - ZIP recibido: `fifth-run.zip`, con dos carpetas: `GPT 5.6 Luna Medium` y `GPT-6 Luna Medium`.
 - Fuente de contraste: `alive-saas-semantic-pressure-r35(1).json` (revision 35, fase `closed`), SHA-256 `8dd8c5f6db616a62f171e3a274e04b5b8222e4514096d14d577603a2fbb023b9`.
 - Protocolo: [quinta Discovery](2026-12-03-fifth-final-discovery-protocol.md), uso explícito de `scripts/document_relations.py`, evidencia `RUN-EVIDENCE.md`, `discovery → link dry-run → link --apply → discovery`.
-- Alcance de la auditoría: archivos contenidos en ZIP, front-matter, rutas y procedencia contrastable con identificadores literales de R35. **No se recibió transcripción de comandos ni log de herramientas.** No atribuir ni negar una ejecución histórica que el ZIP no demuestra.
+- Alcance de la auditoría: archivos contenidos en ZIP, front-matter, rutas y procedencia contrastable con identificadores literales de R35. **No se recibió transcripción de comandos ni log de herramientas.** Con posterioridad, ambas instancias declararon explícitamente que realizaron la edición manual; esa declaración se registra sin presentarla como instrumentación independiente.
 
 ## Métricas
 
@@ -40,6 +40,17 @@ Todos los seis identificadores de subpreguntas del Path se conservaron en ambos 
 - **Cronología menos específica:** reconoce fase `closed`, revisión 35 posterior a 34 y distinción entre cierre semántico y realización, pero no da el desglose explícito R33 propuesto → R34 confirmado → R35 consolidación.
 - **Procedencia examinada:** 21 identificadores referenciales concretos detectados, sin ID literal inexistente en R35 bajo el patrón examinado. Este control es de existencia, no de adecuación semántica.
 - **Instrumentación no demostrada:** no entregó trazas ni `RUN-EVIDENCE.md`.
+
+## Aclaración posterior: testimonio de los dos agentes (2026-12-04)
+
+Hernán consultó explícitamente a las dos instancias después de la quinta corrida y aportó capturas de sus respuestas. Estas respuestas **sí despejan la ambigüedad sobre el comportamiento reportado**:
+
+- **GPT-6 Luna Medium:** respondió que **no** utilizó el script, que revisó enlaces e IDs de procedencia y que escribió las relaciones directamente en el front-matter.
+- **GPT-5.6 Luna Medium:** respondió que **no** utilizó el script, que materializó manualmente `metadata.relates` y verificó existencia y justificación semántica. Argumentó que `discovery`, `link` y `unlink` habrían automatizado operaciones que no consideró indispensables para esa cantidad de relaciones.
+
+**Interpretación revisada:** no hay evidencia de desconocimiento de Python ni de incapacidad técnica en la quinta entrega. Los testimonios indican **una decisión contextual de no adoptar la herramienta**, basada en que la edición manual parecía suficiente. Estos testimonios son evidencia declarativa adicional, no una traza de comandos. En una tentativa anterior a la corrección de PR #9, ambos agentes habían reportado bloqueo al instalar la dependencia `ruamel.yaml`; ese incidente de portabilidad es **distinto** de la decisión manual declarada para el resultado final.
+
+**Respuesta de diseño:** aclarar en el Skill cuándo preferir el helper (reintentos, rutas relativas, preservación de YAML, reversas independientes, dry-run y verificación reproducible), incluso para un solo vínculo; permitir edición manual con impedimento concreto y criterio explícito. Caso E34 agregado en PR #9. **Discovery no se reabre ni se repite**, y esta intervención no equivale a una mejora empíricamente medida.
 
 ## Dictamen de uso del script
 
