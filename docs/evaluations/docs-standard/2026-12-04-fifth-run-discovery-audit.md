@@ -54,7 +54,7 @@ Hernán consultó explícitamente a las dos instancias después de la quinta cor
 
 ## Dictamen de uso del script
 
-El protocolo exigía invocar `document_relations.py` y entregar `RUN-EVIDENCE.md`. **Las dos entregas incumplen el requisito de evidencia**: el ZIP solo contiene los documentos finales. Los front-matters producidos también podrían generarse manualmente; por sí solos **no permiten determinar el mecanismo utilizado**. La hipótesis «no usaron el script» sigue sin demostración positiva. Si hubo una traza de herramientas fuera del ZIP, no fue incluida en esta auditoría.
+El protocolo exigía invocar `document_relations.py` y entregar `RUN-EVIDENCE.md`. **Las dos entregas incumplen el requisito de evidencia**: el ZIP solo contiene los documentos finales. Los front-matters producidos también podrían generarse manualmente; por sí solos **no permiten determinar el mecanismo utilizado**. Con posterioridad a esta inspección, **ambas instancias confirmaron explícitamente que no utilizaron el script y que editaron `metadata.relates` a mano**. Esto constituye testimonio directo de su propio procedimiento, aunque no una traza independiente de herramientas. No se adjuntaron logs de ejecución en el ZIP.
 
 En futuras pruebas de Improvement, exigir una observación externa del uso del helper (transcripción o instrumentación del harness), en vez de confiar exclusivamente en el relato o paquete del agente.
 
