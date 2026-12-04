@@ -13,9 +13,9 @@ La [auditoría focalizada de v1.2 (2026-12-03)](2026-12-03-third-run-v1-2.md) co
 
 La [cuarta ronda de Discovery (2026-12-03)](2026-12-03-fourth-run-discovery.md) evaluó las cuatro configuraciones todavía activas. En total, **19→20 Documents y 34→24 relaciones**; sin enlaces rotos ni IDs inexistentes detectados. **DS-E04 continúa abierto:** GPT-6 Luna mantiene 10/12 aristas posibles, esta vez cubriendo los 6/6 pares documentales con 4 pares bidireccionales. **DS-E01 ofrece una regresión de trazabilidad:** GPT-5.6 Luna conserva el estado final `closed`, pero omite las transiciones precisas R33/R34. Terra 6.1 y Sol 6.2 son candidatos a jubilación de Discovery, sin declarar superioridad de modelo ni calidad certificada. Los cambios no prueban la efectividad del helper bilateral sin una traza de su uso.
 
-## Cierre experimental planificado (quinta corrida)
+## Cierre experimental — quinta corrida revisada
 
-Se preparó el [protocolo de quinta y última Discovery Run](2026-12-03-fifth-final-discovery-protocol.md) para GPT-5.6 Luna Medium y GPT-6 Luna Medium con **uso explícito y auditable** de `scripts/document_relations.py`. **Todavía no se han recibido ni evaluado sus resultados**. La finalización de Discovery queda sujeta a registrar ambas salidas y sus defectos; no debe confundirse con una declaración de corrección universal. Improvement seguirá como fase separada.
+La [auditoría de la quinta corrida](2026-12-04-fifth-run-discovery-audit.md) confirma la recepción y revisión de los dos Lunas. Ninguna entrega incluyó `RUN-EVIDENCE.md` ni logs de llamadas a `document_relations.py`; **no se pudo probar ni descartar** su ejecución. La quinta corrida muestra mejora de cronología en GPT-5.6 Luna, tres IDs de procedencia no existentes literalmente en R35 (`c-block-12`, `c-block-13`, `c-block-14`) y reducción de relaciones en GPT-6 Luna sin prueba independiente de selectividad. **Discovery se cierra por alcance experimental**, conservando las observaciones abiertas y reservando la evaluación de mejoras para Improvement.
 
 ## Propósito y clasificación
 
