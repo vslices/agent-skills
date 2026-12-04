@@ -1,56 +1,26 @@
 # Vinculación explícita de VSlices Documents
 
-Este script es una **herramienta auxiliar de la skill**, inspirada en el ciclo `new → discovery → update → discovery` de VSlices CLI. No es la implementación del CLI oficial ni define un contrato normativo nuevo. VSlices Docs Standard continúa definiendo `metadata.relates`; Tooling es el dueño del mecanismo ejecutable canónico.
+Este auxiliar edita relaciones dirigidas de `metadata.relates` y no constituye el VSlices CLI ni redefine Docs Standard.
 
-## Requisitos
+**Requisitos:** Python 3.10+; ninguna instalación de paquetes. Incluye una copia de `ruamel.yaml 0.18.17` bajo `scripts/_vendor/`, con su licencia MIT. Es indispensable distribuir **el directorio completo** `scripts/`; copiar solo `document_relations.py` no basta.
 
-Python 3.10+ y `ruamel.yaml` (`python -m pip install ruamel.yaml`) para preservar lo más posible el YAML existente durante una edición.
-
-## Uso
-
-Primero inspeccionar las relaciones existentes:
+## Comandos
 
 ```bash
-python scripts/document_relations.py discovery --workspace docs --left participation.md --right tenancy.md
+python scripts/document_relations.py discovery --workspace docs --left a.md --right b.md
+python scripts/document_relations.py link --workspace docs --left a.md --right b.md --forward-relation depende-de --forward-reason "A requiere B"
+python scripts/document_relations.py link --workspace docs --left a.md --right b.md --forward-relation depende-de --forward-reason "A requiere B" --reverse-relation informa --reverse-reason "B informa A" --apply
+python scripts/document_relations.py unlink --workspace docs --left a.md --right b.md --forward-relation depende-de --apply
 ```
 
-Preparar dos perspectivas explícitas, conservando una razón independiente para cada una:
+`link` y `unlink` son dry-run por defecto; `--apply` persiste. La arista inversa solo se crea si se indican explícitamente su relación **y** su razón; jamás se infiere automáticamente. `--replace` permite revisar explícitamente la razón de una arista existente.
+
+Los Document deben existir dentro del workspace y tener `artifact.kind: document`. Se verifican las precondiciones de ambos extremos y se preparan escrituras temporales; el rollback ante fallos es **best effort**, no una transacción resistente a interrupciones o ediciones concurrentes. Validar siempre la procedencia y el significado de cada relación mediante revisión humana.
+
+## Pruebas sin dependencias instaladas
+
+Desde la raíz de `vslices-docs-standard`:
 
 ```bash
-python scripts/document_relations.py link --workspace docs \
-  --left participation.md --right tenancy.md \
-  --forward-relation depende-de \
-  --forward-reason "Las reglas de participación presuponen la frontera documentada del tenant" \
-  --reverse-relation delimita \
-  --reverse-reason "La frontera de tenancy restringe la interpretación de las reglas de participación"
-```
-
-El comando anterior **no escribe**: siempre comienza en modo dry-run. Aplicar solamente después de revisar ambos predicados y sus razones:
-
-```bash
-python scripts/document_relations.py link --workspace docs \
-  --left participation.md --right tenancy.md \
-  --forward-relation depende-de \
-  --forward-reason "Las reglas de participación presuponen la frontera documentada del tenant" \
-  --reverse-relation delimita \
-  --reverse-reason "La frontera de tenancy restringe la interpretación de las reglas de participación" \
-  --apply
-```
-
-Después ejecutar `discovery` nuevamente. Para una relación unilateral, omitir `--reverse-relation` y `--reverse-reason`; no se inventa la inversa. Para actualizar **la razón de una relación existente**, exigir `--replace`. Para retirar una arista, utilizar `unlink --forward-relation <predicado> --apply` con los mismos `--workspace/--left/--right`.
-
-## Garantías y límites
-
-- Ambos archivos deben ser Documents Markdown existentes **dentro del mismo workspace**, con `artifact.kind: document`.
-- Calcula rutas POSIX relativas desde cada Document, acepta subcarpetas y rechaza escape del workspace.
-- Las direcciones se escriben como entradas **independientes** de `metadata.relates`, cada una con `target/relation/reason`.
-- Conserva cuerpos Markdown, tags y entradas no relacionadas; repeticiones idénticas no producen cambios.
-- Valida ambas precondiciones antes de escribir. Prepara archivos temporales y realiza rollback **best-effort** si falla una escritura; **no** ofrece atomicidad garantizada frente a cortes de energía, fallos del proceso o escritores concurrentes.
-- No certifica que los predicados sean adecuados ni que las relaciones estén respaldadas por evidencia. No fuerza una arista inversa ni asume simetría o transitividad.
-- No sustituye `vslices new/discovery/update` ni la implementación documental oficial del Tooling; debe preferirse Tooling cuando disponga de una operación equivalente con garantías mayores.
-
-Pruebas:
-
-```bash
-python -m unittest discover -s tests -v
+python -S -m unittest discover -s tests -v
 ```

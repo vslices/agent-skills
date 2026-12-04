@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Conservative, CLI-inspired authoring of directed Docs Standard document links.
+"""Conservative directed VSlices Document linking with bundled ruamel.yaml.
 
-The semantic authority remains VSlices Docs Standard. The inverse is explicit,
-never inferred. The script is a standalone skill helper, not the VSlices CLI.
+Uses the vendored round-trip YAML parser in pure-Python mode. No pip install required.
+Docs Standard remains the semantic authority for relationship meaning.
 """
 from __future__ import annotations
 
@@ -12,117 +12,116 @@ import os
 import pathlib
 import sys
 import tempfile
+from dataclasses import dataclass
 from typing import Any
 
-try:
-    from ruamel.yaml import YAML
-except ImportError:
-    sys.exit("Missing dependency: install ruamel.yaml (python -m pip install ruamel.yaml)")
+# Resolve the vendored implementation before any site-packages copy.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "_vendor"))
+from ruamel.yaml import YAML  # noqa: E402
 
-YAML_RT = YAML(typ="rt")
+YAML_RT = YAML(typ="rt", pure=True)
 YAML_RT.preserve_quotes = True
 YAML_RT.width = 1000
+YAML_RT.indent(mapping=2, sequence=4, offset=2)
 
 
 class RelationError(ValueError):
     pass
 
 
-def workspace_path(root: pathlib.Path, text: str) -> pathlib.Path:
-    if not text.strip():
-        raise RelationError("Document path may not be empty")
-    path = pathlib.Path(text)
-    if path.is_absolute():
-        raise RelationError("Use paths relative to --workspace")
-    if "\\" in text:
-        raise RelationError("Use POSIX-style relative paths")
+@dataclass
+class Document:
+    path: pathlib.Path
+    original: str
+    header: dict[str, Any]
+    body: str
+
+
+def workspace_path(root: pathlib.Path, name: str) -> pathlib.Path:
+    if not name.strip() or pathlib.Path(name).is_absolute() or "\\" in name:
+        raise RelationError("Use a nonempty, POSIX-style path relative to --workspace")
     base = root.resolve(strict=True)
-    resolved = (base / path).resolve(strict=True)
-    if not resolved.is_relative_to(base):
-        raise RelationError("Document path escapes the workspace")
-    if not resolved.is_file() or resolved.suffix.lower() != ".md":
-        raise RelationError(f"Not an existing Markdown document: {text}")
+    resolved = (base / name).resolve(strict=True)
+    if not resolved.is_relative_to(base) or not resolved.is_file() or resolved.suffix.lower() != ".md":
+        raise RelationError(f"Not a Markdown Document inside the workspace: {name}")
     return resolved
 
 
-def document(path: pathlib.Path) -> tuple[str, dict[str, Any], str]:
+def document(path: pathlib.Path) -> Document:
     original = path.read_text(encoding="utf-8")
     if not original.startswith("---\n"):
         raise RelationError(f"Missing YAML front-matter: {path}")
     end = original.find("\n---\n", 4)
     if end == -1:
         raise RelationError(f"Unclosed YAML front-matter: {path}")
-    header = original[4:end]
-    body = original[end + 5 :]
-    parsed = YAML_RT.load(header)
-    if not isinstance(parsed, dict):
+    header = YAML_RT.load(original[4:end])
+    if not isinstance(header, dict):
         raise RelationError(f"Front-matter must be a mapping: {path}")
-    artifact = parsed.get("artifact")
+    artifact = header.get("artifact")
     if not isinstance(artifact, dict) or artifact.get("kind") != "document":
         raise RelationError(f"Target must be a VSlices Document: {path}")
-    return original, parsed, body
-
-
-def render(header: dict[str, Any], body: str) -> str:
-    stream = io.StringIO()
-    YAML_RT.dump(header, stream)
-    return "---\n" + stream.getvalue().rstrip("\n") + "\n---\n" + body
+    return Document(path, original, header, original[end + 5:])
 
 
 def links(header: dict[str, Any]) -> list[dict[str, Any]]:
-    meta = header.get("metadata")
-    if meta is None:
+    metadata = header.get("metadata")
+    if metadata is None:
         return []
-    if not isinstance(meta, dict):
+    if not isinstance(metadata, dict):
         raise RelationError("metadata must be a mapping")
-    rels = meta.get("relates")
-    if rels is None:
+    relations = metadata.get("relates")
+    if relations is None:
         return []
-    if not isinstance(rels, list) or any(not isinstance(item, dict) for item in rels):
+    if not isinstance(relations, list) or any(not isinstance(item, dict) for item in relations):
         raise RelationError("metadata.relates must be a list of mappings")
-    return rels
+    return relations
 
 
-def add_link(header: dict[str, Any], target: str, relation: str, reason: str, *, replace: bool) -> bool:
-    if not relation.strip() or not reason.strip():
-        raise RelationError("Both relation and reason must be nonempty")
-    meta = header.setdefault("metadata", {})
-    if not isinstance(meta, dict):
-        raise RelationError("metadata must be a mapping")
-    rels = meta.setdefault("relates", [])
-    if not isinstance(rels, list) or any(not isinstance(item, dict) for item in rels):
-        raise RelationError("metadata.relates must be a list of mappings")
-    row = {"target": target, "relation": relation.strip(), "reason": reason.strip()}
-    matching = [entry for entry in rels if entry.get("target") == target and entry.get("relation") == row["relation"]]
+def mutate(doc: Document, target: str, relation: str, reason: str | None, action: str, replace: bool) -> bool:
+    if not relation or not relation.strip():
+        raise RelationError("Relation predicate must be nonempty")
+    head = doc.header
+    predicate = relation.strip()
+    current = links(head)
+    matching = [item for item in current if item.get("target") == target and item.get("relation") == predicate]
+    if len(matching) > 1:
+        raise RelationError(f"Duplicate existing edges: {target} ({predicate})")
+    if action == "unlink":
+        if not matching:
+            return False
+        metadata = head["metadata"]
+        relations = metadata["relates"]
+        relations.remove(matching[0])
+        if not relations:
+            del metadata["relates"]
+        if not metadata:
+            del head["metadata"]
+        return True
+    if not reason or not reason.strip():
+        raise RelationError("Relation reason must be nonempty")
+    row = {"target": target, "relation": predicate, "reason": reason.strip()}
     if matching:
-        if len(matching) > 1:
-            raise RelationError(f"Duplicate existing edges: {target} ({relation})")
-        old = matching[0]
-        if dict(old) == row:
+        existing = matching[0]
+        if dict(existing) == row:
             return False
         if not replace:
-            raise RelationError(f"Existing relation has different reason: {target} ({relation}); use --replace")
-        old.update(row)
+            raise RelationError(f"Existing relation has different reason: {target} ({predicate}); use --replace")
+        existing.update(row)
         return True
-    # A target can have more than one predicate, but conflicting same-target edits
-    # must remain explicit; do not erase an unrelated predicate silently.
-    rels.append(row)
+    metadata = head.setdefault("metadata", {})
+    if not isinstance(metadata, dict):
+        raise RelationError("metadata must be a mapping")
+    relations = metadata.setdefault("relates", [])
+    if not isinstance(relations, list) or any(not isinstance(item, dict) for item in relations):
+        raise RelationError("metadata.relates must be a list of mappings")
+    relations.append(row)
     return True
 
 
-def remove_link(header: dict[str, Any], target: str, relation: str) -> bool:
-    meta = header.get("metadata")
-    if not isinstance(meta, dict):
-        return False
-    rels = links(header)
-    indexes = [i for i, entry in enumerate(rels) if entry.get("target") == target and entry.get("relation") == relation]
-    for index in reversed(indexes):
-        del rels[index]
-    if not rels:
-        meta.pop("relates", None)
-    if not meta:
-        header.pop("metadata", None)
-    return bool(indexes)
+def render(doc: Document) -> str:
+    output = io.StringIO()
+    YAML_RT.dump(doc.header, output)
+    return "---\n" + output.getvalue().rstrip("\n") + "\n---\n" + doc.body
 
 
 def relpath(source: pathlib.Path, target: pathlib.Path) -> str:
@@ -130,34 +129,31 @@ def relpath(source: pathlib.Path, target: pathlib.Path) -> str:
 
 
 def staged_write(changes: list[tuple[pathlib.Path, str, str]]) -> None:
-    """Prestage every candidate; attempt rollback on write error, not crash-atomic."""
-    temporary: list[tuple[pathlib.Path, pathlib.Path]] = []
-    committed: list[tuple[pathlib.Path, str]] = []
+    staged: list[tuple[pathlib.Path, pathlib.Path]] = []
+    written: list[tuple[pathlib.Path, str]] = []
     try:
         for path, old, new in changes:
             if path.read_text(encoding="utf-8") != old:
                 raise RelationError(f"Concurrent modification detected: {path}")
-            fd, name = tempfile.mkstemp(dir=path.parent, prefix=".vslices-relations-", suffix=".tmp")
-            target = pathlib.Path(name)
-            temporary.append((path, target))
-            with os.fdopen(fd, "w", encoding="utf-8", newline="") as writer:
-                writer.write(new)
-                writer.flush()
-                os.fsync(writer.fileno())
-            target.chmod(path.stat().st_mode)
-        for path, temp in temporary:
-            original = next(old for current, old, _ in changes if current == path)
-            os.replace(temp, path)
-            committed.append((path, original))
+            fd, temp_name = tempfile.mkstemp(dir=path.parent, prefix=".vslices-relations-", suffix=".tmp")
+            tmp = pathlib.Path(temp_name)
+            staged.append((path, tmp))
+            with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+                stream.write(new)
+                stream.flush()
+                os.fsync(stream.fileno())
+            tmp.chmod(path.stat().st_mode)
+        for path, tmp in staged:
+            old = next(previous for current, previous, _ in changes if current == path)
+            os.replace(tmp, path)
+            written.append((path, old))
     except Exception:
-        # Rollback is best effort; simultaneous edits and process crashes need
-        # full Tooling transaction support for stronger guarantees.
-        for path, original in reversed(committed):
-            path.write_text(original, encoding="utf-8")
+        for path, old in reversed(written):
+            path.write_text(old, encoding="utf-8")
         raise
     finally:
-        for _, temp in temporary:
-            temp.unlink(missing_ok=True)
+        for _, tmp in staged:
+            tmp.unlink(missing_ok=True)
 
 
 def execute(args: argparse.Namespace) -> int:
@@ -167,75 +163,54 @@ def execute(args: argparse.Namespace) -> int:
     left = workspace_path(root, args.left)
     right = workspace_path(root, args.right)
     if left == right:
-        raise RelationError("Self-links require a separately justified workflow; refusing")
-    left_old, left_head, left_body = document(left)
-    right_old, right_head, right_body = document(right)
-    left_target, right_target = relpath(left, right), relpath(right, left)
-
+        raise RelationError("Self-links require separate justification; refusing")
+    a, b = document(left), document(right)
+    forward, backward = relpath(left, right), relpath(right, left)
     if args.action == "discovery":
-        for name, head in [(args.left, left_head), (args.right, right_head)]:
-            print(f"{name}:")
-            for link in links(head):
-                print(f"  -> {link.get('target')} [{link.get('relation')}] {link.get('reason')}")
+        for label, doc in [(args.left, a), (args.right, b)]:
+            print(f"{label}:")
+            for item in links(doc.header):
+                print(f"  -> {item.get('target')} [{item.get('relation')}] {item.get('reason')}")
         return 0
-
     if not args.forward_relation:
         raise RelationError("--forward-relation is required")
-    if args.action == "link":
-        if not args.forward_reason:
-            raise RelationError("--forward-reason is required")
-        if bool(args.reverse_relation) != bool(args.reverse_reason):
-            raise RelationError("--reverse-relation and --reverse-reason must be supplied together")
-        forward_changed = add_link(left_head, left_target, args.forward_relation, args.forward_reason, replace=args.replace)
-        reverse_changed = (
-            add_link(right_head, right_target, args.reverse_relation, args.reverse_reason, replace=args.replace)
-            if args.reverse_relation else False
-        )
-    else:
-        if bool(args.reverse_relation) != bool(args.reverse_reason):
-            raise RelationError("--reverse-relation and --reverse-reason must be supplied together")
-        forward_changed = remove_link(left_head, left_target, args.forward_relation)
-        reverse_changed = remove_link(right_head, right_target, args.reverse_relation) if args.reverse_relation else False
-
-    changes = []
-    if forward_changed:
-        changes.append((left, left_old, render(left_head, left_body)))
-    if reverse_changed:
-        changes.append((right, right_old, render(right_head, right_body)))
-    summary = [f"{args.left} --{args.forward_relation}--> {args.right}"]
+    if bool(args.reverse_relation) != bool(args.reverse_reason):
+        raise RelationError("--reverse-relation and --reverse-reason must be supplied together")
+    if args.action == "link" and not args.forward_reason:
+        raise RelationError("--forward-reason is required")
+    changed_a = mutate(a, forward, args.forward_relation, args.forward_reason, args.action, args.replace)
+    changed_b = mutate(b, backward, args.reverse_relation, args.reverse_reason, args.action, args.replace) if args.reverse_relation else False
+    print(f"{args.left} --{args.forward_relation}--> {args.right}")
     if args.reverse_relation:
-        summary.append(f"{args.right} --{args.reverse_relation}--> {args.left}")
-    for line in summary:
-        print(line)
+        print(f"{args.right} --{args.reverse_relation}--> {args.left}")
+    changes = [(doc.path, doc.original, render(doc)) for doc, changed in [(a, changed_a), (b, changed_b)] if changed]
     if not changes:
         print("No change (idempotent)")
-        return 0
-    print(f"{len(changes)} Document(s) would change" if not args.apply else f"Updating {len(changes)} Document(s)")
-    if args.apply:
-        staged_write(changes)
-        print("Updated. Re-run discovery to inspect persisted relations.")
+    elif not args.apply:
+        print(f"Dry-run; {len(changes)} Document(s) would change. Pass --apply to persist")
     else:
-        print("Dry-run; pass --apply to persist")
+        staged_write(changes)
+        print(f"Updated {len(changes)} Document(s); re-run discovery to inspect")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="CLI-inspired directed links between VSlices Documents")
+    parser = argparse.ArgumentParser(description="Directed links between VSlices Documents (bundled round-trip YAML)")
     parser.add_argument("action", choices=["discovery", "link", "unlink"])
-    parser.add_argument("--workspace", required=True, help="Directory containing both Documents")
-    parser.add_argument("--left", required=True, help="Emitter Document relative to workspace")
-    parser.add_argument("--right", required=True, help="Receiver Document relative to workspace")
-    parser.add_argument("--forward-relation", help="Predicate left -> right")
-    parser.add_argument("--forward-reason", help="Justification left -> right")
-    parser.add_argument("--reverse-relation", help="Optional independently justified predicate right -> left")
-    parser.add_argument("--reverse-reason", help="Justification right -> left, required if reverse predicate supplied")
-    parser.add_argument("--replace", action="store_true", help="Explicitly replace reason for exact existing edge")
-    parser.add_argument("--apply", action="store_true", help="Write after full preflight; default is dry-run")
+    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--left", required=True)
+    parser.add_argument("--right", required=True)
+    parser.add_argument("--forward-relation")
+    parser.add_argument("--forward-reason")
+    parser.add_argument("--reverse-relation")
+    parser.add_argument("--reverse-reason")
+    parser.add_argument("--replace", action="store_true")
+    parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
         return execute(args)
-    except (RelationError, OSError, ValueError) as e:
-        print(f"Error: {e}", file=sys.stderr)
+    except (RelationError, OSError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
         return 2
 
 
