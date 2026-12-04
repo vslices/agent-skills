@@ -2,6 +2,12 @@
 
 Este auxiliar edita relaciones dirigidas de `metadata.relates` y no constituye el VSlices CLI ni redefine Docs Standard.
 
+## Cuándo preferirlo frente a edición manual
+
+**Preferir el script cuando sea ejecutable, aunque se trate de una sola relación.** No se utiliza porque el grafo deba tener más aristas, sino porque una operación verificable aporta controles que la edición a mano debe reconstruir: discovery previo y posterior, dry-run, rutas relativas desde cada origen, validación de Documents, idempotencia en reintentos y conservación de estructura YAML. Es especialmente valioso para vínculos recíprocos con razones independientes, rutas entre carpetas, modificaciones (`--replace`) y retiros (`unlink`).
+
+**La pertinencia semántica sigue siendo una decisión del agente:** nunca crear aristas para justificar el script. La edición manual es una alternativa legítima ante ausencia de Python, permisos insuficientes o casos que el helper no cubra; registrar el motivo y verificar igualmente rutas y significado. Que el número de relaciones sea pequeño o que sus rutas ya existan **no basta por sí solo** para descartar la herramienta.
+
 **Requisitos:** Python 3.10+; ninguna instalación de paquetes. Incluye una copia de `ruamel.yaml 0.18.17` bajo `scripts/_vendor/`, con su licencia MIT. Es indispensable distribuir **el directorio completo** `scripts/`; copiar solo `document_relations.py` no basta.
 
 ## Comandos
