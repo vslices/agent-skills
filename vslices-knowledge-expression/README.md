@@ -74,21 +74,29 @@ Son propuestas de operacionalización, no métricas validadas ni umbrales adopta
 3. Contrastar cobertura con casos reales y registrar necesidades residuales.
 4. Evaluar expresiones originales frente a reformulaciones usando los mismos propósitos, fuentes y tareas; comparar con y sin intervención, variando idioma, destinatario y capacidad del modelo. Separar evaluación humana y artificial. Conservar casos negativos y desacuerdos.
 5. Buscar contribuciones adicionales; diseñar el complemento mínimo solo ante carencia demostrada.
-6. Cuando exista evidencia suficiente, diseñar y realizar la skill conforme al [procedimiento del repositorio](../docs/skill-development-procedure.md).
+6. En cuanto una contribución esté suficientemente comprendida, delimitada y operacionalizada para su uso, incorporarla a una realización reutilizable experimental (pre-release), conforme al [procedimiento del repositorio](../docs/skill-development-procedure.md), sin esperar a completar la investigación ni la validación global.
 7. Revisar mediante regresiones y usos reales.
 
 Casos iniciales: preguntas y determinaciones de Semantic Pressure; documentos autocontenidos de Docs Standard; handoffs; definiciones de dominio con condiciones y excepciones; explicaciones didácticas. Incluir fuentes incompletas, contradicciones, reformulaciones que pierden opcionalidad, y tareas donde la intervención no aporta valor.
 
 ## Criterios de avance
 
-Antes de realizar una primera skill: contar con contribuciones seleccionadas y trazables, criterios de aplicación y evaluación explícitos, responsabilidades y límites contrastados con las capacidades existentes, casos positivos y negativos, y evidencia inicial de utilidad sin degradación semántica material. Los umbrales cuantitativos se decidirán tras observar baselines; no declarar resultados todavía.
+Distinguir disponibilidad de uso y madurez de publicación:
+
+- **Investigación:** contribución todavía no suficientemente comprendida u operacionalizada.
+- **Pre-release experimental:** incorporar cada contribución lista para uso con procedencia, alcance, criterios de aplicación, límites conocidos y ejemplos contrastables. Habilitar su reutilización sin exigir que toda la investigación esté cerrada o que su eficacia general esté validada. Registrar resultados y fallos del uso; no presentar beneficios esperados como demostrados.
+- **Release estable:** promover cuando la evidencia acumulada permita sostener las garantías declaradas, con evaluación de casos positivos, negativos y regresiones, límites explícitos y las verificaciones pertinentes del procedimiento del repositorio.
+
+La evaluación ocurre antes, durante y después de la incorporación según el riesgo y la evidencia disponible. Los umbrales cuantitativos se decidirán tras observar baselines; no declarar resultados todavía. Estos estados son una orientación de madurez, no una convención de versionado ni una máquina de estados definitiva.
 
 ## No objetivos actuales
 
-No crear SKILL.md, scripts, empaquetado, gramática controlada, diccionario obligatorio, representación intermedia, puntuación universal ni nueva especificación normativa. No modificar las skills existentes. No declarar resueltas preguntas de investigación por coherencia de esta propuesta.
+No crear SKILL.md, scripts ni empaquetado en el incremento documental inicial; esta restricción no se extiende a futuros incrementos listos para uso experimental. No anticipar gramática controlada, diccionario obligatorio, representación intermedia, puntuación universal ni nueva especificación normativa. No modificar las skills existentes. No declarar resueltas preguntas de investigación por coherencia de esta propuesta.
 
 Nombre provisional: `vslices-knowledge-expression`. La carpeta conserva la orientación de preparación; no atribuye ownership conceptual definitivo a un producto de VSlices.
 
 ## Continuidad
 
 Primera decisión: constituir una superficie de preparación en agent-skills, no realizar todavía la skill. Próximo incremento: estudiar ISO 24495-1, ISO 704, Grice y Grounding, registrar contribuciones y sus instrumentos con referencias verificadas. Mantener resultados, preguntas y revisiones separables a medida que crezca la investigación.
+
+Revisión de orientación (2026-12-05, Hernán): realizar capacidades reutilizables tan pronto como estén listas para uso, inicialmente como pre-release; no diferir su realización hasta disponer de evidencia suficiente para una publicación estable.
