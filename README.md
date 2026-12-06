@@ -30,6 +30,10 @@ La distinción es entre **trayectoria acumulativa** y **estado documental revisa
 
 La futura composición entre exploración y documentación podrá coordinar ambas capacidades, pero no cambia sus responsabilidades individuales. Las relaciones entre documentos permitirán reconocer candidatos de influencia, revisión e impacto; no constituyen por sí solas prueba de causalidad ni autorizan propagaciones automáticas.
 
+## Evaluaciones y matriz de errores
+
+- [Docs Standard: matriz de errores de agentes, rondas v1.0 y v1.1 (2026-12-03)](docs/evaluations/docs-standard/2026-12-03-agent-error-matrix.md): evidencia por agente, reincidencias, severidad, estado de comprobación y asignación inicial entre skill, harness y estándar. No confundir una verificación estructural con una prueba de corrección semántica.
+
 ## Procedimiento de construcción
 
 Consultar [procedimiento de desarrollo y evaluación](docs/skill-development-procedure.md). La prioridad es **cobertura semántica probada**, no longitud documental.
