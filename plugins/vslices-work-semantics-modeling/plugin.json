@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vslices-work-semantics-modeling",
+  "version": "1.0.0",
+  "description": "Modelar el significado del trabajo organizacional mediante actores, perfiles, cadenas, procesos y flujos",
+  "author": {
+    "name": "VSlices"
+  },
+  "repository": "https://github.com/vslices/agent-skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VSlices Work Semantics Modeling",
+        "shortDescription": "Modelar el significado del trabajo organizacional mediante actores, perfiles, cadenas, procesos y flujos"
+      }
+    }
+  }
+}
