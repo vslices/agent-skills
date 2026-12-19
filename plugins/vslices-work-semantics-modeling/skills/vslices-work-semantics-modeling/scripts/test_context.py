@@ -209,5 +209,35 @@ class ContextTests(unittest.TestCase):
         validate(d)
 
 
+
+    def test_realistic_scenario(self):
+        d=json.loads((HERE.parent/"assets/context.scenario.json").read_text(encoding="utf-8"))
+        validate(d)
+        self.assertEqual(set(e["kind"] for e in d["elements"]),set(ELEMENT_KINDS))
+        self.assertTrue(all(derive(e)=="Defined" for e in d["elements"]))
+        self.path.write_text(json.dumps(d),encoding="utf-8")
+        relation=next(e for e in d["elements"] if e["kind"]=="relation")
+        endpoint=relation["interpretations"][0]["value"]["to"]
+        cmd=[sys.executable,str(HERE/"context.py"),"backlinks",str(self.path),endpoint]
+        result=subprocess.run(cmd,capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn(relation["currentInterpretationId"],json.loads(result.stdout))
+        subject=next(e for e in d["elements"] if e["id"]==endpoint)
+        mutate(self.path,[self.transition("Incorrect",subject["currentInterpretationId"])],0)
+        revised=self.read()
+        validate(revised,d)
+        self.assertEqual(next(e for e in revised["elements"] if e["id"]==relation["id"]),relation)
+        self.assertEqual(derive(next(e for e in revised["elements"] if e["id"]==endpoint)),"IncorrectInterpretation")
+
+    def test_scenario_schema(self):
+        import jsonschema
+        schema=json.loads((HERE.parent/"assets/context.schema.json").read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator.check_schema(schema)
+        for name in ("context.example.json","context.scenario.json"):
+            data=json.loads((HERE.parent/"assets"/name).read_text(encoding="utf-8"))
+            jsonschema.validate(data,schema)
+            validate(data)
+
+
 if __name__=="__main__":
     unittest.main()
