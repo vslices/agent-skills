@@ -1,0 +1,5 @@
+# Verificacion auxiliar
+
+Representar condiciones booleanas acordadas en JSON: `{"conditions":["registered","active"],"features":{"register":{"ensures":["registered"]},"activate":{"requires":["registered"],"ensures":["active"]},"terminate":{"requires":["active"],"invalidates":["active"]}}}`.
+
+Ejecutar `python scripts/semantic_sequences.py validate model.json`, `verify model.json --sequence register activate terminate --goal active`, `discover model.json --goal active --depth 8`, o `analyze model.json --initial registered`. El estado inicial vacio es una hipotesis explicita; proporcionar condiciones externas con `--initial`. Discover devuelve una secuencia minima encontrada por busqueda acotada, no todas las alternativas. Un resultado negativo acotado no prueba imposibilidad. Analyze identifica productores, consumidores e invalidadores; ausencia de productor puede ser dependencia externa. No modela identidad de entidades, cuantificadores, concurrencia ni efectos condicionales. El resultado solo comprueba el modelo declarado.
