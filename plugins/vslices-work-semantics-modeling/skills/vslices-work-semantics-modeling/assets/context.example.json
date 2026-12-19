@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "work-semantics",
+  "id": "example",
+  "contextId": "example",
+  "revision": 0,
+  "previousRevision": null,
+  "activity": {
+    "id": "activity",
+    "phase": "awaitingOrientation"
+  },
+  "orientation": {
+    "id": "orientation",
+    "text": "Example modeling objective",
+    "confirmed": false,
+    "history": []
+  },
+  "elements": [
+    {
+      "id": "element-1",
+      "kind": "actor",
+      "currentInterpretationId": null,
+      "interpretations": [
+        {
+          "id": "interpretation-1",
+          "state": "Pending",
+          "effect": "definesElement",
+          "value": {
+            "name": "Example"
+          },
+          "author": "example",
+          "provenance": [],
+          "citations": [],
+          "history": []
+        }
+      ]
+    }
+  ],
+  "openQuestions": [],
+  "pendingConsequences": [],
+  "events": [],
+  "sources": []
+}
