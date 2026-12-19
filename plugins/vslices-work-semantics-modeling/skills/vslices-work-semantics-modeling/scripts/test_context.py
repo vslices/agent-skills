@@ -130,5 +130,84 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(after["pendingConsequences"][0]["state"],"Approved")
         self.assertEqual(after["elements"],before["elements"])
 
+
+    def test_semantic_fields_all_kinds(self):
+        from context_model import VALUE_FIELDS, ContextError
+        for kind, fields in VALUE_FIELDS.items():
+            with self.subTest(kind=kind):
+                d=copy.deepcopy(self.data)
+                e=d["elements"][0]
+                e["kind"]=kind
+                a=e["interpretations"][0]
+                a["value"]={k: ([] if t=="array" else "Example") for k,t in fields.items() if k not in ("from","to")}
+                validate(d)
+                a["value"]["unknownField"]="invalid"
+                with self.assertRaises(ContextError):
+                    validate(d)
+
+    def test_invalid_field_type(self):
+        from context_model import ContextError
+        d=copy.deepcopy(self.data)
+        d["elements"][0]["interpretations"][0]["value"]={"name":[]}
+        with self.assertRaises(ContextError):
+            validate(d)
+
+    def test_absorption_preserves_history(self):
+        add=dict(op="add",parent=self.element["id"],value=dict(type="interpretation",id="alternative",author="tester",value={"name":"Alternative"}),metadata=META)
+        mutate(self.path,[self.transition("Defined"),add],0)
+        op=self.transition("Absorbed","alternative")
+        op.update(into=self.interpretation,value={"name":"Integrated"})
+        mutate(self.path,[op],1)
+        a,b=self.read()["elements"][0]["interpretations"]
+        self.assertEqual(a["value"]["name"],"Integrated")
+        self.assertEqual(b["state"],"Absorbed")
+        self.assertEqual(b["absorbedInto"],a["id"])
+        self.assertTrue(any(h["field"]=="value" for h in a["history"]))
+
+    def test_invalidation(self):
+        edit=dict(op="edit",id=self.interpretation,changes={"effect":"invalidatesElement"},metadata=META)
+        mutate(self.path,[edit],0)
+        before=self.path.read_bytes()
+        from context_model import ContextError
+        with self.assertRaises(ContextError):
+            mutate(self.path,[self.transition("Partial")],1)
+        self.assertEqual(self.path.read_bytes(),before)
+        mutate(self.path,[self.transition("Defined")],1)
+        self.assertEqual(derive(self.read()["elements"][0]),"InvalidElement")
+
+    def test_incorrect_and_recovery(self):
+        mutate(self.path,[self.transition("Defined")],0)
+        mutate(self.path,[self.transition("Incorrect")],1)
+        self.assertEqual(derive(self.read()["elements"][0]),"IncorrectInterpretation")
+        mutate(self.path,[self.transition("Partial")],2)
+        self.assertEqual(derive(self.read()["elements"][0]),"Partial")
+
+    def test_consequence_dependencies_no_propagation(self):
+        def add(ident,deps):
+            return dict(op="add",parent=self.data["id"],value=dict(type="consequence",id=ident,proposal="Review knowledge",originInterpretationIds=[self.interpretation],affectedElementIds=[self.element["id"]],dependsOn=deps),metadata=META)
+        mutate(self.path,[add("c1",[]),add("c2",["c1"])],0)
+        before=self.path.read_bytes()
+        from context_model import ContextError
+        with self.assertRaises(ContextError):
+            mutate(self.path,[self.transition("Approved","c2")],1)
+        self.assertEqual(self.path.read_bytes(),before)
+        mutate(self.path,[self.transition("Approved","c1"),self.transition("Approved","c2")],1)
+        self.assertEqual(self.read()["elements"],self.data["elements"])
+
+    def test_relation_requires_justification(self):
+        from context_model import ContextError
+        d=copy.deepcopy(self.data)
+        e=d["elements"][0]
+        a=e["interpretations"][0]
+        e["kind"]="relation"
+        e["currentInterpretationId"]=a["id"]
+        a["state"]="Defined"
+        a["value"]={"from":e["id"],"to":e["id"],"predicate":"relates"}
+        with self.assertRaises(ContextError):
+            validate(d)
+        a["value"]["justification"]="Example relationship"
+        validate(d)
+
+
 if __name__=="__main__":
     unittest.main()
