@@ -93,5 +93,42 @@ class ContextTests(unittest.TestCase):
         self.assertNotEqual(second.returncode,0)
         self.assertEqual(path.read_bytes(),before)
 
+    def test_absorption_preserves_alternative(self):
+        add=dict(op="add",parent=self.element["id"],value=dict(type="interpretation",id="alternative",author="tester",value={"name":"Alternative"}),metadata=META)
+        mutate(self.path,[self.transition("Defined"),add],0)
+        op=self.transition("Absorbed","alternative")
+        op.update(into=self.interpretation,value={"name":"Integrated"})
+        mutate(self.path,[op],1)
+        current,alternative=self.read()["elements"][0]["interpretations"]
+        self.assertEqual(current["value"],{"name":"Integrated"})
+        self.assertEqual(alternative["state"],"Absorbed")
+        self.assertEqual(alternative["absorbedInto"],self.interpretation)
+        self.assertEqual(alternative["value"],{"name":"Alternative"})
+        self.assertTrue(any(h["field"]=="value" for h in current["history"]))
+
+    def test_invalidation_preserves_identity(self):
+        edit=dict(op="edit",id=self.interpretation,changes={"effect":"invalidatesElement"},metadata=META)
+        mutate(self.path,[edit,self.transition("Defined")],0)
+        element=self.read()["elements"][0]
+        self.assertEqual(element["id"],self.element["id"])
+        self.assertEqual(derive(element),"InvalidElement")
+
+    def test_partial_invalidation_rejected(self):
+        edit=dict(op="edit",id=self.interpretation,changes={"effect":"invalidatesElement"},metadata=META)
+        before=self.path.read_bytes()
+        with self.assertRaises(Exception):
+            mutate(self.path,[edit,self.transition("Partial")],0)
+        self.assertEqual(self.path.read_bytes(),before)
+
+    def test_consequence_requires_explicit_decision(self):
+        add=dict(op="add",parent=self.data["id"],value=dict(type="consequence",id="impact",proposal="Review affected element",originInterpretationIds=[self.interpretation],affectedElementIds=[self.element["id"]],dependsOn=[]),metadata=META)
+        mutate(self.path,[add],0)
+        before=self.read()
+        self.assertEqual(before["pendingConsequences"][0]["state"],"Pending")
+        mutate(self.path,[self.transition("Approved","impact")],1)
+        after=self.read()
+        self.assertEqual(after["pendingConsequences"][0]["state"],"Approved")
+        self.assertEqual(after["elements"],before["elements"])
+
 if __name__=="__main__":
     unittest.main()
