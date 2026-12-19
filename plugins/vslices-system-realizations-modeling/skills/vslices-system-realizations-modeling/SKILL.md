@@ -22,3 +22,16 @@ description: Modelar realizaciones de sistemas mediante Spaces, Features, Capabi
 5. **Organizar solucion:** tomar monolito modular como referencia inicial, no fase obligatoria. Examinar uso, recursos, mantenibilidad, experimentabilidad, disponibilidad, seguridad y contexto operacional. Evaluar coherencia, cohesion y consecuencias del acoplamiento al separar, unir o mantener responsabilidades. Distinguir autoridad funcional y unidad de ejecucion. No imponer servicios distribuidos.
 
 Consultar la guia correspondiente antes de cada responsabilidad. Mantener abiertas las cuestiones no resueltas de System Process, Action, Step y divisores de significado. No exigir Work Semantics previo ni confundir realizacion propuesta con autoridad organizacional.
+
+
+## Contexto incremental (preview.2, contrato inicial)
+
+Persistir el conocimiento en un JSON UTF-8 portable, recuperando el contexto existente antes de continuar. No sobrescribir ni reiniciar su identidad. Registrar cada incremento material con revision, previousRevision, events y sources. Usar una coleccion elements con identificadores estables, kind, currentInterpretationId e interpretations. Cada interpretacion conserva id, state, effect, value, author, provenance, citations e history.
+
+Reinterpretar la maquina de Semantic Pressure: Pending, Partial, Defined (equivalente a Answered), Rejected, Incongruent, Incorrect, Absorbed. Solo una interpretacion aceptada (Partial o Defined) por elemento. Pending puede pasar a Rejected, Partial, Defined o Absorbed; Partial y Defined pueden revisarse entre si o pasar a Incongruent o Incorrect; Incongruent puede pasar a Incorrect, Partial o Defined; Incorrect puede pasar a Partial o Defined. Rejected y Absorbed son terminales. Registrar evidencia de decision y conservar valores anteriores. Absorbed requiere absorbedInto. El efecto invalidatesElement requiere Defined para invalidar efectivamente el elemento; no eliminarlo. El efecto ordinario es definesElement.
+
+Derivar el estado del elemento de la interpretacion vigente; no mantener un estado independiente. Identificar referencias afectadas y registrar pendingConsequences sin propagacion semantica automatica. Distinguir campos desconocidos (omitidos) de colecciones conocidas vacias. No exigir exhaustividad para aceptar conocimiento suficiente.
+
+Tipos iniciales: scope, space, point, feature, capability, contract, condition, semanticGroup, solutionUnit, relation. Las relaciones son elementos revisables con value.from, value.predicate, value.to y justificacion. No imponer relaciones no sustentadas por el dominio.
+
+Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato inicial no sustituye las fuentes canonicas ni implica que la implementacion de persistencia este completa.
