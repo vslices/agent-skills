@@ -66,6 +66,14 @@ def derive(question):
 MODEL_KIND = 'system-realizations'
 ELEMENT_KINDS = ["scope","space","point","feature","capability","contract","condition","semanticGroup","solutionUnit","relation"]
 
+VALUE_FIELDS = {"scope":{"name":"string","purpose":"string","limits":"array","extent":"string"},"space":{"name":"string","meaning":"string","parts":"array","limits":"array"},"point":{"name":"string","meaning":"string","characteristics":"array"},"feature":{"name":"string","intention":"string","inputs":"array","outputs":"array","behavior":"string","conditions":"array","guarantees":"array"},"capability":{"name":"string","need":"string","operations":"array","guarantees":"array"},"contract":{"name":"string","commitments":"array","conditions":"array","guarantees":"array"},"condition":{"name":"string","meaning":"string"},"semanticGroup":{"name":"string","purpose":"string","justification":"string"},"solutionUnit":{"name":"string","responsibilities":"array","authority":"string","justification":"string"},"relation":{"from":"string","predicate":"string","to":"string","justification":"string"}}
+
+def validate_value(kind, value):
+    fields = VALUE_FIELDS[kind]
+    require(not set(value)-set(fields), 'unknown semantic field')
+    for key, val in value.items():
+        require(nonempty(val) if fields[key]=='string' else isinstance(val,list) and all(nonempty(x) for x in val), 'invalid semantic field: '+key)
+
 def visit(data):
     index = {}
     def add(kind, obj, parent=None):
@@ -103,6 +111,14 @@ def validate(data, previous=None):
     for ident,(kind,obj,parent) in index.items():
         for ref in refs(kind,obj):
             require(ref in index, 'dangling reference: '+str(ref))
+        if kind=='consequence':
+            require(obj['state'] in CONSEQUENCE_STATES, 'invalid consequence state')
+            for field, expected in [('originInterpretationIds','interpretation'),('affectedElementIds','element'),('dependsOn','consequence')]:
+                require(all(index[r][0]==expected and r!=ident for r in obj[field]), 'invalid consequence reference')
+            if obj['state']!='Pending':
+                evidence(obj.get('decision'),True)
+            if obj['state']=='Approved':
+                require(all(index[r][1]['state']=='Approved' for r in obj['dependsOn']), 'unapproved dependencies')
         if kind=='element':
             require(obj['kind'] in ELEMENT_KINDS, 'invalid element kind')
             accepted=[a for a in obj['interpretations'] if a['state'] in ACCEPTED]
@@ -117,13 +133,17 @@ def validate(data, previous=None):
             if obj['state']=='Absorbed':
                 target=index.get(obj.get('absorbedInto'))
                 require(target and target[0]=='interpretation' and target[2] is parent and target[1] is not obj, 'invalid absorption')
+            if obj['effect']=='definesElement':
+                validate_value(parent['kind'], obj['value'])
+                if obj['state']=='Defined':
+                    require(bool(obj['value']), 'empty defined value')
             if parent['kind']=='relation' and obj['effect']=='definesElement':
                 v=obj['value']
                 for key in ('from','to'):
                     if key in v:
                         require(v[key] in index and index[v[key]][0]=='element', 'invalid relation endpoint')
                 if obj['state']=='Defined':
-                    require(all(nonempty(v.get(k)) for k in ('from','to','predicate')), 'incomplete relation')
+                    require(all(nonempty(v.get(k)) for k in ('from','to','predicate','justification')), 'incomplete relation')
     if previous is not None:
         require(data['revision']==previous['revision']+1 and data['id']==previous['id'], 'invalid revision lineage')
         require(data['events'][:len(previous['events'])]==previous['events'], 'event history rewritten')
