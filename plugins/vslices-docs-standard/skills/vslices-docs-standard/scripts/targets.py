@@ -5,6 +5,7 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 from pathlib import Path
 import fcntl
 
@@ -19,7 +20,7 @@ def load(path):
     if not path.exists():
         return []
     data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, dict) or set(data) != {'schemaVersion', 'targets'} or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
+    if not isinstance(data, dict) or set(data) != {'schemaVersion', 'targets'} or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
         raise ValueError('invalid-registry')
     keys = [key(x) for x in data['targets']]
     if any(a >= b for a, b in zip(keys, keys[1:])):
@@ -27,12 +28,26 @@ def load(path):
     return keys
 
 
+def normalize_name(value):
+    value = ' '.join(unicodedata.normalize('NFKC', value).casefold().split())
+    if not value:
+        raise ValueError('empty-search-name')
+    return value
+
+
 def operate(path, operation, target):
-    target = key(target)
+    if operation != 'search':
+        target = key(target)
+    else:
+        target = normalize_name(target)
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if operation == 'create' else fcntl.LOCK_SH)
         keys = load(path)
+        if operation == 'search':
+            # Initial deterministic lexical projection; not semantic equivalence.
+            matches = sorted(k for k in keys if normalize_name(re.sub(r'[.-]', ' ', k)) == target or k == target)
+            return {'query': target, 'matches': matches, 'status': 'not-found' if not matches else 'found' if len(matches) == 1 else 'ambiguous'}
         i = bisect.bisect_left(keys, target)
         found = i < len(keys) and keys[i] == target
         if operation == 'find':
@@ -57,7 +72,7 @@ def operate(path, operation, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--registry', required=True, type=Path)
-    parser.add_argument('operation', choices=['find', 'create'])
+    parser.add_argument('operation', choices=['find', 'create', 'search'])
     parser.add_argument('target')
     args = parser.parse_args()
     try:
