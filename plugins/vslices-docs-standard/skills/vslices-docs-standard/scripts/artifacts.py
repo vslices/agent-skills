@@ -11,7 +11,7 @@ def operate(path, operation, ident, kind=None, target=None, perspective=None, ta
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if operation == 'register' else fcntl.LOCK_SH)
-        keys, names, artifacts = load(path)
+        keys, names, artifacts, history = load(path)
         if operation == 'for-target':
             if ident not in keys:
                 raise ValueError('target-not-found')
@@ -36,7 +36,7 @@ def operate(path, operation, ident, kind=None, target=None, perspective=None, ta
             raise ValueError('invalid-association')
         artifacts[ident] = item
         validate_artifacts(keys, artifacts)
-        save(path, keys, names, artifacts)
+        save(path, keys, names, artifacts, history)
         return {'registered': True, 'id': ident, **item}
 
 
