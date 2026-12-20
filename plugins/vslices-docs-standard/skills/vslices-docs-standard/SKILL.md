@@ -37,3 +37,6 @@ Usar [casos de evaluación](EVALUATION.md) para revisar la primera experiencia r
 
 ## Modeling outputs as documentary sources
 When generating or updating Documents from Semantic Pressure, Work Semantics Modeling or System Realizations Modeling outputs, read [model-inputs.md](references/model-inputs.md). Treat each output as an independent optional source; preserve revision and element provenance, distinguish accepted knowledge from proposals, and inspect existing Documents before authoring. Do not require or mutate upstream models.
+
+## Dirección de diseño preview.2
+Consultar [responsabilidades de artefactos](references/artifact-responsibilities.md) antes de diseñar contratos o ampliar cobertura. Preservar la independencia de Documents, Nexus y Continuity Paths: referenciar no implica ownership ni eliminación en cascada. La autogestión de preguntas y la ampliación de tipos son dirección experimental acordada, no capacidades ejecutables de la v1 ni cambios normativos ya promovidos.
