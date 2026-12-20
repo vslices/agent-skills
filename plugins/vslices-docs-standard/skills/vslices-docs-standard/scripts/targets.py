@@ -6,6 +6,7 @@ import os
 import re
 import tempfile
 import unicodedata
+import uuid
 from pathlib import Path
 import fcntl
 
@@ -18,9 +19,9 @@ def key(value):
 
 def load(path):
     if not path.exists():
-        return [], {}, {}, []
+        return [], {}, {}, [], {}
     data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts', 'history'} or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
+    if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts', 'history', 'ids'} or type(data['schemaVersion']) is not int or data['schemaVersion'] not in (1, 2) or not isinstance(data['targets'], list):
         raise ValueError('invalid-registry')
     keys = [key(x) for x in data['targets']]
     if any(a >= b for a, b in zip(keys, keys[1:])):
@@ -35,10 +36,18 @@ def load(path):
         if len(set(normalized)) != len(normalized):
             raise ValueError('duplicate-denomination')
     artifacts = data.get('artifacts', {})
-    validate_artifacts(keys, artifacts)
+    ids = data.get('ids', {})
+    if data['schemaVersion'] == 2:
+        if not isinstance(ids, dict) or set(ids) != set(keys) or len(set(stable_id(v) for v in ids.values())) != len(keys):
+            raise ValueError('invalid-target-ids')
+        validate_artifacts(ids.values(), artifacts, stable_id)
+    else:
+        if 'ids' in data:
+            raise ValueError('unexpected-target-ids')
+        validate_artifacts(keys, artifacts)
     history = data.get('history', [])
     redirects(keys, history)
-    return keys, names, artifacts, history
+    return keys, names, artifacts, history, ids
 
 
 def redirects(keys, history):
@@ -61,7 +70,13 @@ def redirects(keys, history):
     return result
 
 
-def validate_artifacts(keys, artifacts):
+def stable_id(value):
+    if not isinstance(value, str) or str(uuid.UUID(value)) != value:
+        raise ValueError('invalid-target-id')
+    return value
+
+
+def validate_artifacts(keys, artifacts, reference=key):
     if not isinstance(artifacts, dict):
         raise ValueError('invalid-artifacts')
     known = set(keys)
@@ -72,14 +87,14 @@ def validate_artifacts(keys, artifacts):
         kind = item.get('kind')
         if kind in ('document', 'nexus'):
             expected = {'kind', 'target'} | ({'perspective'} if kind == 'document' else set())
-            if set(item) != expected or key(item['target']) not in known:
+            if set(item) != expected or reference(item['target']) not in known:
                 raise ValueError('invalid-artifact-target')
             if kind == 'document':
                 key(item['perspective'])
         elif kind == 'path':
             if set(item) != {'kind', 'targets'} or not isinstance(item['targets'], list):
                 raise ValueError('invalid-path')
-            values = [key(t) for t in item['targets']]
+            values = [reference(t) for t in item['targets']]
             if values != sorted(set(values)) or not set(values) <= known:
                 raise ValueError('invalid-path-targets')
         else:
@@ -107,7 +122,7 @@ def denomination_index(keys, names):
 
 
 def operate(path, operation, target, name=None, aliases=None, new_key=None, reason=None):
-    if operation not in ('find', 'search', 'create', 'name', 'rekey'):
+    if operation not in ('find', 'search', 'create', 'name', 'rekey', 'migrate'):
         raise ValueError('invalid-operation')
     if operation not in ('create', 'name') and (name is not None or aliases):
         raise ValueError('unexpected-denominations')
@@ -133,9 +148,21 @@ def operate(path, operation, target, name=None, aliases=None, new_key=None, reas
         target = normalize_name(target)
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name', 'rekey') else fcntl.LOCK_SH)
-        keys, names, artifacts, history = load(path)
+        fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name', 'rekey', 'migrate') else fcntl.LOCK_SH)
+        keys, names, artifacts, history, ids = load(path)
         historical = redirects(keys, history)
+        if operation == 'migrate':
+            if not ids:
+                ids = {k: str(uuid.uuid4()) for k in keys}
+                for item in artifacts.values():
+                    if 'target' in item:
+                        item['target'] = ids[item['target']]
+                    else:
+                        item['targets'] = sorted(ids[k] for k in item['targets'])
+                save(path, keys, names, artifacts, history, ids)
+            return {'migrated': True, 'count': len(ids)}
+        if operation in ('create', 'name', 'rekey') and keys and not ids:
+            raise ValueError('migration-required')
         if operation == 'search':
             index = sorted(set(denomination_index(keys, names)) | {(normalize_name(k), v) for k, v in historical.items()})
             left = bisect.bisect_left(index, (target, ''))
@@ -157,15 +184,11 @@ def operate(path, operation, target, name=None, aliases=None, new_key=None, reas
             bisect.insort(keys, new_key)
             if target in names:
                 names[new_key] = names.pop(target)
-            for item in artifacts.values():
-                if item.get('target') == target:
-                    item['target'] = new_key
-                if item['kind'] == 'path':
-                    item['targets'] = sorted(new_key if k == target else k for k in item['targets'])
+            ids[new_key] = ids.pop(target)
             history.append({'from': target, 'to': new_key, 'reason': reason})
             redirects(keys, history)
-            validate_artifacts(keys, artifacts)
-            save(path, keys, names, artifacts, history)
+            validate_artifacts(ids.values(), artifacts, stable_id)
+            save(path, keys, names, artifacts, history, ids)
             return {'rekeyed': True, 'from': target, 'target': new_key}
         if operation == 'name':
             if not found:
@@ -174,17 +197,18 @@ def operate(path, operation, target, name=None, aliases=None, new_key=None, reas
             if found or target in historical:
                 raise ValueError('target-already-exists')
             keys.insert(i, target)
+            ids[target] = str(uuid.uuid4())
         if entry is not None:
             names[target] = entry
-        save(path, keys, names, artifacts, history)
+        save(path, keys, names, artifacts, history, ids)
         return {'created' if operation == 'create' else 'updated': True, 'target': target}
 
 
-def save(path, keys, names, artifacts, history):
+def save(path, keys, names, artifacts, history, ids):
         fd, temp = tempfile.mkstemp(dir=path.parent)
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as stream:
-                json.dump({'schemaVersion': 1, 'targets': keys, **({'names': names} if names else {}), **({'artifacts': artifacts} if artifacts else {}), **({'history': history} if history else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
+                json.dump({'schemaVersion': 2, 'ids': ids, 'targets': keys, **({'names': names} if names else {}), **({'artifacts': artifacts} if artifacts else {}), **({'history': history} if history else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
                 stream.write('\n')
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -197,8 +221,8 @@ def save(path, keys, names, artifacts, history):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--registry', required=True, type=Path)
-    parser.add_argument('operation', choices=['find', 'create', 'search', 'name', 'rekey'])
-    parser.add_argument('target')
+    parser.add_argument('operation', choices=['find', 'create', 'search', 'name', 'rekey', 'migrate'])
+    parser.add_argument('target', nargs='?', default='registry')
     parser.add_argument('--name')
     parser.add_argument('--alias', action='append', default=[])
     parser.add_argument('--new-key')
