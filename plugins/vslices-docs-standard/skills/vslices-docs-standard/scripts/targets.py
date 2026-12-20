@@ -18,9 +18,9 @@ def key(value):
 
 def load(path):
     if not path.exists():
-        return [], {}, {}
+        return [], {}, {}, []
     data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts'} or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
+    if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts', 'history'} or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
         raise ValueError('invalid-registry')
     keys = [key(x) for x in data['targets']]
     if any(a >= b for a, b in zip(keys, keys[1:])):
@@ -36,7 +36,29 @@ def load(path):
             raise ValueError('duplicate-denomination')
     artifacts = data.get('artifacts', {})
     validate_artifacts(keys, artifacts)
-    return keys, names, artifacts
+    history = data.get('history', [])
+    redirects(keys, history)
+    return keys, names, artifacts, history
+
+
+def redirects(keys, history):
+    if not isinstance(history, list):
+        raise ValueError('invalid-history')
+    result = {}
+    for event in history:
+        if not isinstance(event, dict) or set(event) != {'from', 'to', 'reason'}:
+            raise ValueError('invalid-history-event')
+        old, new = key(event['from']), key(event['to'])
+        normalize_name(event['reason'])
+        if old == new or old in result or new in result or old in keys:
+            raise ValueError('invalid-key-history')
+        for k in result:
+            if result[k] == old:
+                result[k] = new
+        result[old] = new
+    if not set(result.values()) <= set(keys):
+        raise ValueError('dangling-key-history')
+    return result
 
 
 def validate_artifacts(keys, artifacts):
@@ -107,9 +129,10 @@ def operate(path, operation, target, name=None, aliases=None):
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name') else fcntl.LOCK_SH)
-        keys, names, artifacts = load(path)
+        keys, names, artifacts, history = load(path)
+        historical = redirects(keys, history)
         if operation == 'search':
-            index = denomination_index(keys, names)
+            index = sorted(set(denomination_index(keys, names)) | {(normalize_name(k), v) for k, v in historical.items()})
             left = bisect.bisect_left(index, (target, ''))
             right = bisect.bisect_right(index, (target, chr(0x10ffff)))
             matches = [k for _, k in index[left:right]]
@@ -117,17 +140,19 @@ def operate(path, operation, target, name=None, aliases=None):
         i = bisect.bisect_left(keys, target)
         found = i < len(keys) and keys[i] == target
         if operation == 'find':
+            if target in historical:
+                return {'found': True, 'target': historical[target], 'redirectedFrom': target}
             return {'found': found, 'target': target}
         if operation == 'name':
             if not found:
                 raise ValueError('target-not-found')
         else:
-            if found:
+            if found or target in historical:
                 raise ValueError('target-already-exists')
             keys.insert(i, target)
         if entry is not None:
             names[target] = entry
-        save(path, keys, names, artifacts)
+        save(path, keys, names, artifacts, history)
         return {'created' if operation == 'create' else 'updated': True, 'target': target}
 
 
@@ -135,7 +160,7 @@ def save(path, keys, names, artifacts):
         fd, temp = tempfile.mkstemp(dir=path.parent)
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as stream:
-                json.dump({'schemaVersion': 1, 'targets': keys, **({'names': names} if names else {}), **({'artifacts': artifacts} if artifacts else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
+                json.dump({'schemaVersion': 1, 'targets': keys, **({'names': names} if names else {}), **({'artifacts': artifacts} if artifacts else {}), **({'history': history} if history else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
                 stream.write('\n')
                 stream.flush()
                 os.fsync(stream.fileno())
