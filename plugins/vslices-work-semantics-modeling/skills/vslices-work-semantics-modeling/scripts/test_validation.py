@@ -26,3 +26,24 @@ class ValidationTests(unittest.TestCase):
         e=next(e for e in self.d["elements"] if e["id"]==v["from"])
         e["interpretations"][0]["state"]="Partial"
         self.assertIn("unsettled-endpoint",[f["code"] for f in diagnose(self.d)["findings"]])
+
+    def test_review_preserves_evidence(self):
+        report=diagnose(self.d)
+        self.assertEqual(report["revision"],self.d["revision"])
+        self.assertEqual(report["sources"],self.d["sources"])
+        self.assertEqual(report["dimensions"]["coherence"],"not-assessed")
+        self.assertEqual(report["dimensions"]["cohesion"],"not-assessed")
+        self.assertTrue(report["semanticReviews"])
+        for review in report["semanticReviews"]:
+            self.assertEqual(review["status"],"pending")
+            self.assertEqual(len(review["subjects"]),3)
+            for subject in review["subjects"]:
+                e=next(e for e in self.d["elements"] if e["id"]==subject["elementId"])
+                self.assertEqual(subject["interpretation"]["id"],e["currentInterpretationId"])
+                self.assertEqual(subject["interpretation"]["provenance"],e["interpretations"][0]["provenance"])
+    def test_integrity_error_not_semantic_verdict(self):
+        v=self.relation()
+        v["from"],v["to"]=v["to"],v["from"]
+        report=diagnose(self.d)
+        self.assertEqual(report["dimensions"]["integrity"],"errors-detected")
+        self.assertEqual(report["dimensions"]["coherence"],"not-assessed")
