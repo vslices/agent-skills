@@ -4,8 +4,14 @@ import json
 from pathlib import Path
 from context_model import load, derive
 RULES = {"executes":["profile","workFlow"],"assumes":["actor","profile"]}
+QUESTIONS = {"executes":"Do profile capacities and responsibilities justify executing this work flow?","assumes":"Does the actor's contextual participation justify assuming this profile?","belongsTo":"Does the work unit contribute to the containing unit's purpose?"}
+def review_subject(e):
+    a=next((a for a in e["interpretations"] if a["id"]==e["currentInterpretationId"]),None)
+    return {"elementId":e["id"],"kind":e["kind"],"state":derive(e),"interpretation":a}
+
 def diagnose(d):
     findings=[]
+    reviews=[]
     elements={e["id"]:e for e in d["elements"]}
     for e in elements.values():
         state=derive(e)
@@ -23,7 +29,9 @@ def diagnose(d):
             if derive(endpoint)!="Defined":
                 findings.append(dict(code="unsettled-endpoint",severity="warning",elementId=e["id"],detail=endpoint["id"]))
         findings.append(dict(code="review-rationale",severity="review",elementId=e["id"],detail=v["justification"]))
-    return {"contextId":d["id"],"revision":d["revision"],"findings":findings}
+        subjects=[review_subject(x) for x in (e,left,right)]
+        reviews.append({"id":"relation:"+e["id"],"status":"pending","dimensions":["coherence","cohesion"],"question":QUESTIONS.get(v["predicate"],"Are the meanings compatible and is this relationship justified?"),"subjects":subjects})
+    return {"contextId":d["id"],"revision":d["revision"],"findings":findings,"semanticReviews":reviews,"sources":d["sources"],"dimensions":{"integrity":"errors-detected" if any(f["severity"]=="error" for f in findings) else "no-detected-errors","coherence":"not-assessed","cohesion":"not-assessed"}}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("context",type=Path)
