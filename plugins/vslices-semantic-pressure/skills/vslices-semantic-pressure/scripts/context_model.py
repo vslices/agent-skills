@@ -182,12 +182,25 @@ def validate(context, previous=None):
                 require(refkind == expected, f'{ident}: reference {ref} expected {expected}')
             elif kind == 'answer' and ref == obj.get('absorbedInto'):
                 require(refkind == 'answer', f'{ident}: absorbedInto not answer')
+    # Absorption retains a distinct alternative in the same question.
+    for ident, (kind, obj, parent, _) in index.items():
+        if kind == 'answer' and obj.get('state') == 'Absorbed':
+            target = obj['absorbedInto']
+            require(target != ident and index[target][2] is parent,
+                    f'{ident}: absorption must target another answer in the same question')
+    # Consequence dependencies must admit an ordering, even while pending.
+    graph = {c['id']: set(c['dependsOn']) for c in context['pendingConsequences']}
+    while graph:
+        ready = {ident for ident, deps in graph.items() if not deps}
+        require(bool(ready), 'circular consequence dependencies')
+        graph = {ident: deps - ready for ident, deps in graph.items() if ident not in ready}
     # Acceptance of dependent consequences cannot predate approval of their dependencies.
     for c in context['pendingConsequences']:
         if c['state'] == 'Approved':
             require(all(index[d][1]['state'] == 'Approved' for d in c['dependsOn']),
                     f"consequence {c['id']}: dependent approval not present")
     if previous is not None:
+        require(context['contextId'] == previous['contextId'], 'context identity changed')
         require(context['revision'] == previous['revision'] + 1, 'revision must increment once')
         require(context['previousRevision'] == previous['revision'], 'previousRevision must match old revision')
         old = visit(previous)
