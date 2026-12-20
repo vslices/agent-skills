@@ -17,3 +17,20 @@ class DiagnosisTests(unittest.TestCase):
         for r in report['semanticReviews']:
             self.assertEqual(r['status'],'pending')
             self.assertTrue(set(r['subjectIds']) <= set(report['subjects']))
+
+    def test_incremental_answer_change(self):
+        from test_context import ContextTests, op_transition
+        case=ContextTests()
+        case.setUp()
+        try:
+            case.setup_question()
+            old=copy.deepcopy(case.data)
+            case.mutate(op_transition('A1','Answered'))
+            report=diagnose(case.data,old)
+            ids={r['id'] for r in report['semanticReviews']}
+            self.assertIn('answer:Q1',ids)
+            self.assertIn('summary:T1-summary',ids)
+            self.assertNotIn('topic:T2',ids)
+            self.assertEqual(report['scope'],'incremental-candidates')
+        finally:
+            case.tearDown()
