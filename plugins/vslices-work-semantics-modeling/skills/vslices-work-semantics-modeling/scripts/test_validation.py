@@ -47,3 +47,19 @@ class ValidationTests(unittest.TestCase):
         report=diagnose(self.d)
         self.assertEqual(report["dimensions"]["integrity"],"errors-detected")
         self.assertEqual(report["dimensions"]["coherence"],"not-assessed")
+
+    def test_semantic_fixtures_are_structurally_valid(self):
+        import json
+        import jsonschema
+        root=Path(__file__).resolve().parent.parent
+        schema=json.loads((root/"assets/context.schema.json").read_text(encoding="utf-8"))
+        cases=json.loads((root/"references/evaluation-cases.json").read_text(encoding="utf-8"))
+        for case in cases:
+            with self.subTest(case=case["path"]):
+                d=load(root/case["path"])
+                jsonschema.validate(d,schema)
+                report=diagnose(d)
+                self.assertEqual(report["dimensions"]["integrity"],"no-detected-errors")
+                self.assertEqual(report["dimensions"]["coherence"],"not-assessed")
+                self.assertIn("relation:"+case["target"],[r["id"] for r in report["semanticReviews"]])
+                self.assertNotIn("expected",json.dumps(report))
