@@ -32,3 +32,6 @@ description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usua
 ## Límites
 
 No reemplazar investigación, autoridad humana o fuentes externas por coherencia textual. No modificar canónicos de Method ni iniciar el skill Docs Standard. El esquema JSON, nombres de estado, CLI y `Absorbed` son elecciones de esta v1, no invariantes universales de Semantic Pressure. Consultar [patrones de interacción](references/interaction-patterns.md) y [máquinas de estado](references/state-machines.md) al enfrentar bordes, y registrar fallos para revisión por evidencia.
+
+## Diagnostico de revision (experimental)
+Ejecutar `python scripts/diagnose_context.py <archivo> [--previous <revision>]` para recuperar solicitudes de revision de solo lectura. Usar el alcance incremental como candidatos, no como prueba de cobertura semantica; revisar el contexto completo antes del cierre. Resolver subjectIds mediante subjects y consultas get/history/references cuando falte evidencia. Examinar coherencia, cohesion y continuidad por separado. Registrar razon y evidencia de cada hallazgo; no convertir solicitudes pendientes en veredictos ni modificar estados sin las decisiones exigidas por el contrato. El diagnostico no reemplaza la revision de continuidad ni el JSON original.
