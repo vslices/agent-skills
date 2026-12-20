@@ -56,6 +56,24 @@ class TargetTests(unittest.TestCase):
             self.assertEqual(self.run_op('create', 'b')[0], 1)
             self.assertEqual(self.path.read_text(), raw)
 
+    def test_scope(self):
+        self.assertEqual(self.run_op('create', 'payment')[0], 0)
+        self.path = self.path.with_name('other.json')
+        self.assertFalse(self.run_op('find', 'payment')[1]['found'])
+        self.assertEqual(self.run_op('create', 'payment')[0], 0)
+
+    def test_search(self):
+        self.run_op('create', 'payment.authorization')
+        self.assertEqual(self.run_op('search', ' PAYMENT  Authorization ')[1]['matches'], ['payment.authorization'])
+        self.run_op('create', 'payment-authorization')
+        self.assertEqual(self.run_op('search', 'payment authorization')[1]['status'], 'ambiguous')
+        self.assertEqual(self.run_op('search', 'missing')[1]['status'], 'not-found')
+        self.assertEqual(self.run_op('search', '   ')[0], 1)
+
+    def test_boolean_version(self):
+        self.path.write_text('{"schemaVersion":true,"targets":[]}')
+        self.assertEqual(self.run_op('create', 'payment')[0], 1)
+
     def test_invalid(self):
         self.assertEqual(self.run_op('create', 'Payment Authorization')[0], 1)
         self.assertFalse(self.path.exists())
