@@ -9,14 +9,31 @@ def diagnose(context, previous=None):
     selected=set(index)
     if previous is not None:
         old=validate(previous)
-        selected={i for i,(k,o,p,t) in index.items() if i not in old or projection(k,o)!=projection(k,old[i][1]) or (p or {}).get('id')!=(old[i][2] or {}).get('id')}
-        # One-hop references and containment; candidates, not complete semantic impact.
+        # Compare local content, including history, without treating descendants
+        # or revision bookkeeping as changes to their ancestors.
+        def local(k,o):
+            return {key:value for key,value in o.items() if key not in
+                    ('topics','subtopics','questions','answers','summary','events',
+                     'sources','pendingConsequences','revision','previousRevision')}
+        selected={i for i,(k,o,p,t) in index.items() if k not in ('event','context') and
+                  (i not in old or local(k,o)!=local(k,old[i][1]) or
+                   (p or {}).get('id')!=(old[i][2] or {}).get('id'))}
         changed=set(selected)
-        for i,(k,o,p,t) in index.items():
-            links=set(refs(k,o))
-            if p: links.add(p['id'])
-            if i in changed: selected.update(links)
-            if links & changed: selected.add(i)
+        # Include old and new reference edges, so removed citations are visible.
+        for snapshot in (old,index):
+            for i,(k,o,p,t) in snapshot.items():
+                if k in ('event','context'): continue
+                links=set(refs(k,o))
+                if p and p['id']!=context['id']: links.add(p['id'])
+                if i in changed: selected.update(links)
+                if links & changed: selected.add(i)
+        # Lift affected answers to questions and affected questions to summaries.
+        for i in list(selected):
+            k,o,p,t=index[i]
+            if k=='answer': selected.add(p['id'])
+            if t: selected.update((t['id'],t['summary']['id']))
+        if context['orientation']['id'] in changed:
+            selected=set(index)
     reviews=[]
     def request(kind, ident, dimensions, question, subjects):
         reviews.append(dict(id=kind+':'+ident,status='pending',dimensions=dimensions,question=question,subjectIds=list(dict.fromkeys(subjects))))
