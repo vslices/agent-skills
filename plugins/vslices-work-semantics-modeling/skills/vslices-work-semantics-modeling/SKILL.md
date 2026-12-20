@@ -35,3 +35,6 @@ Derivar el estado del elemento de la interpretacion vigente; no mantener un esta
 Tipos iniciales: actor, profile, workChain, workProcess, workFlow, relation. Las relaciones son elementos revisables con value.from, value.predicate, value.to y justificacion. No imponer relaciones no sustentadas por el dominio.
 
 Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato inicial no sustituye las fuentes canonicas ni implica que la implementacion de persistencia este completa.
+
+## Validacion individual
+Ejecutar `python scripts/validate_context.py CONTEXT.json` sobre el contexto propio. Consultar `references/validation.md` para interpretar los hallazgos y realizar la revision semantica. No requerir artefactos de otras skills. No confundir integridad determinista con suficiencia semantica.

@@ -1,0 +1,3 @@
+# Independent validation
+
+Run `python scripts/validate_context.py CONTEXT.json`. The existing context loader checks structural and referential integrity. The diagnostic adds experimental endpoint rules for known predicates: {"executes":["profile","workFlow"],"assumes":["actor","profile"]}. Unknown predicates remain open to semantic review, not automatically invalid. Review rationale, compatibility of meaning, sufficiency and evidence; record unresolved questions rather than inventing relationships. Partial or invalidated endpoints are warnings, not automatic invalidations. Exit 0 means no detected deterministic errors, not semantic approval. No other skill is required.
