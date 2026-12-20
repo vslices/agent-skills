@@ -18,9 +18,9 @@ def key(value):
 
 def load(path):
     if not path.exists():
-        return [], {}
+        return [], {}, {}
     data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, dict) or set(data) not in ({'schemaVersion', 'targets'}, {'schemaVersion', 'targets', 'names'}) or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
+    if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts'} or type(data['schemaVersion']) is not int or data['schemaVersion'] != 1 or not isinstance(data['targets'], list):
         raise ValueError('invalid-registry')
     keys = [key(x) for x in data['targets']]
     if any(a >= b for a, b in zip(keys, keys[1:])):
@@ -34,7 +34,34 @@ def load(path):
         normalized = [normalize_name(x) for x in [entry['name']] + entry['aliases']]
         if len(set(normalized)) != len(normalized):
             raise ValueError('duplicate-denomination')
-    return keys, names
+    artifacts = data.get('artifacts', {})
+    validate_artifacts(keys, artifacts)
+    return keys, names, artifacts
+
+
+def validate_artifacts(keys, artifacts):
+    if not isinstance(artifacts, dict):
+        raise ValueError('invalid-artifacts')
+    known = set(keys)
+    for ident, item in artifacts.items():
+        key(ident)
+        if not isinstance(item, dict):
+            raise ValueError('invalid-artifact')
+        kind = item.get('kind')
+        if kind in ('document', 'nexus'):
+            expected = {'kind', 'target'} | ({'perspective'} if kind == 'document' else set())
+            if set(item) != expected or key(item['target']) not in known:
+                raise ValueError('invalid-artifact-target')
+            if kind == 'document':
+                key(item['perspective'])
+        elif kind == 'path':
+            if set(item) != {'kind', 'targets'} or not isinstance(item['targets'], list):
+                raise ValueError('invalid-path')
+            values = [key(t) for t in item['targets']]
+            if values != sorted(set(values)) or not set(values) <= known:
+                raise ValueError('invalid-path-targets')
+        else:
+            raise ValueError('invalid-artifact-kind')
 
 
 def normalize_name(value):
@@ -80,7 +107,7 @@ def operate(path, operation, target, name=None, aliases=None):
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name') else fcntl.LOCK_SH)
-        keys, names = load(path)
+        keys, names, artifacts = load(path)
         if operation == 'search':
             index = denomination_index(keys, names)
             left = bisect.bisect_left(index, (target, ''))
@@ -100,10 +127,15 @@ def operate(path, operation, target, name=None, aliases=None):
             keys.insert(i, target)
         if entry is not None:
             names[target] = entry
+        save(path, keys, names, artifacts)
+        return {'created' if operation == 'create' else 'updated': True, 'target': target}
+
+
+def save(path, keys, names, artifacts):
         fd, temp = tempfile.mkstemp(dir=path.parent)
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as stream:
-                json.dump({'schemaVersion': 1, 'targets': keys, **({'names': names} if names else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
+                json.dump({'schemaVersion': 1, 'targets': keys, **({'names': names} if names else {}), **({'artifacts': artifacts} if artifacts else {})}, stream, indent=2, ensure_ascii=False, sort_keys=True)
                 stream.write('\n')
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -111,7 +143,6 @@ def operate(path, operation, target, name=None, aliases=None):
         finally:
             if os.path.exists(temp):
                 os.unlink(temp)
-        return {'created' if operation == 'create' else 'updated': True, 'target': target}
 
 
 def main():
