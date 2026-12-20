@@ -4,6 +4,7 @@ on:
     branches: [feat/modeling-context-preview-2, main]
   pull_request:
     paths:
+      - 'plugins/vslices-semantic-pressure/**'
       - 'plugins/vslices-work-semantics-modeling/**'
       - 'plugins/vslices-system-realizations-modeling/**'
       - '.github/workflows/modeling-context-tests.yml'
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skill: [vslices-work-semantics-modeling, vslices-system-realizations-modeling]
+        skill: [vslices-semantic-pressure, vslices-work-semantics-modeling, vslices-system-realizations-modeling]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
