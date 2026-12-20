@@ -17,8 +17,8 @@ class TargetTests(unittest.TestCase):
     def cmd(self, op, key):
         return [sys.executable, str(SCRIPT), '--registry', str(self.path), op, key]
 
-    def run_op(self, op, key):
-        r = subprocess.run(self.cmd(op, key), capture_output=True, text=True)
+    def run_op(self, op, key, *options):
+        r = subprocess.run(self.cmd(op, key) + list(options), capture_output=True, text=True)
         return r.returncode, json.loads(r.stdout)
 
     def test_empty(self):
@@ -73,6 +73,32 @@ class TargetTests(unittest.TestCase):
     def test_boolean_version(self):
         self.path.write_text('{"schemaVersion":true,"targets":[]}')
         self.assertEqual(self.run_op('create', 'payment')[0], 1)
+
+    def test_names(self):
+        self.assertEqual(self.run_op('create', 'payments.authorization', '--name', 'Autorización de pago', '--alias', 'Payment approval')[0], 0)
+        for label in [' AUTORIZACIÓN  DE PAGO ', 'Payment approval', 'payments.authorization']:
+            self.assertEqual(self.run_op('search', label)[1]['matches'], ['payments.authorization'])
+        self.assertEqual(self.run_op('name', 'payments.authorization', '--name', 'Aprobación de pago', '--alias', 'Autorización de pago')[0], 0)
+        self.assertTrue(self.run_op('find', 'payments.authorization')[1]['found'])
+        self.assertEqual(self.run_op('search', 'Payment approval')[1]['status'], 'not-found')
+        self.assertEqual(self.run_op('search', 'Autorización de pago')[1]['matches'], ['payments.authorization'])
+
+    def test_name_collision(self):
+        for k in ['a', 'b']:
+            self.assertEqual(self.run_op('create', k, '--name', 'Pago')[0], 0)
+        self.assertEqual(self.run_op('search', 'pago')[1]['matches'], ['a', 'b'])
+
+    def test_name_rejection(self):
+        self.run_op('create', 'a')
+        before = self.path.read_bytes()
+        for op, k, opts in [('name', 'missing', ['--name', 'Pago']), ('name', 'a', ['--name', 'Pago', '--alias', ' PAGO ']), ('create', 'a', ['--name', 'Otro'])]:
+            self.assertEqual(self.run_op(op, k, *opts)[0], 1)
+            self.assertEqual(self.path.read_bytes(), before)
+
+    def test_legacy_names(self):
+        self.path.write_text('{"schemaVersion":1,"targets":["a"]}')
+        self.assertEqual(self.run_op('name', 'a', '--name', 'Pago')[0], 0)
+        self.assertEqual(self.run_op('search', 'Pago')[1]['matches'], ['a'])
 
     def test_invalid(self):
         self.assertEqual(self.run_op('create', 'Payment Authorization')[0], 1)
