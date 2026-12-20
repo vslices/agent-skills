@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "system-realizations",
+  "id": "evaluation-contradiction",
+  "contextId": "evaluation-contradiction",
+  "revision": 0,
+  "previousRevision": null,
+  "orientation": {
+    "id": "orientation",
+    "text": "Synthetic integration scenario",
+    "confirmed": true,
+    "history": []
+  },
+  "activity": {
+    "id": "activity",
+    "phase": "exploring"
+  },
+  "elements": [
+    {
+      "id": "scope",
+      "kind": "scope",
+      "currentInterpretationId": "scope-v1",
+      "interpretations": [
+        {
+          "id": "scope-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Autorizacion de pago",
+            "purpose": "Registrar autorizacion",
+            "limits": [
+              "No ejecutar transferencia"
+            ]
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "kind": "space",
+      "currentInterpretationId": "payment-v1",
+      "interpretations": [
+        {
+          "id": "payment-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Solicitud de pago",
+            "meaning": "Solicitud evaluable"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "amount",
+      "kind": "point",
+      "currentInterpretationId": "amount-v1",
+      "interpretations": [
+        {
+          "id": "amount-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Monto",
+            "meaning": "Importe solicitado"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "approved",
+      "kind": "condition",
+      "currentInterpretationId": "approved-v1",
+      "interpretations": [
+        {
+          "id": "approved-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Revision aprobada",
+            "meaning": "Revision tecnica favorable"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "kind": "feature",
+      "currentInterpretationId": "feature-v1",
+      "interpretations": [
+        {
+          "id": "feature-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Autorizar pago",
+            "intention": "Registrar decision",
+            "inputs": [
+              "Solicitud"
+            ],
+            "outputs": [
+              "Autorizacion"
+            ],
+            "conditions": [
+              "Revision aprobada"
+            ]
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "capability",
+      "kind": "capability",
+      "currentInterpretationId": "capability-v1",
+      "interpretations": [
+        {
+          "id": "capability-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Persistir decision",
+            "need": "Conservar autorizacion",
+            "operations": [
+              "Registrar"
+            ],
+            "guarantees": [
+              "Las decisiones se descartan inmediatamente"
+            ]
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "kind": "contract",
+      "currentInterpretationId": "contract-v1",
+      "interpretations": [
+        {
+          "id": "contract-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Registro de decision",
+            "commitments": [
+              "Conservar decision"
+            ]
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "kind": "semanticGroup",
+      "currentInterpretationId": "group-v1",
+      "interpretations": [
+        {
+          "id": "group-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Autorizaciones",
+            "purpose": "Agrupar decisiones",
+            "justification": "Responsabilidad compartida"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "unit",
+      "kind": "solutionUnit",
+      "currentInterpretationId": "unit-v1",
+      "interpretations": [
+        {
+          "id": "unit-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Servicio de pagos",
+            "responsibilities": [
+              "Autorizar pago"
+            ],
+            "authority": "Decisiones de pago",
+            "justification": "Autoridad funcional"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-0",
+      "kind": "relation",
+      "currentInterpretationId": "relation-0-v1",
+      "interpretations": [
+        {
+          "id": "relation-0-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "feature",
+            "predicate": "requires",
+            "to": "approved",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-1",
+      "kind": "relation",
+      "currentInterpretationId": "relation-1-v1",
+      "interpretations": [
+        {
+          "id": "relation-1-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "feature",
+            "predicate": "uses",
+            "to": "capability",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-2",
+      "kind": "relation",
+      "currentInterpretationId": "relation-2-v1",
+      "interpretations": [
+        {
+          "id": "relation-2-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "capability",
+            "predicate": "honors",
+            "to": "contract",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-3",
+      "kind": "relation",
+      "currentInterpretationId": "relation-3-v1",
+      "interpretations": [
+        {
+          "id": "relation-3-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "payment",
+            "predicate": "contains",
+            "to": "amount",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-4",
+      "kind": "relation",
+      "currentInterpretationId": "relation-4-v1",
+      "interpretations": [
+        {
+          "id": "relation-4-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "unit",
+            "predicate": "owns",
+            "to": "feature",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    }
+  ],
+  "openQuestions": [],
+  "pendingConsequences": [],
+  "events": [],
+  "sources": [
+    {
+      "id": "scenario-source",
+      "uri": "urn:vslices:synthetic:system-realizations",
+      "role": "synthetic fixture"
+    }
+  ]
+}
