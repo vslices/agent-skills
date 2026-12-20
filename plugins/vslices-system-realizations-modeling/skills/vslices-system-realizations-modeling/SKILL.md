@@ -35,3 +35,6 @@ Derivar el estado del elemento de la interpretacion vigente; no mantener un esta
 Tipos iniciales: scope, space, point, feature, capability, contract, condition, semanticGroup, solutionUnit, relation. Las relaciones son elementos revisables con value.from, value.predicate, value.to y justificacion. No imponer relaciones no sustentadas por el dominio.
 
 Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato inicial no sustituye las fuentes canonicas ni implica que la implementacion de persistencia este completa.
+
+## Continuidad entre modelos (experimental)
+Cuando existan contextos de Work Semantics y System Realizations relacionados, consultar `references/continuity.md`. Validar ambos contextos individualmente y ejecutar `scripts/continuity.py` con correspondencias explicitas. Distinguir errores deterministas, advertencias y revision semantica. No inferir relaciones por nombres ni exigir correspondencia organizacional universal. No presentar el diagnostico como prueba de suficiencia semantica.
