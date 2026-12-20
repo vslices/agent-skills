@@ -34,3 +34,6 @@ Realizar una **continuidad buscada** mediante artefactos que permitan conservar,
 - No añadir una nueva definición normativa de Path o Document ni activar Semantic Pressure. La generación autónoma de Paths está diferida en [issue #4](https://github.com/vslices/agent-skills/issues/4).
 
 Usar [casos de evaluación](EVALUATION.md) para revisar la primera experiencia real antes de extender la semántica o los mecanismos.
+
+## Modeling outputs as documentary sources
+When generating or updating Documents from Semantic Pressure, Work Semantics Modeling or System Realizations Modeling outputs, read [model-inputs.md](references/model-inputs.md). Treat each output as an independent optional source; preserve revision and element provenance, distinguish accepted knowledge from proposals, and inspect existing Documents before authoring. Do not require or mutate upstream models.
