@@ -106,8 +106,8 @@ def denomination_index(keys, names):
     return sorted(pairs)
 
 
-def operate(path, operation, target, name=None, aliases=None):
-    if operation not in ('find', 'search', 'create', 'name'):
+def operate(path, operation, target, name=None, aliases=None, new_key=None, reason=None):
+    if operation not in ('find', 'search', 'create', 'name', 'rekey'):
         raise ValueError('invalid-operation')
     if operation not in ('create', 'name') and (name is not None or aliases):
         raise ValueError('unexpected-denominations')
@@ -115,6 +115,11 @@ def operate(path, operation, target, name=None, aliases=None):
         raise ValueError('name-required')
     if aliases and name is None:
         raise ValueError('name-required')
+    if operation == 'rekey':
+        new_key = key(new_key)
+        normalize_name(reason)
+    elif new_key is not None or reason is not None:
+        raise ValueError('unexpected-rekey-options')
     entry = None
     if name is not None:
         aliases = aliases or []
@@ -128,7 +133,7 @@ def operate(path, operation, target, name=None, aliases=None):
         target = normalize_name(target)
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name') else fcntl.LOCK_SH)
+        fcntl.flock(lock, fcntl.LOCK_EX if operation in ('create', 'name', 'rekey') else fcntl.LOCK_SH)
         keys, names, artifacts, history = load(path)
         historical = redirects(keys, history)
         if operation == 'search':
@@ -143,6 +148,25 @@ def operate(path, operation, target, name=None, aliases=None):
             if target in historical:
                 return {'found': True, 'target': historical[target], 'redirectedFrom': target}
             return {'found': found, 'target': target}
+        if operation == 'rekey':
+            if not found:
+                raise ValueError('target-not-found')
+            if new_key in keys or new_key in historical:
+                raise ValueError('target-already-exists')
+            keys.remove(target)
+            bisect.insort(keys, new_key)
+            if target in names:
+                names[new_key] = names.pop(target)
+            for item in artifacts.values():
+                if item.get('target') == target:
+                    item['target'] = new_key
+                if item['kind'] == 'path':
+                    item['targets'] = sorted(new_key if k == target else k for k in item['targets'])
+            history.append({'from': target, 'to': new_key, 'reason': reason})
+            redirects(keys, history)
+            validate_artifacts(keys, artifacts)
+            save(path, keys, names, artifacts, history)
+            return {'rekeyed': True, 'from': target, 'target': new_key}
         if operation == 'name':
             if not found:
                 raise ValueError('target-not-found')
@@ -173,13 +197,15 @@ def save(path, keys, names, artifacts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--registry', required=True, type=Path)
-    parser.add_argument('operation', choices=['find', 'create', 'search', 'name'])
+    parser.add_argument('operation', choices=['find', 'create', 'search', 'name', 'rekey'])
     parser.add_argument('target')
     parser.add_argument('--name')
     parser.add_argument('--alias', action='append', default=[])
+    parser.add_argument('--new-key')
+    parser.add_argument('--reason')
     args = parser.parse_args()
     try:
-        print(json.dumps(operate(args.registry, args.operation, args.target, args.name, args.alias)))
+        print(json.dumps(operate(args.registry, args.operation, args.target, args.name, args.alias, args.new_key, args.reason)))
     except (ValueError, OSError) as error:
         print(json.dumps({'error': str(error), 'target': args.target}))
         return 1
