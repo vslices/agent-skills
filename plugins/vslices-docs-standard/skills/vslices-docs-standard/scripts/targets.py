@@ -180,7 +180,7 @@ def operate(path, operation, target, name=None, aliases=None, new_key=None, reas
         return {'created' if operation == 'create' else 'updated': True, 'target': target}
 
 
-def save(path, keys, names, artifacts):
+def save(path, keys, names, artifacts, history):
         fd, temp = tempfile.mkstemp(dir=path.parent)
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as stream:
