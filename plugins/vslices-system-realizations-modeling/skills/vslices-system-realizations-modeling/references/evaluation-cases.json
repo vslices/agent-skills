@@ -16,5 +16,23 @@
     "target": "relation-2",
     "expected": "supported",
     "dimension": "coherence"
+  },
+  {
+    "path": "assets/evaluation/cohesion-a.json",
+    "target": "relation-3",
+    "dimension": "cohesion",
+    "expected": "supported"
+  },
+  {
+    "path": "assets/evaluation/cohesion-b.json",
+    "target": "relation-3",
+    "dimension": "cohesion",
+    "expected": "insufficient-evidence"
+  },
+  {
+    "path": "assets/evaluation/cohesion-c.json",
+    "target": "relation-3",
+    "dimension": "cohesion",
+    "expected": "insufficient-evidence"
   }
 ]
