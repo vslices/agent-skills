@@ -90,3 +90,5 @@ En DS-05.6 la composición ejecutable cubría Documents registrados y sus pregun
 ## Selección de responsabilidad para Documents typeless
 
 Preferir una pregunta base registrada pertinente. Una instancia typeless requiere la pregunta raíz propia y la razón concreta por la cual su responsabilidad no encaja en los tipos registrados, además de la asociación explícita con target. Conserva IDs, fragmentos, procedencia y referencias con los mismos mecanismos; no atribuye su pregunta a una definición normativa. Consultar [selección](type-selection.md).
+
+En preview.2 esta representación Markdown histórica se distingue de la instancia canónica JSON. [DS-09](projection.md) ofrece una proyección determinista de las tres familias; no editar las vistas para alterar conocimiento.

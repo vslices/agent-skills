@@ -47,3 +47,7 @@ Automated cases: `test_typeless.py` covers explicit association, no fallback fro
 ## DS-08 — Escritura localizada
 
 `test_editing.py`: modificar por ID preservando ramas, citas históricas y limitaciones; preview y stale digest, no-op, lote fallido sin modificación, evidencia nueva exacta, reparent sin cascada, protección de pregunta definida, operaciones de respuesta/fragmento/limitación, grafo, referencias entrantes y desvinculación explícita, rechazo de destinos fuera del alcance para nuevos enlaces, CLI y fallo simulado de reemplazo. No se afirma impacto semántico, transacción multiarchivo ni fidelidad de autoría.
+
+## DS-09 — Proyección Markdown
+
+`test_projection.py`: las tres familias, los 61 tipos y typeless; fuentes exactas desduplicadas, árbol profundo y grafo cíclico, enlaces que resuelven a anclas granulares, metadata.relates solo para relaciones directas elegibles, independencia del JSON, actualización y check deterministas, no-op, alcance parcial, protección de archivos manuales, rutas y symlinks, escapado de texto y CLI. No se afirma conformance con Tooling ni evaluación conductual/semántica.

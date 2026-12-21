@@ -50,3 +50,7 @@ Al producir o actualizar un documento:
 5. Evitar ciclos de referencias imposibles de navegar, referencias inexistentes, destinos ambiguos y tags convertidos tácitamente en aristas causales.
 
 No realizar el mecanismo candidato `Documentary Reinterpretation` aquí; eso requiere una coordinación e interpretación propias. El skill atómico Docs Standard **conserva la base documental** que puede permitir su aplicación futura.
+
+## Preview.2 — persistencia JSON y proyección DS-09
+
+El contrato anterior describe la representación Markdown normativa. En preview.2, la referencia tipada del JSON es la única instancia canónica; [DS-09](projection.md) proyecta metadata.relates solo para relaciones directas de Document typed a Document typed con destino mapeado. Las relaciones granulares conservan sus anclas en la vista; no ampliar su responsabilidad. Tags no forman aún parte del contrato JSON; no fabricarlos en esta proyección. La revisión de candidatos a impacto sigue sin propagación automática.
