@@ -249,6 +249,13 @@ def save(path, instance, *, previous=None):
     Cooperating writers share the lock, like the existing target registry.
     """
     path = Path(path).resolve()
+    with open(str(path) + '.lock', 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _save_locked(path, instance, previous=previous)
+
+
+def _save_locked(path, instance, *, previous=None):
+    """Internal operation; caller must hold the destination lock."""
     if previous is None:
         validate(instance, persisted=False)
         result = {**deepcopy(instance), 'schemaVersion': SCHEMA_VERSION, 'revision': 1}
@@ -262,13 +269,11 @@ def save(path, instance, *, previous=None):
         if encode(result) != encode(previous):
             result['revision'] += 1
     raw = encode(result)
-    with open(str(path) + '.lock', 'a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        if previous is None:
-            require(not path.exists(), 'instance-already-exists')
-        else:
-            require(path.exists() and encode(load(path)) == encode(previous), 'stale-instance')
-            if result['revision'] == previous['revision']:
-                return result
-        _atomic_write(path, raw)
+    if previous is None:
+        require(not path.exists(), 'instance-already-exists')
+    else:
+        require(path.exists() and encode(load(path)) == encode(previous), 'stale-instance')
+        if result['revision'] == previous['revision']:
+            return result
+    _atomic_write(path, raw)
     return result

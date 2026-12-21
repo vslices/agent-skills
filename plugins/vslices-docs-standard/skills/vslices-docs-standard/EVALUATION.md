@@ -43,3 +43,7 @@ Automated cases: `test_typeless.py` covers explicit association, no fallback fro
 ## DS-07 — Validación transversal
 
 `test_validation.py`: alcance válido con las tres familias, 61 tipos y tres typeless, rekey, corrupción deliberada de asociación/definición/IDs/padres/limitaciones/grafo/referencias/citas, fuentes históricas múltiples, ausencia de snapshot o destino en alcance parcial, rechazo de claves JSON duplicadas, resultados reproducibles y sin modificación de archivos. El grafo cíclico es válido, la jerarquía cíclica de preguntas no. Los estados de diagnóstico preservan la diferencia entre error y no verificable. No se afirma fidelidad semántica.
+
+## DS-08 — Escritura localizada
+
+`test_editing.py`: modificar por ID preservando ramas, citas históricas y limitaciones; preview y stale digest, no-op, lote fallido sin modificación, evidencia nueva exacta, reparent sin cascada, protección de pregunta definida, operaciones de respuesta/fragmento/limitación, grafo, referencias entrantes y desvinculación explícita, rechazo de destinos fuera del alcance para nuevos enlaces, CLI y fallo simulado de reemplazo. No se afirma impacto semántico, transacción multiarchivo ni fidelidad de autoría.
