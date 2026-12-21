@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from source_queries import occurrences, inverse, passage, revisions
 from graph_queries import resolve, references, path_query
 from document_queries import query_document
 from storage_contract import decode, unique_pairs, json_value
@@ -127,11 +128,13 @@ def main():
     parser.add_argument('--registry', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--complete', action='store_true')
-    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing'])
+    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing','get-sources','source-inverse','source-passage','source-revisions'])
     parser.add_argument('query', nargs='?')
     parser.add_argument('node', nargs='?')
     parser.add_argument('--kind', choices=['artifact','question','answer','fragment','point','connection'])
     parser.add_argument('--limit', type=int, default=50)
+    parser.add_argument('--source-mode', choices=['exact','logical'], default='exact')
+    parser.add_argument('--source-snapshot', nargs=2, action='append', default=[], metavar=('LOCATOR','FILE'))
     args = parser.parse_args()
     try:
         snapshot = Snapshot(args.registry, args.root, complete=args.complete)
@@ -139,6 +142,13 @@ def main():
             raise ValueError('query-required')
         if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
             result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+        elif args.operation=='get-sources':
+            result=[o for o in occurrences(snapshot) if o['artifactId']==args.query]
+        elif args.operation=='source-revisions':
+            result=revisions(snapshot,args.query)
+        elif args.operation in ('source-inverse','source-passage'):
+            source=read_json(Path(args.query).read_bytes())
+            result=inverse(snapshot,source,args.source_mode) if args.operation=='source-inverse' else passage(source,[(locator,read_json(Path(file).read_bytes())) for locator,file in args.source_snapshot])
         elif args.operation in ('resolve-reference','get-incoming','get-outgoing'):
             if not args.kind or not args.node:
                 raise ValueError('kind-and-node-required')
