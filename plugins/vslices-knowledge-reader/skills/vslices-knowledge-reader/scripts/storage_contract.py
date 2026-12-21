@@ -71,7 +71,10 @@ def fragment(item):
     sources(item['sources'])
     if 'structured' in item:
         block = item['structured']
-        fields(block, ('format', 'entries'))
+        fields(block, ('format', 'entries'), ('profile',))
+        if 'profile' in block:
+            from grid_profile import PROFILE
+            require(block['profile'] == PROFILE, 'unknown-structured-profile')
         require(block['format'] == 'json-excerpts-v1', 'unknown-structured-format')
         require(isinstance(block['entries'], list) and bool(block['entries']), 'structured-entries-required')
         used = set()
@@ -85,6 +88,9 @@ def fragment(item):
                     'work-semantics-modeling', 'system-realizations-modeling'),
                     'structured-json-source-required')
             json_value(entry['value'])
+        if 'profile' in block:
+            from grid_profile import identify
+            identify(item)
 
 
 def answer(item):

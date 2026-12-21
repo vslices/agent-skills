@@ -67,7 +67,8 @@ def grid(snapshot, element_id, locator):
                         'value': deepcopy(snapshot[bucket][int(n)])})
     return {'text': 'Realization grid: ' + root['kind'] + ' / ' + element_id,
             'sources': sources,
-            'structured': {'format': 'json-excerpts-v1', 'entries': entries}}
+            'structured': {'format': 'json-excerpts-v1',
+                           'profile': 'system-realizations-grid-v1', 'entries': entries}}
 
 
 def main():

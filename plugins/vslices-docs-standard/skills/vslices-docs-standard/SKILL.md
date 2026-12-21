@@ -42,6 +42,8 @@ When generating or updating Documents from Semantic Pressure, Work Semantics Mod
 
 Preservar datos estructurados exactos cuando una representación textual perdería campos, tipos, relaciones o identidad. Usar fragmentos con `structured` y citas exactas, no convertir el contenido en un enlace ni confundir el texto explicativo con la estructura. Mantener información anexa en fragmentos separados con fuentes propias. Para autoría, edición, validación y clasificación consultar [contenido estructurado y tags](references/structured-content.md). No reconstruir ni modificar modelos de origen.
 
+Para documentar una grilla de SRM suministrada, usar [continuidad de grillas](references/realization-grids.md): conservar el perfil, todos los registros y estados, etiquetar según su kind y mantener información anexa con fuentes propias. No completar ni recortar el modelo; una revisión de grilla no borra hermanos, preguntas ni limitaciones.
+
 ## Herramientas de autoría preview.2
 
 Usar JSON como persistencia canónica experimental. El inventario activo (27 Documents, 15 Nexus, 19 Paths) está fijado al borrador upstream e7a8646e6184e55ae98c4ad455cbade03b450d63; no afirmar promoción normativa. Markdown es una proyección; no introducir SQLite.
