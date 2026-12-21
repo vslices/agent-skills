@@ -41,4 +41,6 @@ When generating or updating Documents from Semantic Pressure, Work Semantics Mod
 ## Dirección de diseño preview.2
 Consultar [responsabilidades de artefactos](references/artifact-responsibilities.md) antes de diseñar contratos o ampliar cobertura. Preservar la independencia de Documents, Nexus y Continuity Paths: referenciar no implica ownership ni eliminación en cascada. La autogestión de preguntas y la ampliación de tipos son dirección experimental acordada, no capacidades ejecutables de la v1 ni cambios normativos ya promovidos.
 
-Para el experimento DS-03.1, consultar [identidad de targets](references/target-identity.md) y usar `scripts/targets.py` para registrar o buscar claves exactas. Desarrollar cada fundamento junto con su mecanismo mínimo y pruebas. No presentar el registro experimental como contrato normativo ni como integración completa con Documents.
+Para el experimento DS-03 (incluida identidad persistente y migración explícita), consultar [identidad de targets](references/target-identity.md) y usar `scripts/targets.py` para registrar o buscar claves exactas. Desarrollar cada fundamento junto con su mecanismo mínimo y pruebas. No presentar el registro experimental como contrato normativo ni como integración completa con Documents.
+
+Para DS-04, consultar [límites del vocabulario](references/vocabulary.md). Distinguir tipos normativos, responsabilidades semánticas y mecanismos experimentales. JSON es la dirección de persistencia experimental; no introducir SQLite en esta Skill.

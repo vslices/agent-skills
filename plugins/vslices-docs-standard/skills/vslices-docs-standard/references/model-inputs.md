@@ -20,4 +20,4 @@ The resulting Document must be understandable independently of source JSON. Prov
 
 Observed canonical tree: vslices/docs-standard 30da05850b51a99cbfc27ebc2ff428ba8edb0638; front-matter blob 656c5eaa5ac29604d38d33b123a7e994a1d5134e. Preserve artifact.kind/type/target, stable question IDs, justified metadata.relates and progressive question materialization. Question wording and type vocabulary belong to the standard. Do not promote deferred fields or require exhaustive question coverage.
 
-Experimental YAML instances and deterministic Markdown lowering are planned, not normative replacements for current Markdown authoring. Keep existing Documents readable. Verify actual Tooling compatibility before migration.
+Experimental JSON instances and deterministic Markdown lowering are planned, not normative replacements for current Markdown authoring. Keep existing Documents readable. Verify actual Tooling compatibility before migration.
