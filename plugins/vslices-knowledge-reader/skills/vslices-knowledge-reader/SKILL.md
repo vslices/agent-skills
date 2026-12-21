@@ -29,3 +29,5 @@ No modificar instancias, registros, fuentes ni proyecciones. El contrato de inte
 Para modos de acceso y caché derivada consultar [caché](references/cache.md). Usar auto por defecto; native evita la caché; cached exige contenido previamente materializado.
 
 Para continuar una consulta sobre la misma instantánea usar `--expect-snapshot DIGEST`; si cambia, revisar el alcance y recuperar nuevamente las unidades pertinentes. Consultar [continuidad temporal](references/temporal.md). No interpretar una revisión local como orden global ni una rama como garantía de vigencia.
+
+Aplicar [consumo progresivo](references/progressive.md) para seleccionar y ampliar unidades sin perder condiciones, excepciones, atribuciones ni límites. Mantener el digest observado entre pasos; distinguir ausencia de evidencia de ausencia de una regla.
