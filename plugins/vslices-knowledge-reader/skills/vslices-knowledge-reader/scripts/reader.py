@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from document_queries import query_document
 from storage_contract import decode, unique_pairs, json_value
 from registry_contract import validate_registry, normalize_name, denomination_index, redirects
 
@@ -75,6 +76,24 @@ class Snapshot:
     def get_artifact(self, ident):
         return self.result(self.instances.get(ident, []))
 
+    def target_artifacts(self, query):
+        target = self.find_target(query)
+        if target['status'] != 'found':
+            return target
+        ident = target['matches'][0]['id']
+        return {'status':'found','target':target['matches'][0],'artifacts':[a for a in self.overview()['artifacts'] if a.get('target') == ident or ident in a.get('targets',[])]}
+
+    def document(self, artifact, operation, node=None):
+        found = self.get_artifact(artifact)
+        if found['status'] != 'found':
+            return {'status':found['status'],'locations':[e['path'] for e in found['matches']]}
+        entry = found['matches'][0]
+        matches = query_document(entry['instance'], operation, node)
+        result = self.result(matches)
+        if operation in ('get-questions','get-subtree') and matches:
+            result['status'] = 'found'
+        return {**result,'artifactId':artifact,'revision':entry['instance']['revision'],'path':entry['path'],'digest':entry['digest']}
+
     def overview(self):
         return {'targets': list(self.targets.values()), 'artifacts': [
             {'id': k, **v, 'locations': [{ 'path': e['path'], 'revision': e['instance']['revision'], 'digest': e['digest']} for e in self.instances.get(k, [])]}
@@ -91,14 +110,20 @@ def main():
     parser.add_argument('--registry', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--complete', action='store_true')
-    parser.add_argument('operation', choices=['overview','find-target','get-artifact'])
+    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree'])
     parser.add_argument('query', nargs='?')
+    parser.add_argument('node', nargs='?')
     args = parser.parse_args()
     try:
         snapshot = Snapshot(args.registry, args.root, complete=args.complete)
         if args.operation != 'overview' and not args.query:
             raise ValueError('query-required')
-        result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.get_artifact(args.query)
+        if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
+            result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+        else:
+            if args.operation != 'get-questions' and not args.node:
+                raise ValueError('node-required')
+            result = snapshot.document(args.query,args.operation,args.node)
         print(json.dumps(snapshot.envelope(result), ensure_ascii=False, allow_nan=False))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as e:
