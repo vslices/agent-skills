@@ -98,7 +98,7 @@ class InterrogationTests(unittest.TestCase):
         fragments = [{'text': snapshot[k], 'sources': [source]} for k, source in zip(snapshot, sources)]
         plan = start('payment','behavior')
         result = answer_fragments(plan, None, fragments, snapshots={'rules.json': snapshot})
-        self.assertEqual(result['rootAnswer']['fragments'], fragments)
+        self.assertEqual([{k: v for k, v in f.items() if k != 'id'} for f in result['rootAnswer']['fragments']], fragments)
         with self.assertRaisesRegex(ValueError, 'source-snapshot-required'):
             answer_fragments(plan, None, fragments)
         with self.assertRaisesRegex(ValueError, 'sources-required'):

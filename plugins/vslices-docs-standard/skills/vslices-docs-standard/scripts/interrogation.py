@@ -1,16 +1,46 @@
-"""Experimental documentary question plan, not a discovery history or persisted Document."""
+"""Incremental documentary authoring on one in-memory instance, not discovery."""
 from authoring import prepare
 from uuid import uuid4
 from copy import deepcopy
 from provenance import validate_sources
+from targets import key, load
 
 def start(target, perspective):
-    return {'responsibility': prepare(target, perspective), 'questions': []}
+    return {'responsibility': prepare(target, perspective), 'rootId': str(uuid4()), 'questions': []}
+
+def start_document(registry, artifact_id, continuity):
+    """Start an instance for an explicitly selected registered Document.
+
+    Read the registry once; never register, overwrite or persist content here.
+    The caller must select only a new instance, not recreate an existing one.
+    """
+    if not isinstance(continuity, str) or not continuity.strip():
+        raise ValueError('continuity-context-required')
+    artifact_id = key(artifact_id)
+    keys, _, artifacts, _, ids = load(registry)
+    if keys and not ids:
+        raise ValueError('migration-required')
+    item = artifacts.get(artifact_id)
+    if item is None:
+        raise ValueError('artifact-not-found')
+    if item['kind'] != 'document':
+        raise ValueError('document-required')
+    target = next(k for k, v in ids.items() if v == item['target'])
+    instance = start(target, item['perspective'])
+    instance['artifact'] = {'id': artifact_id, 'kind': 'document',
+                            'targetId': item['target']}
+    instance['continuity'] = continuity.strip()
+    return instance
+
+def _question_id(plan, question_id):
+    return None if question_id == plan['rootId'] else question_id
+
 
 def add_question(plan, text, reason, parent=None):
     if not all(isinstance(v, str) and v.strip() for v in (text, reason)):
         raise ValueError('question-and-reason-required')
     questions = plan['questions']
+    parent = _question_id(plan, parent)
     if parent is not None and not any(q['id'] == parent for q in questions):
         raise ValueError('unknown-parent-question')
     normalized = ' '.join(text.casefold().split())
@@ -18,7 +48,9 @@ def add_question(plan, text, reason, parent=None):
     if normalized == ' '.join(root.casefold().split()) or any(' '.join(q['text'].casefold().split()) == normalized for q in questions):
         raise ValueError('duplicate-question')
     question = {'id': str(uuid4()), 'text': text.strip(), 'reason': reason.strip(), 'parent': parent}
-    return {**plan, 'questions': [*questions, question]}
+    result = deepcopy(plan)
+    result['questions'].append(question)
+    return result
 
 def answer(plan, question_id, text, sources, *, snapshots=None):
     """Convenience for an answer consisting of one semantic fragment."""
@@ -26,18 +58,30 @@ def answer(plan, question_id, text, sources, *, snapshots=None):
 
 def answer_fragments(plan, question_id, fragments, *, snapshots=None):
     """Record independently attributable fragments; None selects the root."""
+    question_id = _question_id(plan, question_id)
     if question_id is not None and not any(q['id'] == question_id for q in plan['questions']):
         raise ValueError('unknown-question')
     if not isinstance(fragments, list) or not fragments:
         raise ValueError('answer-fragments-required')
+    previous = (plan.get('rootAnswer') if question_id is None else
+                next(q for q in plan['questions'] if q['id'] == question_id).get('answer'))
+    existing_ids = {f['id'] for f in previous['fragments']} if previous else set()
+    retained = set()
     for fragment in fragments:
-        if not isinstance(fragment, dict) or set(fragment) != {'text', 'sources'}:
+        if not isinstance(fragment, dict) or set(fragment) not in ({'text', 'sources'}, {'id', 'text', 'sources'}):
             raise ValueError('invalid-fragment')
         if not isinstance(fragment['text'], str) or not fragment['text'].strip():
             raise ValueError('answer-required')
+        if 'id' in fragment:
+            ident = fragment['id']
+            if not isinstance(ident, str) or ident not in existing_ids or ident in retained:
+                raise ValueError('invalid-or-duplicate-fragment-id')
+            retained.add(ident)
         validate_sources(fragment['sources'], snapshots)
     result = deepcopy(plan)
-    entry = {'fragments': [{'text': f['text'].strip(), 'sources': deepcopy(f['sources'])}
+    entry = {'id': previous['id'] if previous else str(uuid4()),
+             'fragments': [{'id': f['id'] if 'id' in f else str(uuid4()),
+                            'text': f['text'].strip(), 'sources': deepcopy(f['sources'])}
                            for f in fragments]}
     if question_id is None:
         result['rootAnswer'] = entry
@@ -54,6 +98,7 @@ def limit(plan, question_id, status, reason, sources=None, positions=None, *, sn
         raise ValueError('invalid-limitation-status')
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError('limitation-reason-required')
+    question_id = _question_id(plan, question_id)
     result = deepcopy(plan)
     if question_id is None:
         node, answer_key, limit_key = result, 'rootAnswer', 'rootLimitation'
@@ -76,7 +121,9 @@ def limit(plan, question_id, status, reason, sources=None, positions=None, *, sn
         for position in positions:
             if not isinstance(position, dict) or set(position) != {'text', 'sources'}:
                 raise ValueError('invalid-position')
-            answer(plan, question_id, position['text'], position['sources'], snapshots=snapshots)
+            if not isinstance(position['text'], str) or not position['text'].strip():
+                raise ValueError('answer-required')
+            validate_sources(position['sources'], snapshots)
         if len({' '.join(p['text'].casefold().split()) for p in positions}) < 2:
             raise ValueError('distinct-positions-required')
     elif positions is not None:
