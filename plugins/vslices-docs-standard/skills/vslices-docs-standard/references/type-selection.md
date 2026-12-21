@@ -52,4 +52,4 @@ python scripts/authoring.py payment --typeless --question "Pregunta propia" --re
 python scripts/artifacts.py --registry targets.json register custom-doc --kind document --target payment --typeless
 ```
 
-No cambia la autoridad normativa ni persiste todavía instancias de contenido. DS-06 debe incorporar estas alternativas al contrato canónico, y DS-07 verificar su integridad. El catálogo se actualizará automáticamente al sustituir los inventarios con definiciones verificadas. La ampliación propuesta en [Docs Standard PR #5](https://github.com/vslices/docs-standard/pull/5) permanece separada de esta realización; las definiciones de ese borrador no se tratan como parte de main.
+No cambia la autoridad normativa. DS-06 incorpora estas alternativas a la [persistencia experimental](persistence.md); DS-07 verificará su integridad. El catálogo se actualizará automáticamente al sustituir los inventarios con definiciones verificadas. La ampliación propuesta en [Docs Standard PR #5](https://github.com/vslices/docs-standard/pull/5) ya está fijada en los inventarios experimentales (27 Documents, 15 Nexus y 19 Paths); no se trata como parte de main.

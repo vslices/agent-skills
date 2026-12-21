@@ -2,7 +2,7 @@
 
 ## Contraste normativo
 
-El manifiesto observado (blob 2976a3c488b638656a5cf1ab5293832fb7cb25f4) reúne 16 Documents, 2 Nexus y 13 Continuity Paths. Consultar las definiciones propietarias en [Nexus](https://github.com/vslices/docs-standard/tree/main/nexus) y [Continuity Paths](https://github.com/vslices/docs-standard/tree/main/continuity-paths). Los README observados (Nexus y Path) distinguen expresamente:
+El manifiesto histórico observado (blob 2976a3c488b638656a5cf1ab5293832fb7cb25f4) reunía 16 Documents, 2 Nexus y 13 Continuity Paths. El inventario activo de preview.2 fija el borrador upstream PR #5 (27 Documents, 15 Nexus y 19 Paths; no integrado en main). Consultar las definiciones propietarias en [Nexus](https://github.com/vslices/docs-standard/tree/main/nexus) y [Continuity Paths](https://github.com/vslices/docs-standard/tree/main/continuity-paths). Los README observados (Nexus y Path) distinguen expresamente:
 
 - Document explica, mediante preguntas y respuestas documentales.
 - Nexus compone perspectivas alrededor de un target. La definición admite preguntas abiertas **opcionales** que especializan la composición. Los dos tipos registrados no declaran preguntas; no inventar una raíz obligatoria ni absorber preguntas de Documents.
@@ -71,9 +71,9 @@ Un extremo se identifica por artifactId, kind y nodeId; tipos admitidos artifact
 
 ## DS-05.11 — Caso integrado y límites
 
-`test_composition.py` ejercita los 13 tipos Path, 2 tipos Nexus, Nexus sin pregunta ni tipo, selección de preguntas anidadas, puntos con evidencia, grafo convergente, limitaciones explícitas, referencias de granularidades distintas y reutilización de un fragmento de Document por dos Nexus independientes, junto a un Path que navega a esos artefactos. Contrasta un caso sintético de autorización/transferencias con los pasajes suministrados; no pretende evaluación general de IA ni conformance normativa. Verifica que conservar un ID retiene una referencia y eliminarlo produce error al revalidar. No elimina artefactos ni guarda instancias, tampoco implementa una consulta de lectura de repositorios.
+`test_composition.py` ejercita los 19 tipos Path, 15 tipos Nexus, Nexus sin pregunta ni tipo, selección de preguntas anidadas, puntos con evidencia, grafo convergente, limitaciones explícitas, referencias de granularidades distintas y reutilización de un fragmento de Document por dos Nexus independientes, junto a un Path que navega a esos artefactos. Contrasta un caso sintético de autorización/transferencias con los pasajes suministrados; no pretende evaluación general de IA ni conformance normativa. Verifica que conservar un ID retiene una referencia y eliminarlo produce error al revalidar. No elimina artefactos ni guarda instancias, tampoco implementa una consulta de lectura de repositorios.
 
-Antes de DS-06 están disponibles los mecanismos de las tres familias en memoria. DS-06 debe definir persistencia de artefactos, alcance referencial, revisiones, grafo final y evolución; DS-07 debe verificar integridad transversal y DS-08 la escritura localizada. DS-09 proyectará los artefactos sin condicionar su semántica al formato Markdown. Knowledge Reader sigue en issue #15, incluidos SQLite y consultas optimizadas. No hay nuevas dependencias de ejecución.
+DS-06 permite guardar y reabrir las instancias de las tres familias sin transformación; ver [persistencia](persistence.md). DS-07 debe verificar integridad transversal y DS-08 la escritura localizada. DS-09 proyectará los artefactos sin condicionar su semántica al formato Markdown. Knowledge Reader sigue en issue #15, incluidos SQLite y consultas optimizadas. No hay nuevas dependencias de ejecución.
 
 ## DS-05 — Selección y composición typeless
 

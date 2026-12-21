@@ -35,3 +35,7 @@ Evaluación adicional DS-05.7–11: comprobar Nexus sin preguntas, recomendacion
 ## DS-05 — Type selection and typeless
 
 Automated cases: `test_typeless.py` covers explicit association, no fallback from unknown types, responsibility/reason validation, rekey stability, citations, graph constraints and cross-family references; `test_catalog.py` covers exact inventory coverage, family disambiguation, invalid selections and lightweight CLI retrieval. These are structural/synthetic tests; real agent evaluation of whether typeless is justified, whether the chosen type fits and whether its questions faithfully organize sources remains for DS-11.
+
+## DS-06 — Persistencia de instancias
+
+`test_persistence.py`: round trip de los 61 tipos fijados y las tres alternativas typeless; preguntas anidadas, fragmentos, conflicto explícito, grafo, fuentes exactas y referencias cruzadas tras reabrir; continuación con identidades estables, revisión, detección de escrituras obsoletas, rechazo de formato inválido y error de reemplazo sin pérdida del archivo previo. Contrato de almacenamiento, no prueba de integridad transversal o fidelidad semántica; DS-07/11 permanecen pendientes.
