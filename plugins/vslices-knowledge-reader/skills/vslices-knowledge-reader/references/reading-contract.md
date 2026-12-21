@@ -17,6 +17,6 @@ Distinguir encontrado, no encontrado dentro del alcance, ambiguo, desconocimient
 - Una cita apunta a una revisión anterior no disponible: conservar la cita y declarar que no se pudo verificar, sin sustituirla por la revisión actual.
 - Una consulta no encuentra una regla en alcance parcial: declarar el alcance; no afirmar inexistencia global ni iniciar Semantic Pressure.
 
-## Contrato de realización posterior
+## Contrato de realización vigente
 
-JSON canónico; Markdown como proyección. Lectura nativa Python estándar; caché SQLite opcional, reconstruible, exclusiva del lector y ajena al escritor. Los modos native/cached/auto deberán ofrecer equivalencia sobre la misma instantánea. Verificar vigencia incluyendo cambios sin commit, archivos nuevos/eliminados y cambios de rama. No exigir SQL, FTS5 ni dependencias externas al agente. Estas capacidades son requisitos pendientes, no mecanismos disponibles.
+JSON canónico; Markdown como proyección. Lectura nativa Python estándar; caché SQLite opcional, reconstruible, exclusiva del lector y ajena al escritor. Los modos native/cached/auto ofrecen equivalencia en los escenarios verificados sobre la misma instantánea. Verificar vigencia incluyendo cambios sin commit, archivos nuevos/eliminados y cambios de rama. No exigir SQL, FTS5 ni dependencias externas al agente. Consultar cache.md y temporal.md para mecanismos, condiciones y límites efectivos. La regresión y la interoperabilidad fueron verificadas en el PR #14, workflows #186 y #9 (commit 40bd4b6). La evaluación de utilidad semántica mediante uso real permanece pendiente.
