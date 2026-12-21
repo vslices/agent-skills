@@ -17,14 +17,29 @@ def read_json(raw):
     return value
 
 class Snapshot:
-    def __init__(self, registry, root, *, complete=False, cache=None):
+    def __init__(self, registry, root, *, complete=False, cache=None, strict=False):
         self.root = Path(root).resolve(strict=True)
         if not self.root.is_dir():
             raise ValueError('scope-not-directory')
         registry = Path(registry).resolve(strict=True)
         registry.relative_to(self.root)
-        raw = registry.read_bytes()
-        data = cache.load(raw,read_json,'json') if cache else read_json(raw)
+        def observe(path,parser,namespace):
+            if cache:
+                return cache.observe(path,parser,namespace,strict)
+            raw=path.read_bytes()
+            return hashlib.sha256(raw).hexdigest(),parser(raw)
+        def parse_instance(raw):
+            try:
+                obj=read_json(raw)
+            except (ValueError,UnicodeError) as e:
+                return {'error':'unreadable-json','reason':str(e)}
+            if not isinstance(obj,dict) or not {'artifact','responsibility'} <= obj.keys():
+                return {}
+            try:
+                return {'instance':decode(raw.decode('utf-8'))}
+            except (ValueError,TypeError,KeyError) as e:
+                return {'error':'invalid-instance','reason':str(e)}
+        registry_digest,data=observe(registry,read_json,'registry')
         if not isinstance(data,dict) or data.get('schemaVersion') != 2:
             raise ValueError('unsupported-registry-version')
         keys, names, associations, history, ids = validate_registry(data)
@@ -35,26 +50,21 @@ class Snapshot:
         self.associations = associations
         self.instances = {}
         self.diagnostics = []
-        manifest = {registry.relative_to(self.root).as_posix(): hashlib.sha256(raw).hexdigest()}
+        manifest = {registry.relative_to(self.root).as_posix(): registry_digest}
         for path in sorted(self.root.rglob('*.json')):
             if path.is_symlink() or path.resolve() == registry or not path.is_file() or any(part in ('.git', '.knowledge-reader') for part in path.relative_to(self.root).parts):
                 continue
             if not path.resolve().is_relative_to(self.root):
                 continue
             locator = path.relative_to(self.root).as_posix()
-            raw = path.read_bytes()
-            manifest[locator] = hashlib.sha256(raw).hexdigest()
-            try:
-                obj = cache.load(raw,read_json,'json') if cache else read_json(raw)
-            except (ValueError, UnicodeError) as e:
-                if str(e).startswith('cache-'):
-                    raise
-                self.diagnostics.append({'path': locator, 'code': 'unreadable-json', 'reason': str(e)})
+            manifest[locator],parsed=observe(path,parse_instance,'candidate')
+            if 'error' in parsed:
+                self.diagnostics.append({'path':locator,'code':parsed['error'],'reason':parsed['reason']})
                 continue
-            if not isinstance(obj, dict) or not {'artifact', 'responsibility'} <= obj.keys():
+            if 'instance' not in parsed:
                 continue
             try:
-                obj = cache.load(raw,lambda b:decode(b.decode('utf-8')),'instance') if cache else decode(raw.decode('utf-8'))
+                obj=parsed['instance']
                 a = obj['artifact']
                 expected = associations.get(a['id'])
                 if expected is None or expected['kind'] != a['kind']:
@@ -144,12 +154,17 @@ def main():
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--target-id')
     parser.add_argument('--perspective')
+    parser.add_argument('--strict',action='store_true',help='Read canonical bytes rather than trusting file metadata')
     parser.add_argument('--mode', choices=['auto','native','cached'], default='auto')
     args = parser.parse_args()
     try:
+        if args.strict and args.mode=='cached':
+            raise ValueError('strict-requires-native-or-auto')
+        if not Path(args.root).is_dir():
+            raise ValueError('scope-not-directory')
         with open_cache(Path(args.root).resolve()/'.knowledge-reader'/'cache.sqlite3',args.mode) as cache:
-            snapshot = Snapshot(args.registry, args.root, complete=args.complete,cache=cache)
-            cache_stats=dict(cache.stats)
+            snapshot = Snapshot(args.registry, args.root, complete=args.complete,cache=cache,strict=args.strict)
+            cache_stats={**cache.stats,**cache.io}
         if args.operation != 'overview' and not args.query:
             raise ValueError('query-required')
         if args.operation in ('overview','find-target','get-artifact','target-artifacts'):

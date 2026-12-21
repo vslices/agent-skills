@@ -8,7 +8,7 @@ try:
 except ImportError:
     sqlite3=None
 
-VERSION='kr08-v1'
+VERSION='kr08-v2'
 
 class Cache:
     def __init__(self, path, mode):
@@ -16,6 +16,7 @@ class Cache:
         self.db=None
         self.memory={}
         self.stats={'hits':0,'misses':0}
+        self.io={'reads':0,'bytes':0,'observations':0,'payloads':0}
         if mode=='native':
             return
         if sqlite3 is None:
@@ -30,8 +31,12 @@ class Cache:
                 self.db=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)
             else:
                 path.parent.mkdir(parents=True,exist_ok=True)
+                ignore=path.parent/'.gitignore'
+                if not ignore.exists():
+                    ignore.write_text('*\n')
                 self.db=sqlite3.connect(path)
                 self.db.execute('CREATE TABLE IF NOT EXISTS content (version TEXT, digest TEXT, payload TEXT NOT NULL, PRIMARY KEY(version,digest))')
+                self.db.execute('CREATE TABLE IF NOT EXISTS observed (version TEXT, path TEXT, stamp TEXT, digest TEXT, payload TEXT, PRIMARY KEY(version,path))')
                 self.db.commit()
         except (OSError,sqlite3.Error):
             if self.db is not None:
@@ -72,6 +77,42 @@ class Cache:
             except sqlite3.Error:
                 self.db.rollback()
         return value
+
+    def observe(self,path,parser,namespace,strict=False):
+        """Read a stable file or reuse a matching observation. Metadata is heuristic."""
+        path=Path(path)
+        version=VERSION+':'+namespace
+        def stamp():
+            s=path.stat()
+            return json.dumps([s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns])
+        before=stamp()
+        if self.db is not None and not strict:
+            try:
+                row=self.db.execute('SELECT digest,payload FROM observed WHERE version=? AND path=? AND stamp=?',(version,str(path),before)).fetchone()
+                if row and stamp()==before:
+                    value=json.loads(row[1])
+                    self.io['observations']+=1
+                    self.io['payloads']+=1
+                    return row[0],value
+            except (sqlite3.Error,ValueError):
+                if self.mode=='cached':
+                    raise ValueError('cache-unreadable')
+        if self.mode=='cached':
+            raise ValueError('cache-observation-missing:'+str(path))
+        raw=path.read_bytes()
+        self.io['reads']+=1
+        self.io['bytes']+=len(raw)
+        if stamp()!=before:
+            raise ValueError('file-changed-during-read:'+str(path))
+        digest=hashlib.sha256(raw).hexdigest()
+        value=self.load(raw,parser,namespace)
+        if self.db is not None:
+            try:
+                self.db.execute('INSERT OR REPLACE INTO observed VALUES (?,?,?,?,?)',(version,str(path),before,digest,json.dumps(value,ensure_ascii=True,allow_nan=False)))
+                self.db.commit()
+            except sqlite3.Error:
+                self.db.rollback()
+        return digest,value
 
     def close(self):
         if self.db is not None:
