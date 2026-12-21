@@ -103,6 +103,11 @@ def refs(kind, obj):
     return []
 
 def validate(data, previous=None):
+    from external_provenance import validate_external_sources
+    try:
+        validate_external_sources(data.get('sources', []))
+    except ValueError as exc:
+        raise ContextError(str(exc)) from exc
     require(data['schemaVersion']=='1.0.0' and data['id']==data['contextId'], 'invalid context identity')
     require(data['kind']==MODEL_KIND, 'wrong model kind')
     require(type(data['revision']) is int and data['revision']>=0, 'invalid revision')

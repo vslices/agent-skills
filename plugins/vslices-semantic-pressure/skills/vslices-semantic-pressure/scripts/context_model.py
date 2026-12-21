@@ -109,6 +109,11 @@ def refs(kind, obj):
     return []
 
 def validate(context, previous=None):
+    from external_provenance import validate_external_sources
+    try:
+        validate_external_sources(context.get('sources', []))
+    except ValueError as exc:
+        raise ContextError(str(exc)) from exc
     require(isinstance(context, dict), 'root must be object')
     require(context.get('schemaVersion') == '1.0.0', 'schemaVersion must be 1.0.0')
     require(context.get('contextId') == context.get('id') and nonempty(context.get('contextId')), 'contextId and id must match')
