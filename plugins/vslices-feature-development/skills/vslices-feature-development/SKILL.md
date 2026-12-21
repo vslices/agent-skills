@@ -15,6 +15,10 @@ Una Feature es una operación ejecutable de **Work**. Interpreta un Request, uti
 
 Consultar el [contrato actual de Feature](https://github.com/vslices/framework/blob/master/src/VSlices.Work/Feature.cs) antes de implementar. No inferir APIs de versiones históricas. Usar `language-ext-development` para firmas concretas de LanguageExt v5 y `vslices-spaces-development` para modelar invariantes propias de Spaces.
 
+## Consumir conocimiento documentado (DI-10)
+
+Cuando la tarea se apoya en Docs Standard, consultar [consumo de grillas](references/documented-realizations.md). Localizar la grilla con tag `feature`, recuperar por identidad documental y preservar la interpretación, sus condiciones, límites y evidencia. No elegir una propuesta por parecer más completa ni asumir suficiencia por el tag. La documentación directamente disponible sigue siendo una entrada válida; no exigir Knowledge Reader ni modelado previo para toda tarea.
+
 ## Procedimiento
 
 1. **Delimitar la operación.** Identificar el módulo propietario, su Request, el resultado reconocible y la evidencia necesaria. No mover invariantes del dominio a la Feature; distinguir validez del Space de admisibilidad contextual.

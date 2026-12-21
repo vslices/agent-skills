@@ -1,0 +1,44 @@
+name: Documentary development realization
+on:
+  push:
+    branches: [feat/modeling-context-preview-2, main]
+    paths:
+      - 'tests/realization-development/**'
+      - 'plugins/vslices-spaces-development/**'
+      - 'plugins/vslices-feature-development/**'
+      - 'plugins/vslices-system-realizations-modeling/**'
+      - 'plugins/vslices-docs-standard/**'
+      - 'plugins/vslices-knowledge-reader/**'
+      - '.github/workflows/documentary-development.yml'
+  pull_request:
+    paths:
+      - 'tests/realization-development/**'
+      - 'plugins/vslices-spaces-development/**'
+      - 'plugins/vslices-feature-development/**'
+      - '.github/workflows/documentary-development.yml'
+permissions:
+  contents: read
+jobs:
+  realization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vslices/framework
+          ref: bc3cb174d673231de16b716b9b224c4032f87afa
+          path: .framework
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: python tests/realization-development/prepare.py realization-input.json
+      - run: dotnet run --project tests/realization-development/DocumentaryDevelopment.csproj -- realization-input.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: realization-input
+          path: realization-input.json
