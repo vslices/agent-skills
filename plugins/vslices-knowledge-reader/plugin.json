@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vslices-knowledge-reader",
+  "version": "0.1.0-preview.1",
+  "description": "Consultar conocimiento documentado mediante VSlices Docs Standard, sin modificarlo.",
+  "author": {
+    "name": "VSlices"
+  },
+  "repository": "https://github.com/vslices/agent-skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VSlices Knowledge Reader",
+        "shortDescription": "Recuperar y navegar conocimiento documental con procedencia."
+      }
+    }
+  }
+}
