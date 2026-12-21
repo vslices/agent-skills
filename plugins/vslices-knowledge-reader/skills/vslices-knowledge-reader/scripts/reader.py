@@ -26,9 +26,24 @@ class LazyInstance(dict):
             self.update(self.load())
             self.loaded=True
         return self
+    def items(self):
+        self.materialize()
+        return super().items()
+    def keys(self):
+        self.materialize()
+        return super().keys()
+    def values(self):
+        self.materialize()
+        return super().values()
+    def __iter__(self):
+        self.materialize()
+        return super().__iter__()
     def __getitem__(self,key):
-        if key not in self:self.materialize()
+        if not dict.__contains__(self,key):self.materialize()
         return super().__getitem__(key)
+    def __contains__(self,key):
+        if not dict.__contains__(self,key):self.materialize()
+        return dict.__contains__(self,key)
     def get(self,key,default=None):
         if key not in self:self.materialize()
         return super().get(key,default)

@@ -24,6 +24,9 @@ class Cache:
                 raise ValueError('sqlite-unavailable')
             return
         path=Path(path)
+        if path.is_symlink() or path.parent.is_symlink() or (path.parent/'.gitignore').is_symlink():
+            if mode=='cached':raise ValueError('cache-unsafe-path')
+            return
         if mode=='cached' and not path.is_file():
             raise ValueError('cache-unavailable')
         try:
@@ -122,8 +125,12 @@ class Cache:
 
     def close(self):
         if self.db is not None:
-            if self.mode!='cached':self.db.commit()
-            self.db.close()
+            try:
+                if self.mode!='cached':self.db.commit()
+            except sqlite3.Error:
+                if self.mode=='cached':raise
+            finally:
+                self.db.close()
 
 @contextmanager
 def open_cache(path,mode):

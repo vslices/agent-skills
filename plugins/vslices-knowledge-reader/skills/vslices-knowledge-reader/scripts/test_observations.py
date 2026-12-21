@@ -44,3 +44,20 @@ class Observations(unittest.TestCase):
             (root/'moved.json').unlink()
             self.assertEqual(run('auto')[0]['result']['status'],'not-found')
             self.assertEqual((db.parent/'.gitignore').read_text(),'*\n')
+
+    def test_corrupt_database_and_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            db=root/'cache.sqlite3'
+            db.write_bytes(b'not sqlite')
+            with open_cache(db,'auto') as c:
+                self.assertIsNone(c.db)
+                self.assertEqual(c.load(b'{}',json.loads,'test'),{})
+            with self.assertRaises(ValueError):
+                with open_cache(db,'cached') as c:
+                    c.observe(db,json.loads,'test')
+            link=root/'link.sqlite3'
+            link.symlink_to(db)
+            with open_cache(link,'auto') as c:
+                self.assertIsNone(c.db)
+            self.assertEqual(db.read_bytes(),b'not sqlite')
