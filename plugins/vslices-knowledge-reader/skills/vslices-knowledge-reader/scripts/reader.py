@@ -8,6 +8,7 @@ from search_queries import search
 from source_queries import occurrences, inverse, passage, revisions
 from graph_queries import resolve, references, path_query
 from document_queries import query_document
+from grid_queries import list_tags, tag_artifacts, find_grids, get_grid
 from storage_contract import decode, unique_pairs, json_value
 from registry_contract import validate_registry, normalize_name, denomination_index, redirects
 
@@ -98,6 +99,7 @@ class Snapshot:
                 continue
             try:
                 obj=parsed['instance']
+                tags=obj.get('tags', [])
                 if lazy:
                     def load(path=path,digest=manifest[locator]):
                         actual,value=observe(path,parse_instance,'candidate')
@@ -115,7 +117,7 @@ class Snapshot:
                     raise ValueError('target-mismatch')
                 elif a['kind'] == 'document' and obj['responsibility'].get('type') != expected['perspective']:
                     raise ValueError('perspective-mismatch')
-                self.instances.setdefault(a['id'], []).append({'path': locator, 'digest': manifest[locator], 'instance': obj})
+                self.instances.setdefault(a['id'], []).append({'path': locator, 'digest': manifest[locator], 'instance': obj, 'tags': tags})
             except (ValueError, TypeError, KeyError) as e:
                 if str(e).startswith('cache-'):
                     raise
@@ -186,7 +188,7 @@ def main():
     parser.add_argument('--registry', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--complete', action='store_true')
-    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing','get-sources','source-inverse','source-passage','source-revisions','search'])
+    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing','get-sources','source-inverse','source-passage','source-revisions','search','list-tags','tag-artifacts','find-grids','get-grid'])
     parser.add_argument('query', nargs='?')
     parser.add_argument('node', nargs='?')
     parser.add_argument('--kind', choices=['artifact','question','answer','fragment','point','connection'])
@@ -196,6 +198,9 @@ def main():
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--target-id')
     parser.add_argument('--perspective')
+    parser.add_argument('--tag', action='append', default=[])
+    parser.add_argument('--element-id')
+    parser.add_argument('--context-id')
     parser.add_argument('--expect-snapshot',help='Reject results from a different observed snapshot')
     parser.add_argument('--strict',action='store_true',help='Read canonical bytes rather than trusting file metadata')
     parser.add_argument('--mode', choices=['auto','native','cached'], default='auto')
@@ -213,10 +218,24 @@ def main():
                 for entries in snapshot.instances.values():
                     for e in entries:
                         if isinstance(e['instance'],LazyInstance):e['instance'].materialize()
-            if args.operation != 'overview' and not args.query:
+            if args.operation not in ('overview','list-tags','tag-artifacts','find-grids') and not args.query:
                 raise ValueError('query-required')
             if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
                 result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+            elif args.operation in ('list-tags','tag-artifacts','find-grids'):
+                tags=args.tag+([args.query] if args.query else [])
+                filters={'tags':tags,'target':args.target_id,'perspective':args.perspective}
+                if args.operation=='list-tags':
+                    result=list_tags(snapshot,**filters)
+                elif args.operation=='tag-artifacts':
+                    result=tag_artifacts(snapshot,limit=args.limit,offset=args.offset,**filters)
+                else:
+                    result=find_grids(snapshot,element=args.element_id,context=args.context_id,
+                                      limit=args.limit,offset=args.offset,**filters)
+            elif args.operation=='get-grid':
+                if not args.node:
+                    raise ValueError('fragment-id-required')
+                result=get_grid(snapshot,args.query,args.node)
             elif args.operation=='search':
                 result=search(snapshot,args.query,limit=args.limit,offset=args.offset,target=args.target_id,perspective=args.perspective,kind=args.kind)
             elif args.operation=='get-sources':

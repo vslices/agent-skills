@@ -11,3 +11,5 @@ Benchmark #3 (50740737487), 10000 documentos: C/D1, inicialización 26776/3505 m
 ## Cierre de KR-08
 
 Commit 55a7d7f: regresión funcional #175 (50773386428) y rendimiento #1 (50773386849) aprobados. 24 escenarios, nueve pares por escenario, igualdad documental y cero lecturas canónicas calientes. Auto: reducción de tiempo entre 6.4% y 49.0%; cached: entre 6.8% y 49.4%. Se acepta D1 para esta iteración; no se garantiza superioridad universal ni en frío.
+
+DI-08: versión kr08-v4 añade tags opcionales al resumen compacto. Auto reconstruye observaciones necesarias; cached de una versión anterior no acredita la nueva lectura. Las etiquetas se consultan sin deserializar payloads de documentos en caché caliente; find-grids carga los candidatos filtrados.

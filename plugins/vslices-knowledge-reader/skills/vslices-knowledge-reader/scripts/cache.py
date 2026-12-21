@@ -8,7 +8,7 @@ try:
 except ImportError:
     sqlite3=None
 
-VERSION='kr08-v3'
+VERSION='kr08-v4'
 
 class Cache:
     def __init__(self, path, mode):
@@ -121,7 +121,7 @@ class Cache:
     def summary(value):
         if 'instance' not in value:return value
         obj=value['instance']
-        return {'instance':{k:obj[k] for k in ('artifact','responsibility','revision')}}
+        return {'instance':{k:obj[k] for k in ('artifact','responsibility','revision','tags') if k in obj}}
 
     def close(self):
         if self.db is not None:
