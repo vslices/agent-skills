@@ -1,5 +1,5 @@
 import unittest
-from interrogation import start, add_question, answer
+from interrogation import start, add_question, answer, limit
 
 class InterrogationTests(unittest.TestCase):
     def test_progressive_questions(self):
@@ -46,3 +46,39 @@ class InterrogationTests(unittest.TestCase):
         source = {'kind':'semantic-pressure','locator':'context.json','contextId':'c','elementId':'q','interpretationId':'a','revision':2,'schemaVersion':'1'}
         result = answer(start('payment','behavior'), None, 'Accepted rule.', [source])
         self.assertEqual(result['rootAnswer']['sources'], [source])
+
+    def test_partial_and_resolution(self):
+        plan = start('payment', 'behavior')
+        sources = [{'kind':'code','locator':'payment.py'}]
+        known = answer(plan, None, 'Authorization required.', sources)
+        partial = limit(known, None, 'partial', 'Exceptions unknown.')
+        self.assertEqual(partial['rootAnswer'], known['rootAnswer'])
+        self.assertNotIn('rootLimitation', known)
+        resolved = answer(partial, None, 'Authorization always required.', sources)
+        self.assertNotIn('rootLimitation', resolved)
+
+    def test_unknown_and_not_applicable(self):
+        plan = add_question(start('payment','behavior'), 'When?', 'Clarify')
+        ident = plan['questions'][0]['id']
+        unknown = limit(plan, ident, 'unknown', 'No evidence.')
+        self.assertNotIn('answer', unknown['questions'][0])
+        self.assertEqual(unknown['questions'][0]['limitation']['status'], 'unknown')
+        excluded = limit(unknown, ident, 'not-applicable', 'Outside scope.')
+        self.assertEqual(excluded['questions'][0]['limitation']['status'], 'not-applicable')
+
+    def test_conflict_preserves_attributed_positions(self):
+        plan = start('payment','behavior')
+        positions = [{'text':'Required', 'sources':[{'kind':'code','locator':'a'}]}, {'text':'Optional', 'sources':[{'kind':'document','locator':'b'}]}]
+        result = limit(plan, None, 'conflicting', 'Sources disagree.', positions=positions)
+        self.assertEqual(result['rootLimitation']['positions'], positions)
+        self.assertNotIn('rootAnswer', result)
+
+    def test_invalid_limitations(self):
+        plan = start('payment','behavior')
+        for status in ('partial','conflicting','invented'):
+            with self.assertRaises(ValueError):
+                limit(plan, None, status, 'Reason')
+        with self.assertRaises(ValueError):
+            limit(plan, 'missing', 'unknown', 'Reason')
+        with self.assertRaises(ValueError):
+            limit(plan, None, 'unknown', '')

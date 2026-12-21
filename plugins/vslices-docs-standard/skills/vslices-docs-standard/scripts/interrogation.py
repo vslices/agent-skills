@@ -37,6 +37,50 @@ def answer(plan, question_id, text, sources):
     entry = {'text': text.strip(), 'sources': deepcopy(sources)}
     if question_id is None:
         result['rootAnswer'] = entry
+        result.pop('rootLimitation', None)
     else:
-        next(q for q in result['questions'] if q['id'] == question_id)['answer'] = entry
+        question = next(q for q in result['questions'] if q['id'] == question_id)
+        question['answer'] = entry
+        question.pop('limitation', None)
+    return result
+
+def limit(plan, question_id, status, reason, sources=None, positions=None):
+    """Represent a current knowledge limitation without inventing an answer."""
+    from copy import deepcopy
+    if status not in ('partial', 'unknown', 'conflicting', 'not-applicable'):
+        raise ValueError('invalid-limitation-status')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('limitation-reason-required')
+    result = deepcopy(plan)
+    if question_id is None:
+        node, answer_key, limit_key = result, 'rootAnswer', 'rootLimitation'
+    else:
+        node = next((q for q in result['questions'] if q['id'] == question_id), None)
+        if node is None:
+            raise ValueError('unknown-question')
+        answer_key, limit_key = 'answer', 'limitation'
+    if status == 'partial' and answer_key not in node:
+        raise ValueError('partial-answer-required')
+    if sources is None:
+        sources = []
+    if not isinstance(sources, list):
+        raise ValueError('invalid-sources')
+    if sources:
+        answer(plan, question_id, reason, sources)
+    if status == 'conflicting':
+        if not isinstance(positions, list) or len(positions) < 2:
+            raise ValueError('conflicting-positions-required')
+        for position in positions:
+            if not isinstance(position, dict) or set(position) != {'text', 'sources'}:
+                raise ValueError('invalid-position')
+            answer(plan, question_id, position['text'], position['sources'])
+        if len({' '.join(p['text'].casefold().split()) for p in positions}) < 2:
+            raise ValueError('distinct-positions-required')
+    elif positions is not None:
+        raise ValueError('unexpected-positions')
+    if status != 'partial':
+        node.pop(answer_key, None)
+    node[limit_key] = {'status': status, 'reason': reason.strip(), 'sources': deepcopy(sources)}
+    if positions is not None:
+        node[limit_key]['positions'] = deepcopy(positions)
     return result
