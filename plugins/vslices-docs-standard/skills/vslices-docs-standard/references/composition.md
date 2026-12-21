@@ -73,7 +73,7 @@ Un extremo se identifica por artifactId, kind y nodeId; tipos admitidos artifact
 
 `test_composition.py` ejercita los 19 tipos Path, 15 tipos Nexus, Nexus sin pregunta ni tipo, selección de preguntas anidadas, puntos con evidencia, grafo convergente, limitaciones explícitas, referencias de granularidades distintas y reutilización de un fragmento de Document por dos Nexus independientes, junto a un Path que navega a esos artefactos. Contrasta un caso sintético de autorización/transferencias con los pasajes suministrados; no pretende evaluación general de IA ni conformance normativa. Verifica que conservar un ID retiene una referencia y eliminarlo produce error al revalidar. No elimina artefactos ni guarda instancias, tampoco implementa una consulta de lectura de repositorios.
 
-DS-06 permite guardar y reabrir las instancias de las tres familias sin transformación; ver [persistencia](persistence.md). DS-07 debe verificar integridad transversal y DS-08 la escritura localizada. DS-09 proyectará los artefactos sin condicionar su semántica al formato Markdown. Knowledge Reader sigue en issue #15, incluidos SQLite y consultas optimizadas. No hay nuevas dependencias de ejecución.
+DS-06 permite guardar y reabrir las instancias de las tres familias sin transformación; ver [persistencia](persistence.md). DS-07 [verifica integridad transversal](validation.md) sobre instancias suministradas; DS-08 abordará escritura localizada. DS-09 proyectará los artefactos sin condicionar su semántica al formato Markdown. Knowledge Reader sigue en issue #15, incluidos SQLite y consultas optimizadas. No hay nuevas dependencias de ejecución.
 
 ## DS-05 — Selección y composición typeless
 

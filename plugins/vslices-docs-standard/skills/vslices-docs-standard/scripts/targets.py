@@ -20,7 +20,10 @@ def key(value):
 def load(path):
     if not path.exists():
         return [], {}, {}, [], {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    return validate_registry(json.loads(path.read_text(encoding='utf-8')))
+
+
+def validate_registry(data):
     if not isinstance(data, dict) or not {'schemaVersion', 'targets'} <= set(data) or not set(data) <= {'schemaVersion', 'targets', 'names', 'artifacts', 'history', 'ids'} or type(data['schemaVersion']) is not int or data['schemaVersion'] not in (1, 2) or not isinstance(data['targets'], list):
         raise ValueError('invalid-registry')
     keys = [key(x) for x in data['targets']]

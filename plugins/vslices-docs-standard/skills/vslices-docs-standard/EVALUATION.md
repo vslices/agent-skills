@@ -38,4 +38,8 @@ Automated cases: `test_typeless.py` covers explicit association, no fallback fro
 
 ## DS-06 — Persistencia de instancias
 
-`test_persistence.py`: round trip de los 61 tipos fijados y las tres alternativas typeless; preguntas anidadas, fragmentos, conflicto explícito, grafo, fuentes exactas y referencias cruzadas tras reabrir; continuación con identidades estables, revisión, detección de escrituras obsoletas, rechazo de formato inválido y error de reemplazo sin pérdida del archivo previo. Contrato de almacenamiento, no prueba de integridad transversal o fidelidad semántica; DS-07/11 permanecen pendientes.
+`test_persistence.py`: round trip de los 61 tipos fijados y las tres alternativas typeless; preguntas anidadas, fragmentos, conflicto explícito, grafo, fuentes exactas y referencias cruzadas tras reabrir; continuación con identidades estables, revisión, detección de escrituras obsoletas, rechazo de formato inválido y error de reemplazo sin pérdida del archivo previo. Contrato de almacenamiento, no prueba de integridad transversal o fidelidad semántica; DS-07 aporta verificación transversal independiente; DS-11 sigue pendiente.
+
+## DS-07 — Validación transversal
+
+`test_validation.py`: alcance válido con las tres familias, 61 tipos y tres typeless, rekey, corrupción deliberada de asociación/definición/IDs/padres/limitaciones/grafo/referencias/citas, fuentes históricas múltiples, ausencia de snapshot o destino en alcance parcial, rechazo de claves JSON duplicadas, resultados reproducibles y sin modificación de archivos. El grafo cíclico es válido, la jerarquía cíclica de preguntas no. Los estados de diagnóstico preservan la diferencia entre error y no verificable. No se afirma fidelidad semántica.
