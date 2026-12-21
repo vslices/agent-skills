@@ -7,8 +7,8 @@ Se incorporó la convención de que una Composition mantiene el **AppHost Aspire
 
 ## Dónde se aplicaron
 - [Landing Composition — RESPONSIBILITIES.md](https://github.com/atom-dev-serviu/landing-composition/blob/main/RESPONSIBILITIES.md)
-- [Solution Architecture — SKILL.md](../vslices-solution-architecture/SKILL.md)
-- [Solution Architecture — casos](../vslices-solution-architecture/references/sources-and-cases.md)
+- [Solution Architecture — SKILL.md](https://github.com/vslices/agent-skills/blob/c74e2f52b076ae0f3646f0d5a683e1ffab4ebaa2/vslices-solution-architecture/SKILL.md)
+- [Solution Architecture — casos](https://github.com/vslices/agent-skills/blob/c74e2f52b076ae0f3646f0d5a683e1ffab4ebaa2/vslices-solution-architecture/references/sources-and-cases.md)
 
 ## Por qué se hicieron
 La Skill indicaba utilizar submódulos y trabajar desde Composition, pero no daba un lugar estable para montarlos ni describía la posición del AppHost. Esto podía generar checkouts diferentes o confundir orquestación con propiedad del código.

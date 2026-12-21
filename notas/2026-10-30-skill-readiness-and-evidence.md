@@ -12,9 +12,9 @@
 
 ## Dónde se aplicaron
 
-- [`vslices-solution-architecture/SKILL.md`](../vslices-solution-architecture/SKILL.md)
+- [`vslices-solution-architecture/SKILL.md`](https://github.com/vslices/agent-skills/blob/c74e2f52b076ae0f3646f0d5a683e1ffab4ebaa2/vslices-solution-architecture/SKILL.md)
 - [`vslices-capability-architecture/SKILL.md`](../vslices-capability-architecture/SKILL.md)
-- [`vslices-solution-architecture/references/sources-and-cases.md`](../vslices-solution-architecture/references/sources-and-cases.md)
+- [`vslices-solution-architecture/references/sources-and-cases.md`](https://github.com/vslices/agent-skills/blob/c74e2f52b076ae0f3646f0d5a683e1ffab4ebaa2/vslices-solution-architecture/references/sources-and-cases.md)
 - [`vslices-capability-architecture/references/sources-and-cases.md`](../vslices-capability-architecture/references/sources-and-cases.md)
 - [`README.md`](../README.md)
 - [`notas/README.md`](README.md): formato y trazabilidad.

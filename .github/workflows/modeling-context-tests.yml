@@ -12,6 +12,13 @@ on:
       - '.github/workflows/modeling-context-tests.yml'
       - 'tests/test_modeling_interoperability.py'
       - 'tests/test_reader_interoperability.py'
+      - 'tests/test_development_guides.py'
+      - 'plugins/vslices-architecture-guide/**'
+      - 'plugins/vslices-development-guide/**'
+      - '.agents/plugins/marketplace.json'
+      - 'docs/development-integration-di-01-03.md'
+      - 'vslices-capability-architecture/**'
+      - 'vslices-solution-architecture/**'
 permissions:
   contents: read
 jobs:
@@ -40,3 +47,12 @@ jobs:
           python-version: '3.12'
       - run: python tests/test_modeling_interoperability.py -v
       - run: python tests/test_reader_interoperability.py -v
+
+  development-guides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_development_guides.py -v

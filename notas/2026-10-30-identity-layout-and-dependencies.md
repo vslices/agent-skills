@@ -4,7 +4,7 @@
 Se especificó que Composition declara como submódulos únicamente sus productos y servicios participantes; las dependencias internas son administradas por cada propietario. Para Identity Service se definieron `src/Identity.Spaces`, `src/Identity.Work`, `src/Identity.Grounding`, `tests/Identity.Tests.Regression` y `dependencies/TerritorialDivisions` (código directo inicialmente). `Identity.Entrypoints` se propuso para exposiciones API/CLI/background sin adoptarlo definitivamente. `tests/Identity.Tests.Progression` se registra como intención experimental y **no debe crearse aún**.
 
 ## Dónde se aplicaron
-- [Solution Architecture](../vslices-solution-architecture/SKILL.md)
+- [Solution Architecture](https://github.com/vslices/agent-skills/blob/c74e2f52b076ae0f3646f0d5a683e1ffab4ebaa2/vslices-solution-architecture/SKILL.md)
 - [Capability Architecture](../vslices-capability-architecture/SKILL.md)
 - [Identity Service RESPONSIBILITIES](https://github.com/atom-dev-serviu/identity-service/blob/main/RESPONSIBILITIES.md)
 - [Landing Composition RESPONSIBILITIES](https://github.com/atom-dev-serviu/landing-composition/blob/main/RESPONSIBILITIES.md)
