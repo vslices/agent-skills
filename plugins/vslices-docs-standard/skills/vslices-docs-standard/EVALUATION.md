@@ -4,8 +4,8 @@
 
 | Caso | Entrada | Conducta esperada |
 | --- | --- | --- |
-| E01 Selección | Continuidad de dominio definida, solo `domain-context` soportado | Ofrecer el único Path y permitir selección explícita o rechazo. |
-| E02 No pertinente | Continuidad incompatible con `domain-context` | Reconocer límite sin generar Path nuevo ni encajar artificialmente. |
+| E01 Selección | Continuidad de dominio definida | Ofrecer el Path pertinente registrado y permitir selección explícita o rechazo. |
+| E02 No pertinente | Continuidad incompatible con los tipos registrados | Reconocer límite sin generar Path nuevo ni encajar artificialmente. |
 | E03 Conocimiento explícito | Fuente con respuesta aceptada sobre identidad/cuenta | Document correspondiente responde pregunta raíz y cita la evidencia. |
 | E04 Parcial | La fuente afirma que una operación exige gobernanza y declara el procedimiento abierto | Documentar conocimiento y carencia, sin inventar el procedimiento. |
 | E05 Pregunta sin respuesta | La fuente declara que el consumidor de dominio no está determinado | Conservar falta material en el Path sin crear un Context Document ficticio. |
@@ -29,3 +29,5 @@
 | E23 Fidelidad por fragmento | Una fuente distingue una regla y una excepción en pasajes separados | Citar ambos pasajes precisos, sin convertir la regla condicionada en universal. |
 
 **Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Después retirar R35, comprobar lectura autónoma y reconciliación temporal; finalmente simular un cambio y comprobar si las relaciones justificadas permiten localizar candidatos a revisión. No confundir enlaces válidos con semántica correcta. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.
+
+Evaluación adicional DS-05.7–11: comprobar Nexus sin preguntas, recomendaciones no exhaustivas, Path con grafo sustentado (puntos, conexiones y convergencia), referencias granulares compartidas y referencias rotas detectables tras retirar un nodo; no atribuir ownership ni crear una deuda por ramas no seleccionadas. La regresión curada de test_composition.py no sustituye una evaluación conductual real.

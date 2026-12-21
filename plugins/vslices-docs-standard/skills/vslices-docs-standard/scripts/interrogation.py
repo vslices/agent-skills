@@ -8,12 +8,8 @@ from targets import key, load
 def start(target, perspective):
     return {'responsibility': prepare(target, perspective), 'rootId': str(uuid4()), 'questions': []}
 
-def start_document(registry, artifact_id, continuity):
-    """Start an instance for an explicitly selected registered Document.
-
-    Read the registry once; never register, overwrite or persist content here.
-    The caller must select only a new instance, not recreate an existing one.
-    """
+def read_association(registry, artifact_id, kind, continuity):
+    """Resolve a registered association in one read, with no write or registration."""
     if not isinstance(continuity, str) or not continuity.strip():
         raise ValueError('continuity-context-required')
     artifact_id = key(artifact_id)
@@ -23,17 +19,25 @@ def start_document(registry, artifact_id, continuity):
     item = artifacts.get(artifact_id)
     if item is None:
         raise ValueError('artifact-not-found')
-    if item['kind'] != 'document':
-        raise ValueError('document-required')
-    target = next(k for k, v in ids.items() if v == item['target'])
-    instance = start(target, item['perspective'])
+    if item['kind'] != kind:
+        raise ValueError(kind + '-required')
+    reverse = {v: k for k, v in ids.items()}
+    return artifact_id, item, reverse, continuity.strip()
+
+
+def start_document(registry, artifact_id, continuity):
+    """Start one new instance; do not call again to continue existing content."""
+    artifact_id, item, reverse, continuity = read_association(
+        registry, artifact_id, 'document', continuity)
+    instance = start(reverse[item['target']], item['perspective'])
     instance['artifact'] = {'id': artifact_id, 'kind': 'document',
                             'targetId': item['target']}
-    instance['continuity'] = continuity.strip()
+    instance['continuity'] = continuity
+    instance['references'] = []
     return instance
 
 def _question_id(plan, question_id):
-    return None if question_id == plan['rootId'] else question_id
+    return None if question_id == plan.get('rootId') else question_id
 
 
 def add_question(plan, text, reason, parent=None):
@@ -44,8 +48,8 @@ def add_question(plan, text, reason, parent=None):
     if parent is not None and not any(q['id'] == parent for q in questions):
         raise ValueError('unknown-parent-question')
     normalized = ' '.join(text.casefold().split())
-    root = plan['responsibility']['question']['text']
-    if normalized == ' '.join(root.casefold().split()) or any(' '.join(q['text'].casefold().split()) == normalized for q in questions):
+    root = plan['responsibility'].get('question', {}).get('text', '')
+    if normalized == ' '.join(root.casefold().split()) or any(q['parent'] == parent and ' '.join(q['text'].casefold().split()) == normalized for q in questions):
         raise ValueError('duplicate-question')
     question = {'id': str(uuid4()), 'text': text.strip(), 'reason': reason.strip(), 'parent': parent}
     result = deepcopy(plan)
@@ -59,6 +63,10 @@ def answer(plan, question_id, text, sources, *, snapshots=None):
 def answer_fragments(plan, question_id, fragments, *, snapshots=None):
     """Record independently attributable fragments; None selects the root."""
     question_id = _question_id(plan, question_id)
+    if plan.get('artifact', {}).get('kind') == 'path':
+        raise ValueError('path-answers-use-graph')
+    if question_id is None and 'rootId' not in plan:
+        raise ValueError('explicit-question-required')
     if question_id is not None and not any(q['id'] == question_id for q in plan['questions']):
         raise ValueError('unknown-question')
     if not isinstance(fragments, list) or not fragments:
@@ -99,6 +107,9 @@ def limit(plan, question_id, status, reason, sources=None, positions=None, *, sn
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError('limitation-reason-required')
     question_id = _question_id(plan, question_id)
+    if question_id is None and 'rootId' not in plan:
+        raise ValueError('explicit-question-required')
+    is_path = plan.get('artifact', {}).get('kind') == 'path'
     result = deepcopy(plan)
     if question_id is None:
         node, answer_key, limit_key = result, 'rootAnswer', 'rootLimitation'
@@ -107,8 +118,13 @@ def limit(plan, question_id, status, reason, sources=None, positions=None, *, sn
         if node is None:
             raise ValueError('unknown-question')
         answer_key, limit_key = 'answer', 'limitation'
-    if status == 'partial' and answer_key not in node:
-        raise ValueError('partial-answer-required')
+    if status == 'partial':
+        if is_path:
+            actual_question = question_id if question_id is not None else plan['rootId']
+            if not any(p['questionId'] == actual_question for p in plan['points']):
+                raise ValueError('partial-point-required')
+        elif answer_key not in node:
+            raise ValueError('partial-answer-required')
     if sources is None:
         sources = []
     if not isinstance(sources, list):

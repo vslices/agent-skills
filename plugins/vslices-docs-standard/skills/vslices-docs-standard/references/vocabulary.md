@@ -19,3 +19,6 @@ Validate the snapshot on every load: family membership, unique definition paths 
 
 ## DS-04.5 — Consolidation
 Verified commit 98d1b47294fc4611f6b660f84af688ac116a1be6, PR workflow run 50716051872, Docs Standard job 156497360948: 36 tests passed in 2.309 seconds; all four matrix jobs succeeded. The inventory contains all 16 registered document types and root questions with definition provenance. Authoring preparation uses this inventory, validates its structure, and rejects unknown perspectives. Support Notes remain historical inventory entries, not active authoring artifacts. No question answers are fabricated, no child question tree is required, and no instance persistence or semantic completeness is asserted. DS-04 experimental scope is complete subject to confirmation of the CI dependency isolation change. The Docs Standard matrix now skips jsonschema installation; other skills retain it. DS-05 will address progressive question authoring within a selected responsibility, not discovery orchestration.
+
+## DS-05.7 — Composition definitions
+The experimental composition inventory projects both registered Nexus and all 13 registered Continuity Path definitions including question trees and recommendation roles. See composition.md; the source manifest inventory remains unchanged. Validation checks the internal JSON projection, not normative freshness.
