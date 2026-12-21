@@ -53,8 +53,8 @@ class CompositionTests(unittest.TestCase):
 
     def test_all_registered_definitions(self):
         data = composition_inventory()
-        self.assertEqual(len(data['nexus']), 2)
-        self.assertEqual(len(data['continuity-paths']), 13)
+        self.assertEqual(len(data['nexus']), 15)
+        self.assertEqual(len(data['continuity-paths']), 19)
         before = self.registry.read_bytes()
         for d in data['nexus']:
             instance = self.nexus(typ=d['type'])

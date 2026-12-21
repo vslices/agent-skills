@@ -2,7 +2,7 @@
   "source": {
     "repository": "vslices/docs-standard",
     "path": "manifest.yaml",
-    "blob": "2976a3c488b638656a5cf1ab5293832fb7cb25f4"
+    "blob": "f1146e1d1bffaaf5e096269b320ae82dd39f777e"
   },
   "nexus": [
     {
@@ -70,6 +70,484 @@
         {
           "document": "domain-vocabulary",
           "role": "Explica el significado de dominio expuesto por el servicio"
+        }
+      ]
+    },
+    {
+      "path": "nexus/process-nexus.yml",
+      "blob": "667c2cd9af35298b6b2b68fa192a80c56eadb3c4",
+      "type": "process",
+      "scopes": [
+        "process"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el proceso en su contexto operativo"
+        },
+        {
+          "document": "structure",
+          "role": "Explica participantes y organización del proceso"
+        },
+        {
+          "document": "behavior",
+          "role": "Explica qué ocurre durante el proceso"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva reglas e invariantes del proceso"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el proceso"
+        },
+        {
+          "document": "constraint",
+          "role": "Preserva condiciones que lo restringen"
+        }
+      ]
+    },
+    {
+      "path": "nexus/actor-nexus.yml",
+      "blob": "6cbef261a6a1a15cb71ea7d1e55cb8826294aef1",
+      "type": "actor",
+      "scopes": [
+        "actor"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa al actor en los contextos donde participa"
+        },
+        {
+          "document": "structure",
+          "role": "Explica sus relaciones y responsabilidades"
+        },
+        {
+          "document": "behavior",
+          "role": "Explica cómo actúa"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita su participación y autoridad"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva reglas que debe respetar"
+        },
+        {
+          "document": "constraint",
+          "role": "Preserva condiciones que limitan su actuación"
+        }
+      ]
+    },
+    {
+      "path": "nexus/integration-nexus.yml",
+      "blob": "6336c2978720302586da445c54f5c8e1e8649cd7",
+      "type": "integration",
+      "scopes": [
+        "integration"
+      ],
+      "recommendations": [
+        {
+          "document": "structure",
+          "role": "Explica participantes, contratos y responsabilidades"
+        },
+        {
+          "document": "behavior",
+          "role": "Explica los intercambios entre participantes"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva garantías y coherencia entre participantes"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita la integración"
+        },
+        {
+          "document": "constraint",
+          "role": "Preserva restricciones de la integración"
+        },
+        {
+          "document": "decision-record",
+          "role": "Preserva decisiones que explican la integración"
+        }
+      ]
+    },
+    {
+      "path": "nexus/realization-nexus.yml",
+      "blob": "42ea51efb3974744a6c0e6a867ddb19345a2b12b",
+      "type": "realization",
+      "scopes": [
+        "realization"
+      ],
+      "recommendations": [
+        {
+          "document": "realization",
+          "role": "Explica cómo existe concretamente la realización"
+        },
+        {
+          "document": "structure",
+          "role": "Explica su organización"
+        },
+        {
+          "document": "behavior",
+          "role": "Explica su funcionamiento"
+        },
+        {
+          "document": "constraint",
+          "role": "Preserva condiciones de realización"
+        },
+        {
+          "document": "decision-record",
+          "role": "Preserva decisiones que justifican su forma"
+        },
+        {
+          "document": "validation",
+          "role": "Preserva evidencia de validación"
+        }
+      ]
+    },
+    {
+      "path": "nexus/problem-nexus.yml",
+      "blob": "000362e1ae174ce04312ead7c72ae1430c594df9",
+      "type": "problem",
+      "scopes": [
+        "problem"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el problema"
+        },
+        {
+          "document": "diagnostic",
+          "role": "Explica tensiones y fragilidades observadas"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el problema"
+        },
+        {
+          "document": "constraint",
+          "role": "Preserva condiciones que lo afectan"
+        },
+        {
+          "document": "feedback",
+          "role": "Preserva observaciones relevantes sobre el problema"
+        }
+      ]
+    },
+    {
+      "path": "nexus/requirement-nexus.yml",
+      "blob": "6c047037ee0e56b2dbbe24bf08006f06441baf9c",
+      "type": "requirement",
+      "scopes": [
+        "requirement"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el elemento en el contexto de requirement"
+        },
+        {
+          "document": "objective",
+          "role": "Expresa la intención en el contexto de requirement"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de requirement"
+        },
+        {
+          "document": "behavior",
+          "role": "Expresa el comportamiento en el contexto de requirement"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva invariantes en el contexto de requirement"
+        },
+        {
+          "document": "constraint",
+          "role": "Expresa restricciones en el contexto de requirement"
+        },
+        {
+          "document": "validation",
+          "role": "Preserva resultados de comprobación en el contexto de requirement"
+        },
+        {
+          "document": "decision-record",
+          "role": "Preserva decisiones en el contexto de requirement"
+        },
+        {
+          "document": "rationale",
+          "role": "Explica fundamentos en el contexto de requirement"
+        }
+      ]
+    },
+    {
+      "path": "nexus/risk-nexus.yml",
+      "blob": "2826323aab4d39654a3731261563d907a6c14576",
+      "type": "risk",
+      "scopes": [
+        "risk"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el elemento en el contexto de risk"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de risk"
+        },
+        {
+          "document": "constraint",
+          "role": "Expresa restricciones en el contexto de risk"
+        },
+        {
+          "document": "diagnostic",
+          "role": "Expresa tensiones observadas en el contexto de risk"
+        },
+        {
+          "document": "viability",
+          "role": "Examina viabilidad en el contexto de risk"
+        },
+        {
+          "document": "strategy",
+          "role": "Expresa la dirección de actuación en el contexto de risk"
+        },
+        {
+          "document": "hypothesis",
+          "role": "Preserva hipótesis en el contexto de risk"
+        },
+        {
+          "document": "observation",
+          "role": "Preserva observaciones en el contexto de risk"
+        },
+        {
+          "document": "validation",
+          "role": "Preserva resultados de comprobación en el contexto de risk"
+        },
+        {
+          "document": "decision-record",
+          "role": "Preserva decisiones en el contexto de risk"
+        }
+      ]
+    },
+    {
+      "path": "nexus/history-nexus.yml",
+      "blob": "cdeb2a9cd234c961b82a07e8800ee73f8a564355",
+      "type": "history",
+      "scopes": [
+        "history"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el elemento en el contexto de history"
+        },
+        {
+          "document": "observation",
+          "role": "Preserva observaciones en el contexto de history"
+        },
+        {
+          "document": "decision-record",
+          "role": "Preserva decisiones en el contexto de history"
+        },
+        {
+          "document": "update",
+          "role": "Expresa cambios en el contexto de history"
+        },
+        {
+          "document": "feedback",
+          "role": "Preserva retroalimentación en el contexto de history"
+        },
+        {
+          "document": "rationale",
+          "role": "Explica fundamentos en el contexto de history"
+        }
+      ]
+    },
+    {
+      "path": "nexus/experiment-nexus.yml",
+      "blob": "9f4b06f7b40032e40b619ff6f9f56cab7434f63d",
+      "type": "experiment",
+      "scopes": [
+        "experiment"
+      ],
+      "recommendations": [
+        {
+          "document": "context",
+          "role": "Sitúa el elemento en el contexto de experiment"
+        },
+        {
+          "document": "objective",
+          "role": "Expresa la intención en el contexto de experiment"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de experiment"
+        },
+        {
+          "document": "constraint",
+          "role": "Expresa restricciones en el contexto de experiment"
+        },
+        {
+          "document": "strategy",
+          "role": "Expresa la dirección de actuación en el contexto de experiment"
+        },
+        {
+          "document": "hypothesis",
+          "role": "Preserva hipótesis en el contexto de experiment"
+        },
+        {
+          "document": "realization",
+          "role": "Describe la materialización en el contexto de experiment"
+        },
+        {
+          "document": "observation",
+          "role": "Preserva observaciones en el contexto de experiment"
+        },
+        {
+          "document": "validation",
+          "role": "Preserva resultados de comprobación en el contexto de experiment"
+        },
+        {
+          "document": "feedback",
+          "role": "Preserva retroalimentación en el contexto de experiment"
+        }
+      ]
+    },
+    {
+      "path": "nexus/concept-nexus.yml",
+      "blob": "428c604c8924ef0401530bd5b334088429902fe1",
+      "type": "concept",
+      "scopes": [
+        "concept"
+      ],
+      "recommendations": [
+        {
+          "document": "domain-vocabulary",
+          "role": "Expresa términos y significados en el contexto de concept"
+        },
+        {
+          "document": "explanation",
+          "role": "Facilita la comprensión en el contexto de concept"
+        },
+        {
+          "document": "structure",
+          "role": "Expresa la organización en el contexto de concept"
+        },
+        {
+          "document": "rationale",
+          "role": "Explica fundamentos en el contexto de concept"
+        },
+        {
+          "document": "comparison",
+          "role": "Organiza semejanzas y diferencias en el contexto de concept"
+        }
+      ]
+    },
+    {
+      "path": "nexus/proposal-nexus.yml",
+      "blob": "88657caa26d9688b82691271e092921d7293f31d",
+      "type": "proposal",
+      "scopes": [
+        "proposal"
+      ],
+      "recommendations": [
+        {
+          "document": "objective",
+          "role": "Expresa la intención en el contexto de proposal"
+        },
+        {
+          "document": "context",
+          "role": "Sitúa el elemento en el contexto de proposal"
+        },
+        {
+          "document": "strategy",
+          "role": "Expresa la dirección de actuación en el contexto de proposal"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de proposal"
+        },
+        {
+          "document": "viability",
+          "role": "Examina viabilidad en el contexto de proposal"
+        },
+        {
+          "document": "rationale",
+          "role": "Explica fundamentos en el contexto de proposal"
+        }
+      ]
+    },
+    {
+      "path": "nexus/policy-nexus.yml",
+      "blob": "95e86e89ad51d7be785d46fb57842f8c9730409c",
+      "type": "policy",
+      "scopes": [
+        "policy"
+      ],
+      "recommendations": [
+        {
+          "document": "principle",
+          "role": "Expresa principios orientadores en el contexto de policy"
+        },
+        {
+          "document": "behavior",
+          "role": "Expresa el comportamiento en el contexto de policy"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva invariantes en el contexto de policy"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de policy"
+        },
+        {
+          "document": "constraint",
+          "role": "Expresa restricciones en el contexto de policy"
+        },
+        {
+          "document": "rationale",
+          "role": "Explica fundamentos en el contexto de policy"
+        }
+      ]
+    },
+    {
+      "path": "nexus/model-nexus.yml",
+      "blob": "73c497e0d4654ed90cec8ae4087f97a151f2c1da",
+      "type": "model",
+      "scopes": [
+        "model"
+      ],
+      "recommendations": [
+        {
+          "document": "structure",
+          "role": "Expresa la organización en el contexto de model"
+        },
+        {
+          "document": "explanation",
+          "role": "Facilita la comprensión en el contexto de model"
+        },
+        {
+          "document": "assumption",
+          "role": "Explicita supuestos en el contexto de model"
+        },
+        {
+          "document": "scope",
+          "role": "Delimita el alcance en el contexto de model"
+        },
+        {
+          "document": "consistency",
+          "role": "Preserva invariantes en el contexto de model"
+        },
+        {
+          "document": "validation",
+          "role": "Preserva resultados de comprobación en el contexto de model"
         }
       ]
     }
@@ -1445,6 +1923,510 @@
               {
                 "document": "validation",
                 "role": "Preserva futuras evaluaciones frente a condiciones cambiantes"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/research.yml",
+      "blob": "b6fc8cba6f333e150438cbf514b5eb0139da4ac0",
+      "type": "research",
+      "purpose": "Preserva continuidad entre preguntas, conocimiento, hipótesis y revisión.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "research",
+        "text": "¿Cómo se desarrolla y fundamenta nuestro conocimiento sobre esto?",
+        "children": [
+          {
+            "id": "research-question",
+            "text": "¿Qué buscamos conocer?",
+            "recommendations": [
+              {
+                "document": "objective",
+                "role": "Expresa la intención"
+              }
+            ]
+          },
+          {
+            "id": "research-knowledge",
+            "text": "¿Qué conocimiento está disponible?",
+            "recommendations": [
+              {
+                "document": "explanation",
+                "role": "Facilita la comprensión"
+              },
+              {
+                "document": "observation",
+                "role": "Preserva observaciones"
+              }
+            ]
+          },
+          {
+            "id": "research-hypotheses",
+            "text": "¿Qué hipótesis se consideran?",
+            "recommendations": [
+              {
+                "document": "hypothesis",
+                "role": "Preserva hipótesis"
+              },
+              {
+                "document": "assumption",
+                "role": "Explicita supuestos"
+              }
+            ]
+          },
+          {
+            "id": "research-investigation",
+            "text": "¿Cómo se investiga?",
+            "recommendations": [
+              {
+                "nexus": "experiment",
+                "role": "Compone las perspectivas pertinentes al punto del recorrido"
+              }
+            ]
+          },
+          {
+            "id": "research-results",
+            "text": "¿Qué se observa e interpreta?",
+            "recommendations": [
+              {
+                "document": "observation",
+                "role": "Preserva observaciones"
+              },
+              {
+                "document": "comparison",
+                "role": "Organiza semejanzas y diferencias"
+              },
+              {
+                "document": "diagnostic",
+                "role": "Expresa tensiones observadas"
+              }
+            ]
+          },
+          {
+            "id": "research-review",
+            "text": "¿Qué se comprueba o revisa?",
+            "recommendations": [
+              {
+                "document": "validation",
+                "role": "Preserva resultados de comprobación"
+              },
+              {
+                "document": "update",
+                "role": "Expresa cambios"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/problem-resolution.yml",
+      "blob": "4c956446432c837d3c63cc049cb36ddc384c5e08",
+      "type": "problem-resolution",
+      "purpose": "Preserva continuidad entre problemas, alternativas, realizaciones y evaluación.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "problem-resolution",
+        "text": "¿Cómo llegamos desde un problema hasta una respuesta evaluable?",
+        "children": [
+          {
+            "id": "problem-resolution-problem",
+            "text": "¿Qué problema abordamos?",
+            "recommendations": [
+              {
+                "nexus": "problem",
+                "role": "Compone las perspectivas pertinentes al punto del recorrido"
+              }
+            ]
+          },
+          {
+            "id": "problem-resolution-understanding",
+            "text": "¿Cómo lo comprendemos?",
+            "recommendations": [
+              {
+                "document": "diagnostic",
+                "role": "Expresa tensiones observadas"
+              },
+              {
+                "document": "hypothesis",
+                "role": "Preserva hipótesis"
+              }
+            ]
+          },
+          {
+            "id": "problem-resolution-alternatives",
+            "text": "¿Qué alternativas existen?",
+            "recommendations": [
+              {
+                "document": "comparison",
+                "role": "Organiza semejanzas y diferencias"
+              },
+              {
+                "document": "viability",
+                "role": "Examina viabilidad"
+              }
+            ]
+          },
+          {
+            "id": "problem-resolution-response",
+            "text": "¿Qué respuesta se elige?",
+            "recommendations": [
+              {
+                "document": "decision-record",
+                "role": "Preserva decisiones"
+              },
+              {
+                "document": "strategy",
+                "role": "Expresa la dirección de actuación"
+              }
+            ]
+          },
+          {
+            "id": "problem-resolution-realization",
+            "text": "¿Cómo se materializa?",
+            "recommendations": [
+              {
+                "nexus": "realization",
+                "role": "Compone las perspectivas pertinentes al punto del recorrido"
+              }
+            ]
+          },
+          {
+            "id": "problem-resolution-evaluation",
+            "text": "¿Qué resultados obtenemos?",
+            "recommendations": [
+              {
+                "document": "validation",
+                "role": "Preserva resultados de comprobación"
+              },
+              {
+                "document": "feedback",
+                "role": "Preserva retroalimentación"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/learning.yml",
+      "blob": "4b4537bc4882cb9e998d6220a70f8cb336eee6f4",
+      "type": "learning",
+      "purpose": "Preserva relaciones conceptuales que facilitan el aprendizaje.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "learning",
+        "text": "¿Qué necesitamos comprender y cómo se relacionan esos conocimientos?",
+        "children": [
+          {
+            "id": "learning-prior",
+            "text": "¿Qué conocimientos previos son pertinentes?",
+            "recommendations": [
+              {
+                "document": "explanation",
+                "role": "Facilita la comprensión"
+              }
+            ]
+          },
+          {
+            "id": "learning-prerequisites",
+            "text": "¿Qué conceptos necesitamos comprender?",
+            "recommendations": [
+              {
+                "nexus": "concept",
+                "role": "Compone las perspectivas pertinentes al punto del recorrido"
+              }
+            ]
+          },
+          {
+            "id": "learning-central",
+            "text": "¿Qué buscamos comprender?",
+            "recommendations": [
+              {
+                "document": "explanation",
+                "role": "Facilita la comprensión"
+              }
+            ]
+          },
+          {
+            "id": "learning-application",
+            "text": "¿Cómo se aplica?",
+            "recommendations": [
+              {
+                "document": "procedure",
+                "role": "Expresa procedimientos"
+              },
+              {
+                "document": "realization",
+                "role": "Describe la materialización"
+              }
+            ]
+          },
+          {
+            "id": "learning-derived",
+            "text": "¿Qué comprensión adicional habilita?",
+            "recommendations": [
+              {
+                "document": "explanation",
+                "role": "Facilita la comprensión"
+              },
+              {
+                "document": "comparison",
+                "role": "Organiza semejanzas y diferencias"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/planning.yml",
+      "blob": "f61f5e76794ad41591c020c3c3797bc05e0f1e2a",
+      "type": "planning",
+      "purpose": "Preserva continuidad entre situación, intención, acciones y criterios de logro.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "planning",
+        "text": "¿Cómo podemos llegar desde nuestro estado actual hasta el objetivo?",
+        "children": [
+          {
+            "id": "planning-current",
+            "text": "¿Cuál es el estado actual?",
+            "recommendations": [
+              {
+                "document": "context",
+                "role": "Sitúa el elemento"
+              },
+              {
+                "document": "observation",
+                "role": "Preserva observaciones"
+              }
+            ]
+          },
+          {
+            "id": "planning-goal",
+            "text": "¿Qué buscamos conseguir?",
+            "recommendations": [
+              {
+                "document": "objective",
+                "role": "Expresa la intención"
+              }
+            ]
+          },
+          {
+            "id": "planning-conditions",
+            "text": "¿Qué condiciones afectan el plan?",
+            "recommendations": [
+              {
+                "document": "constraint",
+                "role": "Expresa restricciones"
+              },
+              {
+                "document": "assumption",
+                "role": "Explicita supuestos"
+              }
+            ]
+          },
+          {
+            "id": "planning-direction",
+            "text": "¿Qué dirección seguimos?",
+            "recommendations": [
+              {
+                "document": "strategy",
+                "role": "Expresa la dirección de actuación"
+              }
+            ]
+          },
+          {
+            "id": "planning-actions",
+            "text": "¿Qué acciones y dependencias existen?",
+            "recommendations": [
+              {
+                "document": "procedure",
+                "role": "Expresa procedimientos"
+              },
+              {
+                "document": "structure",
+                "role": "Expresa la organización"
+              }
+            ]
+          },
+          {
+            "id": "planning-success",
+            "text": "¿Cómo reconoceremos el logro?",
+            "recommendations": [
+              {
+                "document": "criterion",
+                "role": "Expresa criterios de evaluación"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/decision-making.yml",
+      "blob": "b8bd364c7e03d984929f7796161ce60a4a078e1d",
+      "type": "decision-making",
+      "purpose": "Preserva continuidad entre situación, criterios, alternativas y elección.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "decision-making",
+        "text": "¿Cómo llegamos a determinar qué alternativa adoptar?",
+        "children": [
+          {
+            "id": "decision-making-situation",
+            "text": "¿Qué situación motiva la elección?",
+            "recommendations": [
+              {
+                "document": "context",
+                "role": "Sitúa el elemento"
+              },
+              {
+                "document": "diagnostic",
+                "role": "Expresa tensiones observadas"
+              }
+            ]
+          },
+          {
+            "id": "decision-making-criteria",
+            "text": "¿Qué criterios orientan la elección?",
+            "recommendations": [
+              {
+                "document": "criterion",
+                "role": "Expresa criterios de evaluación"
+              },
+              {
+                "document": "principle",
+                "role": "Expresa principios orientadores"
+              }
+            ]
+          },
+          {
+            "id": "decision-making-alternatives",
+            "text": "¿Qué alternativas existen?",
+            "recommendations": [
+              {
+                "nexus": "proposal",
+                "role": "Compone las perspectivas pertinentes al punto del recorrido"
+              }
+            ]
+          },
+          {
+            "id": "decision-making-comparison",
+            "text": "¿Cómo se comparan?",
+            "recommendations": [
+              {
+                "document": "comparison",
+                "role": "Organiza semejanzas y diferencias"
+              },
+              {
+                "document": "viability",
+                "role": "Examina viabilidad"
+              }
+            ]
+          },
+          {
+            "id": "decision-making-choice",
+            "text": "¿Qué se decide?",
+            "recommendations": [
+              {
+                "document": "decision-record",
+                "role": "Preserva decisiones"
+              }
+            ]
+          },
+          {
+            "id": "decision-making-grounds",
+            "text": "¿Qué fundamenta la elección?",
+            "recommendations": [
+              {
+                "document": "rationale",
+                "role": "Explica fundamentos"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "continuity-paths/verification.yml",
+      "blob": "086cc2c7c96174cc9e58fcad6f30cb2201d33d05",
+      "type": "verification",
+      "purpose": "Preserva continuidad entre expectativas, criterios, comprobación y resultados.\n",
+      "recommended-traversal": "Explorar las preguntas pertinentes, conservando ramificaciones y revisiones sin imponer una secuencia obligatoria.\n",
+      "question": {
+        "id": "verification",
+        "text": "¿Cómo podemos determinar que esto cumple lo esperado?",
+        "children": [
+          {
+            "id": "verification-subject",
+            "text": "¿Qué se evalúa?",
+            "recommendations": [
+              {
+                "document": "context",
+                "role": "Sitúa el elemento"
+              },
+              {
+                "document": "scope",
+                "role": "Delimita el alcance"
+              }
+            ]
+          },
+          {
+            "id": "verification-expectations",
+            "text": "¿Qué se espera?",
+            "recommendations": [
+              {
+                "document": "behavior",
+                "role": "Expresa el comportamiento"
+              },
+              {
+                "document": "consistency",
+                "role": "Preserva invariantes"
+              }
+            ]
+          },
+          {
+            "id": "verification-criteria",
+            "text": "¿Qué criterios aplican?",
+            "recommendations": [
+              {
+                "document": "criterion",
+                "role": "Expresa criterios de evaluación"
+              }
+            ]
+          },
+          {
+            "id": "verification-mechanisms",
+            "text": "¿Cómo se comprueba?",
+            "recommendations": [
+              {
+                "document": "procedure",
+                "role": "Expresa procedimientos"
+              }
+            ]
+          },
+          {
+            "id": "verification-observations",
+            "text": "¿Qué se observa?",
+            "recommendations": [
+              {
+                "document": "observation",
+                "role": "Preserva observaciones"
+              }
+            ]
+          },
+          {
+            "id": "verification-results",
+            "text": "¿Qué muestran las comprobaciones?",
+            "recommendations": [
+              {
+                "document": "validation",
+                "role": "Preserva resultados de comprobación"
               }
             ]
           }

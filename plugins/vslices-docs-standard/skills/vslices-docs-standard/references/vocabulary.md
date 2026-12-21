@@ -25,4 +25,7 @@ The experimental composition inventory projects both registered Nexus and all 13
 
 ## Selección ligera y typeless
 
-El catálogo derivado `scripts/catalog.py` permite recuperar preguntas raíz, perspectivas de Nexus y propósito de Paths sin cargar árboles completos. Usar una perspectiva registrada pertinente antes de considerar typeless. La ausencia explícita de tipo conserva familia, responsabilidad propia y razón; nunca se convierte en un identificador normativo ficticio. Ver [selección](type-selection.md). La ampliación del vocabulario upstream permanece en PR #5 (borrador); no se confunde con el manifiesto fijado.
+El catálogo derivado `scripts/catalog.py` permite recuperar preguntas raíz, perspectivas de Nexus y propósito de Paths sin cargar árboles completos. Usar una perspectiva registrada pertinente antes de considerar typeless. La ausencia explícita de tipo conserva familia, responsabilidad propia y razón; nunca se convierte en un identificador normativo ficticio. Ver [selección](type-selection.md). La ampliación upstream PR #5 (borrador) es ahora la fuente fijada del inventario activo experimental.
+
+## Sincronización preview.2
+Inventarios activos: 27 Documents, 15 Nexus, 19 Paths, fijados al commit `e7a8646e6184e55ae98c4ad455cbade03b450d63` y manifest blob `f1146e1d1bffaaf5e096269b320ae82dd39f777e`. Las cifras anteriores son checkpoints históricos. No implica merge upstream.
