@@ -1,0 +1,3 @@
+# DI-11.5 verification
+
+DI-11.4 smoke CI 50920424695 succeeded. Expanded executable checks cover both providers: deferred write/read, expected absence, required read failure, roundtrip, replacement, recreation; file corruption and write failure; 32 sampled identifiers; independent child processes write and read same directory after normal exit. Child exit codes checked. This is not crash recovery, power loss, concurrency, global Guid uniqueness or transaction verification. Failure checks accept any thrown exception, not exact error classification. Direct Work algebra consumer, not FM011 Feature. Results pending CI. No Framework change.
