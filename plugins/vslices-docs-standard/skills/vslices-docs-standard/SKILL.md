@@ -40,32 +40,22 @@ When generating or updating Documents from Semantic Pressure, Work Semantics Mod
 
 ## Herramientas de autoría preview.2
 
-Inventarios activos fijados a la propuesta upstream PR #5, commit `e7a8646e6184e55ae98c4ad455cbade03b450d63`; no equivale a una versión integrada en main.
-Consultar [responsabilidades de artefactos](references/artifact-responsibilities.md) antes de diseñar contratos o ampliar cobertura. Preservar la independencia de Documents, Nexus y Continuity Paths: referenciar no implica ownership ni eliminación en cascada. La autogestión de preguntas y la ampliación de tipos son capacidades experimentales de preview.2, no cambios normativos promovidos.
+Usar JSON como persistencia canónica experimental. El inventario activo (27 Documents, 15 Nexus, 19 Paths) está fijado al borrador upstream e7a8646e6184e55ae98c4ad455cbade03b450d63; no afirmar promoción normativa. Markdown es una proyección; no introducir SQLite.
 
-Para el experimento DS-03 (incluida identidad persistente y migración explícita), consultar [identidad de targets](references/target-identity.md) y usar `scripts/targets.py` para registrar o buscar claves exactas. Desarrollar cada fundamento junto con su mecanismo mínimo y pruebas. No presentar el registro experimental como contrato normativo ni como integración completa con Documents.
+| Necesidad | Mecanismo y referencia |
+|---|---|
+| Identificar targets y asociaciones | scripts/targets.py, scripts/artifacts.py; [identidad](references/target-identity.md) |
+| Seleccionar responsabilidad | scripts/catalog.py; [selección](references/type-selection.md), [vocabulario](references/vocabulary.md) |
+| Iniciar Document y organizar preguntas | scripts/interrogation.py, scripts/authoring.py; [autoría](references/authoring.md) |
+| Componer Nexus y Path | scripts/composition.py; [composición](references/composition.md), [responsabilidades](references/artifact-responsibilities.md) |
+| Citar fuentes exactas | scripts/provenance.py; [entradas](references/model-inputs.md) |
+| Guardar y recuperar la misma instancia | scripts/persistence.py; [persistencia](references/persistence.md) |
+| Validar estructura y citas | scripts/validation.py; [validación](references/validation.md) |
+| Actualizar por identidad | scripts/editing.py; [edición](references/editing.md) |
+| Proyectar Markdown | scripts/projection.py; [proyección](references/projection.md) |
+| Revisar fidelidad | scripts/diagnostics.py; [diagnóstico](references/diagnostics.md) |
 
-Para DS-04, consultar [límites del vocabulario](references/vocabulary.md). Distinguir tipos normativos, responsabilidades semánticas y mecanismos experimentales. JSON es la dirección de persistencia experimental; no introducir SQLite en esta Skill.
-
-En preview.2, para preparar la autoría de cualquiera de los 27 tipos documentales registrados, usar `scripts/authoring.py TARGET TYPE` y [autoría por perspectiva](references/authoring.md). Recuperar primero el target y los artefactos existentes. La pregunta raíz procede del inventario normativo fijado; no fabricar respuestas ni preguntas hijas por simetría. Esto prepara Documents; la composición experimental de Path y Nexus se describe abajo. No persiste instancias.
-
-Para DS-05.R, usar `scripts/interrogation.py` para preparar preguntas organizadoras y respuestas por fragmentos, y `scripts/provenance.py` para construir y resolver citas JSON contra la revisión exacta. Consultar [autoría progresiva](references/authoring.md) y [contrato de fuentes](references/model-inputs.md). Estos mecanismos no persisten todavía instancias ni demuestran fidelidad semántica.
-
-Para DS-05.4–6, seleccionar el Document existente o una asociación registrada para uno nuevo y usar `start_document(registry, artifact_id, continuity)` de `scripts/interrogation.py`. Desarrollar directamente esa misma instancia mediante preguntas y respuestas por fragmentos, sin transformar a otro modelo de autoría. Conservar IDs de fragmentos retenidos explícitamente y revisar su fidelidad según [autoría progresiva](references/authoring.md). Persistir la misma instancia y reabrirla mediante DS-06 (ver abajo). Knowledge Reader es una evolución separada (issue #15).
-
-Para DS-05.7–11, usar [composición de las tres familias](references/composition.md) y scripts/composition.py: iniciar Nexus con target, tipo pertinente preferente y preguntas de composición opcionales; iniciar Continuity Path con tipo pertinente preferente, seleccionar preguntas y construir puntos/conexiones con procedencia. Añadir referencias tipadas entre artefactos y nodos concretos del mismo registro mediante add_reference, validar ambos extremos. No copiar responsabilidades documentales en un Nexus o Path. La cobertura experimental aborda 27 Documents, 15 Nexus y 19 Paths; no implica proyección definitiva ni conformidad normativa.
-
-Antes de iniciar cualquiera de las tres familias, usar `scripts/catalog.py --family document|nexus|path` para seleccionar una responsabilidad registrada pertinente. Typeless es una alternativa explícita, no un tipo ni una primera opción: exige una responsabilidad propia y razón concreta de no encajar en las perspectivas registradas. Mantener las mismas obligaciones de evidencia y referencias. Consultar [selección y typeless](references/type-selection.md). No hay que exigir cobertura de tipos ni convertir la elección en descubrimiento.
-
-Para DS-06, usar [persistencia canónica experimental](references/persistence.md) y `scripts/persistence.py`: guardar el mismo Document, Nexus o Path por archivo JSON, con versión y revisión. Reabrir mediante load y continuar con las operaciones DS-05; guardar cambios con save(destination, changed, previous=previous). No reiniciar la instancia ni regenerar sus IDs. Verificar el alcance del registro y conservar procedencia y referencias; ejecutar la validación transversal de DS-07 (ver abajo). No incorporar SQLite, consultas de repositorio ni lowering a esta etapa.
-
-Para DS-07, usar [validación determinista transversal](references/validation.md) y `scripts/validation.py --registry REGISTRY --source LOCATOR FILE ARTIFACTS...`. Suministrar instancias y revisiones exactas en el alcance de autoría, distinguir valid, invalid y unverified, resolver errores sin modificar fuentes ni convertir evidencia no disponible en deuda. No afirmar fidelidad semántica solo porque el validador aprueba. Verificar cambios antes de entregar y, cuando sea posible, validar la instancia candidata antes de guardarla dentro de su mismo alcance; DS-08 integra las operaciones localizadas (ver abajo).
-
-Para DS-08, continuar instancias persistidas mediante [escritura localizada](references/editing.md) y `scripts/editing.py`: preparar operaciones por IDs, obtener vista previa y validación, aplicar solo con el digest base esperado y alcance referencial pertinente. No regenerar artefactos ni modificar contenido intacto, no retirar nodos por cascada, conservar limitaciones y citas no modificadas. Las nuevas citas JSON deben resolverse contra la revisión exacta. Informar candidatos de revisión sin modificarlos automáticamente. Guardar JSON canónico; Markdown se proyecta mediante DS-09 (ver abajo).
-
-Para DS-09, usar [proyección determinista a Markdown](references/projection.md) y `scripts/projection.py --registry REGISTRY --output-root ROOT --artifact JSON RELATIVE_MD` (repetir --artifact para el alcance). Proyectar las tres familias con preguntas, fragmentos, puntos/conexiones, citas y anclas estables; conservar vínculos granulares y solo proyectar metadata.relates de relaciones Document directas elegibles. No modificar el JSON ni reescribir Markdown manual; --check verifica desactualización sin escribir. No afirmar conformidad normativa ni fidelidad por el éxito de la proyección.
-
-Para DS-10, usar [diagnóstico semántico documental](references/diagnostics.md) y `scripts/diagnostics.py prepare` para contrastar instancias con pasajes exactos, contexto de fuente, estados y revisiones suministradas. Las señales son candidatos, no veredictos: revisar fidelidad, condiciones, autoridad, temporalidad, responsabilidad, inteligibilidad, relaciones y limitaciones solo donde corresponda. Registrar hallazgos atribuidos con `record`, razón y evidencias; no declarar validación semántica por estructura ni emitir juicios de suficiencia. Corregir únicamente representación documental sustentada vía DS-08 y reproyectar DS-09. No iniciar descubrimiento ni alterar fuentes. Evaluar la conducta mediante uso real y registrar hallazgos.
+Recuperar instancias existentes antes de iniciar otras. Usar typeless solo con responsabilidad propia y razón concreta. Guardar la misma instancia sin regenerar IDs. Para editar, preparar operaciones por ID, validar la vista previa y aplicar con digest base esperado; no modificar hermanos ni eliminar por cascada. Suministrar el alcance explícito y las revisiones exactas de las fuentes; distinguir valid, invalid y unverified. No confundir validez estructural con fidelidad semántica. Registrar hallazgos atribuidos, corregir mediante edición localizada y reproyectar. No sobrescribir Markdown manual ni modificar fuentes. Evaluar la conducta mediante uso real y registrar hallazgos.
 
 ## Colaboración entre skills
 
