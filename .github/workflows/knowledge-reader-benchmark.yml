@@ -1,0 +1,21 @@
+name: Knowledge reader baseline
+on:
+  push:
+    branches: [feat/modeling-context-preview-2]
+    paths: ['.github/workflows/knowledge-reader-benchmark.yml']
+  workflow_dispatch:
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare baseline implementations
+        run: |
+          git worktree add --detach /tmp/reader-legacy 94fcdd664ed44d6ef83c2dee888c459bfab21722
+          python plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/benchmark.py --legacy-reader /tmp/reader-legacy/plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/reader.py --repeat 5
