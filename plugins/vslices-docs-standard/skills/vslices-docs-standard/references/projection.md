@@ -39,4 +39,4 @@ Se contrastó documents/front-matter.md de vslices/docs-standard en el commit e7
 - Reemplazo atómico por archivo y comprobación del contenido anterior antes de escribir; no transacción multiarchivo, no garantía frente a escritores externos concurrentes. El marcador no es una firma criptográfica ni autorización de escritura. No retirar vistas antiguas automáticamente cuando cambian rutas/mapeo; resolver su retirada explícitamente. Mantener LF al versionar vistas (cambios de bytes manuales, incluso conversiones CRLF, se detectan).
 - Se requieren solo módulos Python estándar. El límite previo de fcntl para el runtime nativo Windows sigue pendiente. El resultado de DS-07 distingue errores de evidencia no verificable; Markdown no concede autoridad adicional a una afirmación.
 
-DS-10 revisará diagnósticos semánticos y DS-11 casos reales de autoría. Knowledge Reader sigue independiente.
+DS-10 incorpora [diagnósticos semánticos atribuidos](diagnostics.md) y DS-11 casos reales de autoría. Knowledge Reader sigue independiente.

@@ -42,4 +42,6 @@ A source-backed fragment may cite multiple passages. A collection of citations a
 
 Observed canonical tree: vslices/docs-standard 30da05850b51a99cbfc27ebc2ff428ba8edb0638; front-matter blob 656c5eaa5ac29604d38d33b123a7e994a1d5134e. Preserve artifact.kind/type/target, stable question IDs, justified metadata.relates and progressive question materialization. Question wording and type vocabulary belong to the standard. Do not promote deferred fields or require exhaustive question coverage.
 
-Experimental JSON instances and deterministic Markdown lowering are planned, not normative replacements for current Markdown authoring. Keep existing Documents readable. Verify actual Tooling compatibility before migration.
+Experimental JSON instances (DS-06) and deterministic Markdown lowering (DS-09) are implemented in preview.2, not normative replacements for current Markdown authoring. Keep existing Documents readable. Verify actual Tooling compatibility before migration.
+
+DS-10 [semantic diagnostics](diagnostics.md) prepares exact evidence and model-state/context signals across explicit revisions; these are review candidates, not assertions of semantic correctness. Record reviewer-attributed findings with evidence and preserve source independence.

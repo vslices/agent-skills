@@ -51,3 +51,7 @@ Automated cases: `test_typeless.py` covers explicit association, no fallback fro
 ## DS-09 — Proyección Markdown
 
 `test_projection.py`: las tres familias, los 61 tipos y typeless; fuentes exactas desduplicadas, árbol profundo y grafo cíclico, enlaces que resuelven a anclas granulares, metadata.relates solo para relaciones directas elegibles, independencia del JSON, actualización y check deterministas, no-op, alcance parcial, protección de archivos manuales, rutas y symlinks, escapado de texto y CLI. No se afirma conformance con Tooling ni evaluación conductual/semántica.
+
+## DS-10 — Diagnóstico semántico documental
+
+`test_diagnostics.py`: unidades de las tres familias, evidencia exacta y contexto, estados Pending/Partial/Rejected/Absorbed e invalidación, historia y consecuencia, revisiones con anclas reordenadas/ambiguas y divergencias de revisión, evidencia falta o extra, revisión manual no JSON, selección focal, digest, contrato de hallazgos, no mutación y CLI. La revisión explícita de ejemplos sintéticos valida el mecanismo de registro, no la precisión de un agente independiente. No se califican preguntas no respondidas ni suficiencia. DS-11: evaluación conductual real.
