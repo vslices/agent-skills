@@ -263,6 +263,9 @@
         },
         "role": {
           "$ref": "#/$defs/string"
+        },
+        "reference": {
+          "$ref": "#/$defs/exactSourceReference"
         }
       },
       "additionalProperties": false
@@ -955,6 +958,110 @@
         }
       },
       "additionalProperties": false
+    },
+    "exactSourceReference": {
+      "type": "object",
+      "required": [
+        "kind",
+        "locator",
+        "pointer",
+        "snapshotSha256",
+        "anchors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "json",
+            "semantic-pressure",
+            "work-semantics-modeling",
+            "system-realizations-modeling"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^/(?:[^~]|~[01])*$"
+        },
+        "snapshotSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pointer",
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "pattern": "^/(?:[^~]|~[01])*$"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "json"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "schemaVersion"
+                  ]
+                },
+                {
+                  "required": [
+                    "contextId"
+                  ]
+                },
+                {
+                  "required": [
+                    "revision"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "schemaVersion",
+              "contextId",
+              "revision"
+            ]
+          }
+        }
+      ]
     }
   }
 }

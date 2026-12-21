@@ -42,3 +42,7 @@ Ejecutar `python scripts/validate_context.py CONTEXT.json` sobre el contexto pro
 ## Colaboración entre skills
 
 Consumir opcionalmente los resultados de Semantic Pressure (descubrimiento de significado), Work Semantics Modeling (trabajo organizacional), System Realizations Modeling (solución de software) y Docs Standard (reorganización documental) como evidencia. No exigir un orden de ejecución ni modificar resultados ajenos. Preservar autoridad, revisión y procedencia; una interpretación de software no establece por sí sola una regla organizacional. Una representación documental no constituye una decisión nueva.
+
+### Procedencia granular externa
+
+Para citar una instantánea JSON de otra skill, conservar el registro de fuente existente (`id`, `uri`, `role`) y añadir opcionalmente `reference` conforme a `assets/context.schema.json`. Consultar [references/external-provenance.md](references/external-provenance.md). No utilizar IDs externos como relaciones internas ni inferir vigencia o autoridad a partir de una referencia.
