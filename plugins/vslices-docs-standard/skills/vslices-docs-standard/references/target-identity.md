@@ -32,3 +32,16 @@ Register independent artifact identities using `python scripts/artifacts.py --re
 ## DS-03.6 — Key evolution
 
 Use `python scripts/targets.py --registry targets.json rekey payment --new-key approval --reason "clarify meaning"`. Only a current key can be changed; destination must be neither current nor historical. Atomically move denominations and update direct artifact targets and Path participation, append from/to/reason history, validate and save. Exact find resolves historical keys to current keys and returns redirectedFrom; search includes historical exact keys. Historical keys remain reserved. Artifact registration and for-target require current keys (resolve first). No automatic equivalence, retirement, actor/time audit or external file reference migration. History is a reconstructible redirect chain, not an immutable independent identity identifier. Four additional tests cover successive changes, associations, rejected mutations, reasons and malformed history. Verify CI before asserting success.
+
+
+## DS-03.7 — Stable referential identity
+
+This increment supersedes the association rewriting behavior of DS-03.6 and the v1 write compatibility described above. Registry schema v2 separates current semantic keys, persistent UUID identities (ids map), and denominations. New targets receive UUIDv4 identifiers using Python's standard library. Document and Nexus target references and Path participation persist UUIDs; rekey changes the key-to-ID mapping, denominations and redirect history, not the associations. Query results project current semantic keys; for-target also resolves historical keys. Registration accepts current keys or existing UUID references.
+
+Read legacy v1 registries without rewriting their canonical bytes. Before writing a nonempty legacy registry, explicitly run:
+```sh
+python scripts/targets.py --registry targets.json migrate
+```
+Migration assigns identities and translates existing associations under the same lock and atomic replacement. Repeating migration of a nonempty v2 registry preserves its bytes. Empty registries are a boundary case not covered by this guarantee. Independently migrating divergent copies of the same legacy registry may assign different UUIDs; coordinate migration before branching or merging. UUID uniqueness is not semantic uniqueness. No SQLite or external runtime dependencies are introduced. POSIX locking remains a portability limitation.
+
+Verification: commit e5ab0f72a07e8c84ada849649e3af74c08a626cb, GitHub Actions run 50705093217, Docs Standard job 156462664725: 28 tests passed in 1.459 seconds, including four DS-03.7 tests and the revised legacy denomination regression. All four matrix jobs succeeded. This establishes the tested experimental behavior, not cross-repository identity, distributed merge correctness or Windows support. DS-03's tested scope is complete; remaining persistence and portability boundaries belong to subsequent increments.
