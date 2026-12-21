@@ -53,6 +53,18 @@
       "category": "Productivity"
     },
     {
+      "name": "vslices-knowledge-reader",
+      "source": {
+        "source": "local",
+        "path": "./plugins/vslices-knowledge-reader"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "vslices-spaces-development",
       "source": {
         "source": "local",
