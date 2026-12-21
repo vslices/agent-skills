@@ -45,3 +45,7 @@ Observed canonical tree: vslices/docs-standard 30da05850b51a99cbfc27ebc2ff428ba8
 Experimental JSON instances (DS-06) and deterministic Markdown lowering (DS-09) are implemented in preview.2, not normative replacements for current Markdown authoring. Keep existing Documents readable. Verify actual Tooling compatibility before migration.
 
 DS-10 [semantic diagnostics](diagnostics.md) prepares exact evidence and model-state/context signals across explicit revisions; these are review candidates, not assertions of semantic correctness. Record reviewer-attributed findings with evidence and preserve source independence.
+
+## DI-05/06
+
+Consultar [contenido estructurado y tags](structured-content.md) para la extensión experimental. Los datos estructurados son valores copiados exactamente y las etiquetas no son relaciones ni nuevos tipos.

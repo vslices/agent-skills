@@ -70,3 +70,7 @@ Valida la forma, IDs, dimensiones, evidencia declarada y digest del paquete. No 
 Si hay needs-revision, corregir solo la representación documental que se puede justificar con fuentes existentes mediante DS-08; conservar identidad y referencias, regenerar Markdown con DS-09 y preparar nuevo paquete. Si la fuente tiene un conflicto sin decisión, atribuirlo, sin resolverlo. Si falta evidencia, informar el límite o solicitar acceso a la fuente ya existente; no iniciar descubrimiento. No transformar la revisión en un gate de completitud o proceso de modelado.
 
 DS-11 debe evaluar comportamiento real con estos mecanismos y fuentes auténticas. Las pruebas sintéticas DS-10 verifican transporte de evidencia, señales observables, contrato de revisión y límites; no demuestran que un agente emita diagnósticos semánticamente correctos.
+
+## DI-05/06
+
+Consultar [contenido estructurado y tags](structured-content.md) para la extensión experimental. Los datos estructurados son valores copiados exactamente y las etiquetas no son relaciones ni nuevos tipos.

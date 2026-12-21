@@ -49,3 +49,7 @@ No utilizar valid como sello de verdad, de fidelidad semántica, de completitud 
 - DS-07.7: reportes reproducibles y pruebas adversariales sin mutar entradas.
 
 El comando verifica instantáneas explícitas, no descubre repositorios ni establece una transacción de lectura multiarchivo. No usar el resultado como garantía de ausencia de cambios concurrentes. DS-08 integra este validador en [operaciones de escritura localizada](editing.md); DS-10 prepara [diagnósticos semánticos atribuidos](diagnostics.md); DS-11 evalúa fidelidad mediante casos reales. El contrato sigue siendo experimental y no introduce SQLite ni dependencias Python externas.
+
+## DI-05/06
+
+Consultar [contenido estructurado y tags](structured-content.md) para la extensión experimental. Los datos estructurados son valores copiados exactamente y las etiquetas no son relaciones ni nuevos tipos.

@@ -62,3 +62,7 @@ Las nuevas fuentes JSON y las fuentes de contenido modificado deben resolver con
 - Reportar referencias entrantes a nodos editados, retirados o contenedores cuyo contenido cambió dentro del alcance suministrado como candidatos de revisión, no como prueba de impacto semántico ni autorización para propagar cambios. Se mantiene Git como historial; guardar las razones del cambio en el flujo de trabajo/commit cuando corresponda, no duplicar un historial canónico.
 
 DS-09 [proyecta](projection.md) el estado resultante sin volver a interpretar el conocimiento. DS-10 prepara [diagnósticos semánticos atribuidos](diagnostics.md); DS-11 evalúa fidelidad mediante casos reales. Knowledge Reader permanece independiente y no participa en invalidación ni mantenimiento de caché.
+
+## DI-05/06
+
+Consultar [contenido estructurado y tags](structured-content.md) para la extensión experimental. Los datos estructurados son valores copiados exactamente y las etiquetas no son relaciones ni nuevos tipos.
