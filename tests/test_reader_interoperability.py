@@ -31,6 +31,7 @@ class ReaderInteroperability(unittest.TestCase):
             doc=start_document(registry,'doc','Payment knowledge')
             doc=answer_fragments(doc,None,[{'text':evidence['rules'][i]['text'],'sources':[sources[i]]} for i in range(2)],snapshots=snapshots)
             doc=add_question(doc,'Other programs?','Scope')
+            doc=answer_fragments(doc,doc['questions'][0]['id'],[{'text':'Internal applicants only','sources':[sources[0]]}],snapshots=snapshots)
             doc=limit(doc,doc['questions'][0]['id'],'partial','Other programs not examined',[sources[0]],snapshots=snapshots)
             f=doc['rootAnswer']['fragments'][0]
             nexus=start_nexus(registry,'nexus','Payment knowledge','capability')
