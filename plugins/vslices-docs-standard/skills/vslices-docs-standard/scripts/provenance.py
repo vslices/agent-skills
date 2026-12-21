@@ -70,15 +70,28 @@ def resolve_json(source, snapshot):
         raise ValueError('source-reference-mismatch')
     return _resolve(snapshot, source['pointer'])[0]
 
+def snapshot_index(snapshots):
+    """Accept legacy locator maps or explicit (locator, snapshot) pairs."""
+    index = {}
+    pairs = snapshots.items() if isinstance(snapshots, dict) else snapshots
+    for locator, snapshot in pairs:
+        index.setdefault(locator, {})[_digest(snapshot)] = snapshot
+    return index
+
+
 def validate_sources(sources, snapshots=None):
     if not isinstance(sources, list) or not sources:
         raise ValueError('sources-required')
+    index = snapshot_index(snapshots if snapshots is not None else ())
     for source in sources:
         if not isinstance(source, dict) or not all(_nonempty(source.get(k)) for k in ('kind', 'locator')):
             raise ValueError('invalid-source')
         if source['kind'] in MODEL_KINDS or source['kind'] == 'json':
-            if snapshots is None or source['locator'] not in snapshots:
+            if source['locator'] not in index:
                 raise ValueError('source-snapshot-required')
-            resolve_json(source, snapshots[source['locator']])
+            candidates = index[source['locator']]
+            if source.get('snapshotSha256') not in candidates:
+                raise ValueError('source-reference-mismatch')
+            resolve_json(source, candidates[source['snapshotSha256']])
         elif 'pointer' in source or 'snapshotSha256' in source:
             raise ValueError('unsupported-json-source-kind')

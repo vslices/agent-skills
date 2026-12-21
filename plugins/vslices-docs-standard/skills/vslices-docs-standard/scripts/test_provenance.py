@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from provenance import cite_json, resolve_json
+from provenance import cite_json, resolve_json, validate_sources
 
 PLUGINS = Path(__file__).resolve().parents[4]
 
@@ -60,3 +60,12 @@ class ProvenanceTests(unittest.TestCase):
         for revision in (True, -1, '0'):
             with self.subTest(revision=revision), self.assertRaises(ValueError):
                 cite_json('work-semantics-modeling','x',{**snapshot,'revision':revision},'/elements')
+
+    def test_multiple_revisions_at_same_locator(self):
+        old, new = {'value': 1}, {'value': 2}
+        a = cite_json('json', 'x', old, '/value')
+        b = cite_json('json', 'x', new, '/value')
+        validate_sources([a, b], [('x', old), ('x', new)])
+        validate_sources([a], {'x': old})
+        with self.assertRaisesRegex(ValueError, 'source-reference-mismatch'):
+            validate_sources([a, b], {'x': new})
