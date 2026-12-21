@@ -44,3 +44,6 @@ Markdown es la realización de **este skill**; el contrato de `metadata.relates`
 6. ¿Se evitaron artefactos sin responsabilidad y la repetición del conocimiento por completar listas?
 7. ¿Puede otro agente **comprender el dominio sin abrir las fuentes exploratorias**, y detectar regresiones temporales entre posiciones históricas y vigentes?
 8. ¿Puede otro agente identificar **qué documentos revisar primero** ante un cambio, usando relaciones explícitas y sus razones, sin que lo documentado pretenda haber demostrado el impacto?
+
+## DS-04.3 — Autoría por perspectiva normativa
+Para cualquier tipo registrado, recuperar su pregunta raíz y procedencia mediante `python scripts/authoring.py payment.authorization behavior`. El resultado es una responsabilidad de autoría, no una instancia documental ni una respuesta. Seleccionar la perspectiva por la necesidad de conocimiento, recuperar el target existente mediante DS-03 y revisar artefactos previos antes de crear. El mecanismo comprueba sintaxis de clave y pertenencia del tipo, no existencia del target ni suficiencia semántica. No exige preguntas hijas ni crea archivos. Los 16 tipos están disponibles para preparar autoría; su calidad semántica requiere evaluación con casos reales. La navegación de Paths de v1 sigue limitada a domain-context.
