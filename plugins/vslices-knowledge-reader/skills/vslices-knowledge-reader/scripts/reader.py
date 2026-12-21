@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from cache import open_cache
 from search_queries import search
 from source_queries import occurrences, inverse, passage, revisions
 from graph_queries import resolve, references, path_query
@@ -16,15 +17,15 @@ def read_json(raw):
     return value
 
 class Snapshot:
-    def __init__(self, registry, root, *, complete=False):
+    def __init__(self, registry, root, *, complete=False, cache=None):
         self.root = Path(root).resolve(strict=True)
         if not self.root.is_dir():
             raise ValueError('scope-not-directory')
         registry = Path(registry).resolve(strict=True)
         registry.relative_to(self.root)
         raw = registry.read_bytes()
-        data = read_json(raw)
-        if data.get('schemaVersion') != 2:
+        data = cache.load(raw,read_json,'json') if cache else read_json(raw)
+        if not isinstance(data,dict) or data.get('schemaVersion') != 2:
             raise ValueError('unsupported-registry-version')
         keys, names, associations, history, ids = validate_registry(data)
         self.targets = {ids[k]: {'id': ids[k], 'key': k, **names.get(k, {})} for k in keys}
@@ -44,14 +45,16 @@ class Snapshot:
             raw = path.read_bytes()
             manifest[locator] = hashlib.sha256(raw).hexdigest()
             try:
-                obj = read_json(raw)
+                obj = cache.load(raw,read_json,'json') if cache else read_json(raw)
             except (ValueError, UnicodeError) as e:
+                if str(e).startswith('cache-'):
+                    raise
                 self.diagnostics.append({'path': locator, 'code': 'unreadable-json', 'reason': str(e)})
                 continue
             if not isinstance(obj, dict) or not {'artifact', 'responsibility'} <= obj.keys():
                 continue
             try:
-                obj = decode(raw.decode('utf-8'))
+                obj = cache.load(raw,lambda b:decode(b.decode('utf-8')),'instance') if cache else decode(raw.decode('utf-8'))
                 a = obj['artifact']
                 expected = associations.get(a['id'])
                 if expected is None or expected['kind'] != a['kind']:
@@ -65,6 +68,8 @@ class Snapshot:
                     raise ValueError('perspective-mismatch')
                 self.instances.setdefault(a['id'], []).append({'path': locator, 'digest': manifest[locator], 'instance': obj})
             except (ValueError, TypeError, KeyError) as e:
+                if str(e).startswith('cache-'):
+                    raise
                 self.diagnostics.append({'path': locator, 'code': 'invalid-instance', 'reason': str(e)})
         for ident, entries in self.instances.items():
             if len(entries) > 1:
@@ -139,9 +144,12 @@ def main():
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--target-id')
     parser.add_argument('--perspective')
+    parser.add_argument('--mode', choices=['auto','native','cached'], default='auto')
     args = parser.parse_args()
     try:
-        snapshot = Snapshot(args.registry, args.root, complete=args.complete)
+        with open_cache(Path(args.root).resolve()/'.knowledge-reader'/'cache.sqlite3',args.mode) as cache:
+            snapshot = Snapshot(args.registry, args.root, complete=args.complete,cache=cache)
+            cache_stats=dict(cache.stats)
         if args.operation != 'overview' and not args.query:
             raise ValueError('query-required')
         if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
@@ -166,7 +174,7 @@ def main():
             if args.operation != 'get-questions' and not args.node:
                 raise ValueError('node-required')
             result = snapshot.document(args.query,args.operation,args.node)
-        print(json.dumps(snapshot.envelope(result), ensure_ascii=False, allow_nan=False))
+        print(json.dumps({**snapshot.envelope(result),'cache':{'mode':args.mode,**cache_stats}}, ensure_ascii=False, allow_nan=False))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as e:
         print(json.dumps({'error': str(e)}))
