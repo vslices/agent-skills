@@ -30,7 +30,7 @@ try
     var memory = new MemoryEntries();
     var file = new FileEntries(directory);
     var ids = new GuidEntryIds();
-    var generated = new HashSet<Guid>();
+    var generated = new System.Collections.Generic.HashSet<Guid>();
     for (int i = 0; i < 32; i++) Check(generated.Add(await ids.Next().RunAsync()), "sample distinct identifier " + i);
     foreach (var algebra in new[] { new EntryAlgebra(memory, memory, ids), new EntryAlgebra(file, file, ids) })
     {
