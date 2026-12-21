@@ -40,6 +40,8 @@ Entregar el mismo contexto actualizado como fuente opcional para Docs Standard, 
 
 Consultar [contrato y comandos](references/context-contract.md). Usar `scripts/context.py init` solo para un contexto nuevo; recuperar el existente mediante `get/list/search/references/backlinks/history` según necesidad. Aplicar incrementos mediante `apply --input ... --expected-revision ...`, usar `--dry-run` para revisar candidatos y conservar metadatos de autor, razón y aprobación cuando corresponda. No fabricar aprobaciones. Si no se puede persistir, declarar el límite; no afirmar guardado ni validación sin ejecución.
 
+Para recuperar una grilla íntegra sin reinterpretar el modelo, usar `scripts/grids.py CONTEXT.json ELEMENT_ID --locator LOCATOR`; consultar [contrato de grillas](references/grids.md). Conservar los registros exactos y sus citas, no completar campos omitidos.
+
 ## Validacion individual
 Ejecutar `python scripts/validate_context.py CONTEXT.json` sobre el contexto propio. Consultar `references/validation.md` para interpretar los hallazgos y realizar la revision semantica. No requerir artefactos de otras skills. No confundir integridad determinista con suficiencia semantica.
 
