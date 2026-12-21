@@ -18,4 +18,5 @@ jobs:
       - name: Compare baseline implementations
         run: |
           git worktree add --detach /tmp/reader-legacy 94fcdd664ed44d6ef83c2dee888c459bfab21722
-          python plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/benchmark.py --legacy-reader /tmp/reader-legacy/plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/reader.py --repeat 5
+          git worktree add --detach /tmp/reader-observed 93adb679de44f8f219cd9a1b3dcfd499e887ec72
+          python plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/benchmark.py --legacy-reader /tmp/reader-legacy/plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/reader.py --observed-reader /tmp/reader-observed/plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/reader.py --repeat 5

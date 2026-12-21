@@ -29,13 +29,14 @@ def main():
     p.add_argument('--repeat',type=int,default=5)
     p.add_argument('--reader',type=Path,default=Path(__file__).with_name('reader.py'))
     p.add_argument('--legacy-reader',type=Path,required=True)
+    p.add_argument('--observed-reader',type=Path,required=True)
     args=p.parse_args()
     for n in args.sizes:
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
             corpus(root,n)
             op=['get-fragment','doc-0','f-0']
-            for label,reader,mode in [('A',args.reader,'native'),('B',args.legacy_reader,'auto'),('C',args.reader,'auto')]:
+            for label,reader,mode in [('A',args.reader,'native'),('B',args.legacy_reader,'auto'),('C',args.observed_reader,'auto'),('D1',args.reader,'auto')]:
                 import shutil
                 shutil.rmtree(root/'.knowledge-reader',ignore_errors=True)
                 cold,result=run(reader,root,mode,op)
