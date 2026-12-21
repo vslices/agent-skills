@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from search_queries import search
 from source_queries import occurrences, inverse, passage, revisions
 from graph_queries import resolve, references, path_query
 from document_queries import query_document
@@ -128,13 +129,16 @@ def main():
     parser.add_argument('--registry', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--complete', action='store_true')
-    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing','get-sources','source-inverse','source-passage','source-revisions'])
+    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing','get-sources','source-inverse','source-passage','source-revisions','search'])
     parser.add_argument('query', nargs='?')
     parser.add_argument('node', nargs='?')
     parser.add_argument('--kind', choices=['artifact','question','answer','fragment','point','connection'])
     parser.add_argument('--limit', type=int, default=50)
     parser.add_argument('--source-mode', choices=['exact','logical'], default='exact')
     parser.add_argument('--source-snapshot', nargs=2, action='append', default=[], metavar=('LOCATOR','FILE'))
+    parser.add_argument('--offset', type=int, default=0)
+    parser.add_argument('--target-id')
+    parser.add_argument('--perspective')
     args = parser.parse_args()
     try:
         snapshot = Snapshot(args.registry, args.root, complete=args.complete)
@@ -142,6 +146,8 @@ def main():
             raise ValueError('query-required')
         if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
             result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+        elif args.operation=='search':
+            result=search(snapshot,args.query,limit=args.limit,offset=args.offset,target=args.target_id,perspective=args.perspective,kind=args.kind)
         elif args.operation=='get-sources':
             result=[o for o in occurrences(snapshot) if o['artifactId']==args.query]
         elif args.operation=='source-revisions':
