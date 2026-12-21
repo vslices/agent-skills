@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'plugins/vslices-docs-standard/**'
+      - 'plugins/vslices-knowledge-reader/**'
       - 'plugins/vslices-semantic-pressure/**'
       - 'plugins/vslices-work-semantics-modeling/**'
       - 'plugins/vslices-system-realizations-modeling/**'
@@ -18,14 +19,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skill: [vslices-docs-standard, vslices-semantic-pressure, vslices-work-semantics-modeling, vslices-system-realizations-modeling]
+        skill: [vslices-docs-standard, vslices-semantic-pressure, vslices-work-semantics-modeling, vslices-system-realizations-modeling, vslices-knowledge-reader]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install schema test dependency
-        if: matrix.skill != 'vslices-docs-standard'
+        if: matrix.skill != 'vslices-docs-standard' && matrix.skill != 'vslices-knowledge-reader'
         run: python -m pip install jsonschema==4.23.0
       - name: Run regression suite
         run: python -m unittest discover -s plugins/${{ matrix.skill }}/skills/${{ matrix.skill }}/scripts -p 'test_*.py' -v

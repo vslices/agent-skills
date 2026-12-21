@@ -22,6 +22,6 @@ Consultar [contrato de lectura](references/reading-contract.md) para profundidad
 
 ## Mecanismos disponibles
 
-KR-01 formaliza el comportamiento. Los mecanismos de consulta automatizada aún no están implementados. Leer los JSON suministrados directamente cuando sea posible; no inventar comandos, resultados de validación ni capacidades de caché. Si no se puede establecer identidad, alcance o revisión, declarar el límite.
+Usar `python scripts/reader.py --registry REGISTRY --root ROOT overview` para orientar la consulta; `find-target QUERY` para identidad y `get-artifact ID` para recuperar una instancia. El alcance es un directorio explícito con un registro v2; `--complete` declara cobertura, no la demuestra. Revisar diagnósticos y snapshot en cada resultado. Consultar [lectura nativa](references/native-reader.md). No inventar operaciones aún pendientes.
 
 No modificar instancias, registros, fuentes ni proyecciones. El contrato de interoperabilidad es el formato documental, no la ejecución del escritor.
