@@ -7,3 +7,6 @@ Use canonical definitions for named types and question responsibilities. Experim
 JSON is the agreed direction for experimental canonical instance persistence; Markdown is a planned projection. Existing normative Markdown remains supported. SQLite and derived indexes belong to the independent future reader, not the authoring contract.
 
 This vocabulary is a review baseline, not a new normative manifest or executable schema. Next increment must reconcile named types with the canonical manifest and introduce validation only where the owning definitions support it.
+
+## DS-04.2 — Manifest inventory
+The pinned JSON inventory projects the canonical manifest blob 2976a3c488b638656a5cf1ab5293832fb7cb25f4: 16 Documents, 13 Paths, 2 Nexus definitions and 4 Support Notes. Support Notes are recognized but outside the current three-family association experiment. Proposed definitions absent from the manifest are not registered. Run `python scripts/vocabulary.py` to inspect the inventory or supply family and exact definition path to check membership. Membership is not authoring coverage, perspective-key mapping or validation of question semantics. The snapshot does not claim automatic freshness; refresh explicitly against the owning repository. No external Python dependency.
