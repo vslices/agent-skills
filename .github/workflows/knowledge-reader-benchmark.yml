@@ -2,7 +2,7 @@ name: Knowledge reader baseline
 on:
   push:
     branches: [feat/modeling-context-preview-2]
-    paths: ['.github/workflows/knowledge-reader-benchmark.yml']
+    paths: ['.github/workflows/knowledge-reader-benchmark.yml', 'plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/benchmark.py']
   workflow_dispatch:
 jobs:
   baseline:

@@ -16,7 +16,7 @@ def corpus(root,n):
     for i in range(n):
         name=f'doc-{i}'
         registry['artifacts'][name]={'kind':'document','target':ident,'perspective':None}
-        doc={'schemaVersion':'1.0.0','revision':1,'artifact':{'id':name,'kind':'document','targetId':ident},'responsibility':{'target':'Alpha','typelessReason':'specific','question':{'text':'What?'}},'continuity':'example','rootId':'root','questions':[],'references':[],'rootAnswer':{'id':'answer','fragments':[{'id':f'f-{j}','text':'payment approval '+str(i)+' '+('context '*40),'sources':[]} for j in range(10)]}}
+        doc={'schemaVersion':'1.0.0','revision':1,'artifact':{'id':name,'kind':'document','targetId':ident},'responsibility':{'target':'Alpha','typelessReason':'specific','question':{'text':'What?'}},'continuity':'example','rootId':'root','questions':[],'references':[],'rootAnswer':{'id':'answer','fragments':[{'id':f'f-{j}','text':'payment approval '+str(i)+' '+('context '*40),'sources':[{'kind':'text','locator':'synthetic-fixture'}]} for j in range(10)]}}
         (root/(name+'.json')).write_text(json.dumps(doc))
     (root/'registry.json').write_text(json.dumps(registry))
 
@@ -40,6 +40,9 @@ def main():
                 shutil.rmtree(root/'.knowledge-reader',ignore_errors=True)
                 cold,result=run(reader,root,mode,op)
                 expected=semantic(result)
+                assert not result['diagnostics'],result['diagnostics'][:3]
+                assert result['result']['status']=='found',result
+                assert result['result']['matches'][0]['fragment']['text']=='payment approval 0 '+('context '*40),result
                 if label=='A':baseline=expected
                 assert expected==baseline
                 times=[]
@@ -48,6 +51,7 @@ def main():
                     assert semantic(r)==baseline
                     times.append(t)
                 search_t,search_result=run(reader,root,mode,['search','payment'])
+                assert search_result['result']['total']>0,search_result
                 if label=='A':search_baseline=semantic(search_result)
                 assert semantic(search_result)==search_baseline
                 print(json.dumps({'documents':n,'variant':label,'cold_ms':round(cold,2),'warm_median_ms':round(statistics.median(times),2),'warm_samples_ms':times,'search_ms':round(search_t,2),'warm_io':r.get('cache',{}),'cache_bytes':sum(f.stat().st_size for f in (root/'.knowledge-reader').glob('*') if f.is_file())}),flush=True)
