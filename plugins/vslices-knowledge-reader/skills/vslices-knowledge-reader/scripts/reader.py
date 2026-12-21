@@ -16,6 +16,23 @@ def read_json(raw):
     json_value(value)
     return value
 
+class LazyInstance(dict):
+    def __init__(self,summary,load):
+        super().__init__(summary)
+        self.load=load
+        self.loaded=False
+    def materialize(self):
+        if not self.loaded:
+            self.update(self.load())
+            self.loaded=True
+        return self
+    def __getitem__(self,key):
+        if key not in self:self.materialize()
+        return super().__getitem__(key)
+    def get(self,key,default=None):
+        if key not in self:self.materialize()
+        return super().get(key,default)
+
 class Snapshot:
     def __init__(self, registry, root, *, complete=False, cache=None, strict=False):
         self.root = Path(root).resolve(strict=True)
@@ -23,9 +40,9 @@ class Snapshot:
             raise ValueError('scope-not-directory')
         registry = Path(registry).resolve(strict=True)
         registry.relative_to(self.root)
-        def observe(path,parser,namespace):
+        def observe(path,parser,namespace,summary=False):
             if cache:
-                return cache.observe(path,parser,namespace,strict)
+                return cache.observe(path,parser,namespace,strict,summary)
             raw=path.read_bytes()
             return hashlib.sha256(raw).hexdigest(),parser(raw)
         def parse_instance(raw):
@@ -57,7 +74,8 @@ class Snapshot:
             if not path.resolve().is_relative_to(self.root):
                 continue
             locator = path.relative_to(self.root).as_posix()
-            manifest[locator],parsed=observe(path,parse_instance,'candidate')
+            lazy=cache is not None and cache.db is not None and not strict
+            manifest[locator],parsed=observe(path,parse_instance,'candidate',lazy)
             if 'error' in parsed:
                 self.diagnostics.append({'path':locator,'code':parsed['error'],'reason':parsed['reason']})
                 continue
@@ -65,6 +83,12 @@ class Snapshot:
                 continue
             try:
                 obj=parsed['instance']
+                if lazy:
+                    def load(path=path,digest=manifest[locator]):
+                        actual,value=observe(path,parse_instance,'candidate')
+                        if actual!=digest:raise ValueError('source-changed-during-query')
+                        return value['instance']
+                    obj=LazyInstance(obj,load)
                 a = obj['artifact']
                 expected = associations.get(a['id'])
                 if expected is None or expected['kind'] != a['kind']:
@@ -92,7 +116,10 @@ class Snapshot:
         return self.result([self.targets[k] for k in sorted(matches)])
 
     def get_artifact(self, ident):
-        return self.result(self.instances.get(ident, []))
+        entries=self.instances.get(ident, [])
+        for e in entries:
+            if isinstance(e['instance'],LazyInstance):e['instance'].materialize()
+        return self.result(entries)
 
     def target_artifacts(self, query):
         target = self.find_target(query)
@@ -164,32 +191,36 @@ def main():
             raise ValueError('scope-not-directory')
         with open_cache(Path(args.root).resolve()/'.knowledge-reader'/'cache.sqlite3',args.mode) as cache:
             snapshot = Snapshot(args.registry, args.root, complete=args.complete,cache=cache,strict=args.strict)
+            if args.operation in ('search','get-sources','source-revisions','source-inverse','get-incoming','get-outgoing'):
+                for entries in snapshot.instances.values():
+                    for e in entries:
+                        if isinstance(e['instance'],LazyInstance):e['instance'].materialize()
+            if args.operation != 'overview' and not args.query:
+                raise ValueError('query-required')
+            if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
+                result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+            elif args.operation=='search':
+                result=search(snapshot,args.query,limit=args.limit,offset=args.offset,target=args.target_id,perspective=args.perspective,kind=args.kind)
+            elif args.operation=='get-sources':
+                result=[o for o in occurrences(snapshot) if o['artifactId']==args.query]
+            elif args.operation=='source-revisions':
+                result=revisions(snapshot,args.query)
+            elif args.operation in ('source-inverse','source-passage'):
+                source=read_json(Path(args.query).read_bytes())
+                result=inverse(snapshot,source,args.source_mode) if args.operation=='source-inverse' else passage(source,[(locator,read_json(Path(file).read_bytes())) for locator,file in args.source_snapshot])
+            elif args.operation in ('resolve-reference','get-incoming','get-outgoing'):
+                if not args.kind or not args.node:
+                    raise ValueError('kind-and-node-required')
+                endpoint={'artifactId':args.query,'kind':args.kind,'nodeId':args.node}
+                result=resolve(snapshot,endpoint) if args.operation=='resolve-reference' else {'endpoint':endpoint,'references':references(snapshot,endpoint,args.operation[4:])}
+            elif args.operation in ('get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse'):
+                result=snapshot.graph(args.query,args.operation,args.node,args.limit)
+            else:
+                if args.operation != 'get-questions' and not args.node:
+                    raise ValueError('node-required')
+                result = snapshot.document(args.query,args.operation,args.node)
             cache_stats={**cache.stats,**cache.io}
-        if args.operation != 'overview' and not args.query:
-            raise ValueError('query-required')
-        if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
-            result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
-        elif args.operation=='search':
-            result=search(snapshot,args.query,limit=args.limit,offset=args.offset,target=args.target_id,perspective=args.perspective,kind=args.kind)
-        elif args.operation=='get-sources':
-            result=[o for o in occurrences(snapshot) if o['artifactId']==args.query]
-        elif args.operation=='source-revisions':
-            result=revisions(snapshot,args.query)
-        elif args.operation in ('source-inverse','source-passage'):
-            source=read_json(Path(args.query).read_bytes())
-            result=inverse(snapshot,source,args.source_mode) if args.operation=='source-inverse' else passage(source,[(locator,read_json(Path(file).read_bytes())) for locator,file in args.source_snapshot])
-        elif args.operation in ('resolve-reference','get-incoming','get-outgoing'):
-            if not args.kind or not args.node:
-                raise ValueError('kind-and-node-required')
-            endpoint={'artifactId':args.query,'kind':args.kind,'nodeId':args.node}
-            result=resolve(snapshot,endpoint) if args.operation=='resolve-reference' else {'endpoint':endpoint,'references':references(snapshot,endpoint,args.operation[4:])}
-        elif args.operation in ('get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse'):
-            result=snapshot.graph(args.query,args.operation,args.node,args.limit)
-        else:
-            if args.operation != 'get-questions' and not args.node:
-                raise ValueError('node-required')
-            result = snapshot.document(args.query,args.operation,args.node)
-        print(json.dumps({**snapshot.envelope(result),'cache':{'mode':args.mode,**cache_stats}}, ensure_ascii=False, allow_nan=False))
+            print(json.dumps({**snapshot.envelope(result),'cache':{'mode':args.mode,**cache_stats}}, ensure_ascii=False, allow_nan=False))
         return 0
     except (ValueError, OSError, TypeError, KeyError) as e:
         print(json.dumps({'error': str(e)}))
