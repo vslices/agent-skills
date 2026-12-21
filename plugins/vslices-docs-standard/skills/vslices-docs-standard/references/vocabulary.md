@@ -13,3 +13,6 @@ The pinned JSON inventory projects the canonical manifest blob 2976a3c488b638656
 
 ## DS-04 — Support Notes retirement direction
 Agreed direction: remove Support Notes from the active authoring vocabulary. Their discovery-stage responsibilities are absorbed by the independent outputs of Semantic Pressure, Work Semantics Modeling and System Realizations Modeling. Those outputs remain optional documentary sources, not Docs Standard artifacts. Do not generate new Support Notes. Preserve the pinned manifest inventory as evidence of the current upstream standard until the owning repository explicitly retires the family; do not silently alter the historical snapshot or delete existing notes. Review upstream retirement separately, including references and migration implications.
+
+## DS-04.4 — Deterministic inventory validation
+Validate the snapshot on every load: family membership, unique definition paths and document types, complete document coverage, nonempty root question identifiers/text and syntactically valid source hashes. Reject malformed snapshots before authoring. This checks internal integrity, not authenticity of hashes or semantic adequacy. Historical association registration remains permissive; authoring preparation requires a registered document type. No external dependency.

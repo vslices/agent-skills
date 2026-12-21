@@ -1,5 +1,5 @@
 import unittest
-from vocabulary import inventory, classify, document_type
+from vocabulary import inventory, classify, document_type, validate_inventory
 
 class VocabularyTests(unittest.TestCase):
     def test_inventory(self):
@@ -27,3 +27,21 @@ class VocabularyTests(unittest.TestCase):
         self.assertTrue(all(e['question']['id'] and e['question']['text'] and e['blob'] for e in entries))
         with self.assertRaises(ValueError):
             document_type('invented')
+
+    def test_invalid_inventory(self):
+        from copy import deepcopy
+        original = inventory()
+        for mutation in (
+            lambda d: d['documents'].pop(),
+            lambda d: d['documents'].append(deepcopy(d['documents'][0])),
+            lambda d: d['documents'][0]['question'].update(text=' '),
+            lambda d: d['documents'][0].update(blob='invalid'),
+            lambda d: d['families']['documents'].append('documents/invented.yml'),
+            lambda d: d['families']['nexus'].append('../escape.yml'),
+            lambda d: d['documents'][1].update(type=d['documents'][0]['type']),
+        ):
+            with self.subTest(mutation=mutation):
+                data = deepcopy(original)
+                mutation(data)
+                with self.assertRaisesRegex(ValueError, 'invalid-vocabulary-inventory'):
+                    validate_inventory(data)

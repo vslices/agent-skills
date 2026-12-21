@@ -1,12 +1,44 @@
 """Inspect the pinned normative manifest inventory without external dependencies."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 SNAPSHOT = Path(__file__).resolve().parent.parent / 'references' / 'canonical-inventory.json'
 
+def validate_inventory(data):
+    def require(condition):
+        if not condition:
+            raise ValueError('invalid-vocabulary-inventory')
+    def sha(value):
+        return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{40}', value) is not None
+    require(isinstance(data, dict) and set(data) == {'source', 'families', 'documents'})
+    source = data['source']
+    require(isinstance(source, dict) and set(source) == {'repository', 'path', 'blob'})
+    require(source['repository'] == 'vslices/docs-standard' and source['path'] == 'manifest.yaml' and sha(source['blob']))
+    families = data['families']
+    require(isinstance(families, dict) and set(families) == {'documents', 'nexus', 'continuity-paths', 'support-notes'})
+    for family, paths in families.items():
+        require(isinstance(paths, list))
+        require(all(isinstance(path, str) and re.fullmatch(re.escape(family) + r'/[a-z0-9-]+[.]yml', path) for path in paths))
+        require(len(paths) == len(set(paths)))
+    entries = data['documents']
+    require(isinstance(entries, list))
+    types, paths = set(), set()
+    for entry in entries:
+        require(isinstance(entry, dict) and set(entry) == {'path', 'blob', 'type', 'question'})
+        kind, path, question = entry['type'], entry['path'], entry['question']
+        require(isinstance(kind, str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', kind))
+        require(isinstance(path, str) and path in families['documents'] and path not in paths and kind not in types and sha(entry['blob']))
+        require(isinstance(question, dict) and set(question) == {'id', 'text'})
+        require(all(isinstance(question[k], str) and question[k].strip() for k in ('id', 'text')))
+        types.add(kind)
+        paths.add(path)
+    require(paths == set(families['documents']))
+    return data
+
 def inventory():
-    return json.loads(SNAPSHOT.read_text(encoding='utf-8'))
+    return validate_inventory(json.loads(SNAPSHOT.read_text(encoding='utf-8')))
 
 def classify(family, definition):
     data = inventory()
