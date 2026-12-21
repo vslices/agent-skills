@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from graph_queries import resolve, references, path_query
 from document_queries import query_document
 from storage_contract import decode, unique_pairs, json_value
 from registry_contract import validate_registry, normalize_name, denomination_index, redirects
@@ -94,6 +95,22 @@ class Snapshot:
             result['status'] = 'found'
         return {**result,'artifactId':artifact,'revision':entry['instance']['revision'],'path':entry['path'],'digest':entry['digest']}
 
+    def graph(self, artifact, operation, node=None, limit=50):
+        found=self.get_artifact(artifact)
+        if found['status']!='found':
+            return {'status':found['status'],'locations':[e['path'] for e in found['matches']]}
+        entry=found['matches'][0]
+        instance=entry['instance']
+        if operation=='get-references':
+            result=instance['references']
+        elif operation=='get-perspectives':
+            if instance['artifact']['kind']!='nexus':
+                raise ValueError('not-nexus')
+            result=[{'reference':r,'destination':{k:v for k,v in resolve(self,r['to']).items() if k!='matches'}} for r in instance['references']]
+        else:
+            result=path_query(instance,operation,node,limit)
+        return {'artifactId':artifact,'path':entry['path'],'revision':instance['revision'],'digest':entry['digest'],'result':result}
+
     def overview(self):
         return {'targets': list(self.targets.values()), 'artifacts': [
             {'id': k, **v, 'locations': [{ 'path': e['path'], 'revision': e['instance']['revision'], 'digest': e['digest']} for e in self.instances.get(k, [])]}
@@ -110,9 +127,11 @@ def main():
     parser.add_argument('--registry', required=True)
     parser.add_argument('--root', required=True)
     parser.add_argument('--complete', action='store_true')
-    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree'])
+    parser.add_argument('operation', choices=['overview','find-target','get-artifact','target-artifacts','get-questions','get-question','get-answer','get-fragment','get-question-path','get-subtree','get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse','resolve-reference','get-incoming','get-outgoing'])
     parser.add_argument('query', nargs='?')
     parser.add_argument('node', nargs='?')
+    parser.add_argument('--kind', choices=['artifact','question','answer','fragment','point','connection'])
+    parser.add_argument('--limit', type=int, default=50)
     args = parser.parse_args()
     try:
         snapshot = Snapshot(args.registry, args.root, complete=args.complete)
@@ -120,6 +139,13 @@ def main():
             raise ValueError('query-required')
         if args.operation in ('overview','find-target','get-artifact','target-artifacts'):
             result = snapshot.overview() if args.operation == 'overview' else snapshot.find_target(args.query) if args.operation == 'find-target' else snapshot.target_artifacts(args.query) if args.operation == 'target-artifacts' else snapshot.get_artifact(args.query)
+        elif args.operation in ('resolve-reference','get-incoming','get-outgoing'):
+            if not args.kind or not args.node:
+                raise ValueError('kind-and-node-required')
+            endpoint={'artifactId':args.query,'kind':args.kind,'nodeId':args.node}
+            result=resolve(snapshot,endpoint) if args.operation=='resolve-reference' else {'endpoint':endpoint,'references':references(snapshot,endpoint,args.operation[4:])}
+        elif args.operation in ('get-references','get-perspectives','get-points','get-connections','get-entry-points','traverse'):
+            result=snapshot.graph(args.query,args.operation,args.node,args.limit)
         else:
             if args.operation != 'get-questions' and not args.node:
                 raise ValueError('node-required')
