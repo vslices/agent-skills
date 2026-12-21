@@ -87,8 +87,8 @@ def answer_fragments(plan, question_id, fragments, *, snapshots=None):
             if not isinstance(ident, str) or ident not in existing_ids or ident in retained:
                 raise ValueError('invalid-or-duplicate-fragment-id')
             retained.add(ident)
-        validate_fragment({'id': 'candidate', **fragment})
         validate_sources(fragment['sources'], snapshots)
+        validate_fragment({'id': 'candidate', **fragment})
         verify_structured(fragment, snapshots)
     result = deepcopy(plan)
     entry = {'id': previous['id'] if previous else str(uuid4()),

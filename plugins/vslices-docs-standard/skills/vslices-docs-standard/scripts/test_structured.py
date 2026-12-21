@@ -63,10 +63,10 @@ class StructuredTests(unittest.TestCase):
         valid=save(self.path,self.authored())
         altered=deepcopy(valid)
         altered['rootAnswer']['fragments'][0]['structured']=bad['structured']
-        report=validate_scope(self.registry,{'doc':altered},snapshots=self.snapshots)
+        report=validate_scope(json.loads(self.registry.read_text()),{'doc':altered},snapshots=self.snapshots)
         self.assertEqual(report['status'],'invalid')
         self.assertTrue(any(x['code']=='structured-value-mismatch' for x in report['diagnostics']))
-        self.assertEqual(validate_scope(self.registry,{'doc':valid})['status'],'unverified')
+        self.assertEqual(validate_scope(json.loads(self.registry.read_text()),{'doc':valid})['status'],'unverified')
         for index in (True,-1,1):
             invalid=deepcopy(valid)
             invalid['rootAnswer']['fragments'][0]['structured']['entries'][0]['sourceIndex']=index
