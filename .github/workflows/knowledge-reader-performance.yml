@@ -1,0 +1,21 @@
+name: Knowledge reader performance regression
+on:
+  push:
+    paths:
+      - 'plugins/vslices-knowledge-reader/**'
+      - '.github/workflows/knowledge-reader-performance.yml'
+  pull_request:
+    paths:
+      - 'plugins/vslices-knowledge-reader/**'
+      - '.github/workflows/knowledge-reader-performance.yml'
+  workflow_dispatch:
+jobs:
+  warm-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/performance_regression.py
