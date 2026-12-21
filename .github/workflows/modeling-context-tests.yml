@@ -11,6 +11,7 @@ on:
       - 'plugins/vslices-system-realizations-modeling/**'
       - '.github/workflows/modeling-context-tests.yml'
       - 'tests/test_modeling_interoperability.py'
+      - 'tests/test_reader_interoperability.py'
 permissions:
   contents: read
 jobs:
@@ -38,3 +39,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/test_modeling_interoperability.py -v
+      - run: python tests/test_reader_interoperability.py -v
