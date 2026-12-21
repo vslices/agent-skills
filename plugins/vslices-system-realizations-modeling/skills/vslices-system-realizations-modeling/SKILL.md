@@ -12,7 +12,7 @@ description: Modelar realizaciones de sistemas mediante Spaces, Features, Capabi
 - Distinguir evidencia, interpretacion, propuesta, decision y desconocimiento. Consolidar decisiones materiales con entendimiento compartido; conservar preguntas abiertas y procedencia.
 - Elegir el orden por la evidencia y la necesidad de comprension. Volver a responsabilidades anteriores cuando aparezca nueva evidencia. No exigir completar todo el dominio.
 - Al cerrar cada intercambio, indicar resultados relevantes, incertidumbres y siguiente movimiento pertinente. No afirmar persistencia ni verificacion sin evidencia.
-- Recomendar Docs Standard para continuidad documental o Semantic Pressure para exploracion deliberada cuando aporten valor; no ejecutarlas como fases obligatorias. La otra skill de Domain Modeling es complementaria, no prerrequisito.
+- Recomendar Docs Standard para continuidad documental o Semantic Pressure para exploracion deliberada cuando aporten valor; no ejecutarlas como fases obligatorias. La otra skill de modelado es complementaria, no prerrequisito.
 ## Responsabilidades de investigacion
 
 1. **Delimitar:** preguntar que trabajo sistematizar o que permitir realizar al sistema. Distinguir comprension, sistematizacion y realizacion actual. Preservar dependencias externas como precondiciones y condiciones habilitantes posteriores como postcondiciones; no confundir declaracion con verificacion automatica. No dividir artificialmente el trabajo por limites tecnicos.
@@ -24,7 +24,7 @@ description: Modelar realizaciones de sistemas mediante Spaces, Features, Capabi
 Consultar la guia correspondiente antes de cada responsabilidad. Mantener abiertas las cuestiones no resueltas de System Process, Action, Step y divisores de significado. No exigir Work Semantics previo ni confundir realizacion propuesta con autoridad organizacional.
 
 
-## Contexto incremental (preview.2, contrato inicial)
+## Contexto incremental (preview.2)
 
 Persistir el conocimiento en un JSON UTF-8 portable, recuperando el contexto existente antes de continuar. No sobrescribir ni reiniciar su identidad. Registrar cada incremento material con revision, previousRevision, events y sources. Usar una coleccion elements con identificadores estables, kind, currentInterpretationId e interpretations. Cada interpretacion conserva id, state, effect, value, author, provenance, citations e history.
 
@@ -34,7 +34,11 @@ Derivar el estado del elemento de la interpretacion vigente; no mantener un esta
 
 Tipos iniciales: scope, space, point, feature, capability, contract, condition, semanticGroup, solutionUnit, relation. Las relaciones son elementos revisables con value.from, value.predicate, value.to y justificacion. No imponer relaciones no sustentadas por el dominio.
 
-Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato inicial no sustituye las fuentes canonicas ni implica que la implementacion de persistencia este completa.
+Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato experimental no sustituye las fuentes canonicas. Consultar references/context-contract.md para las operaciones ejecutables de persistencia y consulta; recuperar el contexto existente y validar cada incremento.
 
 ## Validacion individual
 Ejecutar `python scripts/validate_context.py CONTEXT.json` sobre el contexto propio. Consultar `references/validation.md` para interpretar los hallazgos y realizar la revision semantica. No requerir artefactos de otras skills. No confundir integridad determinista con suficiencia semantica.
+
+## Colaboración entre skills
+
+Consumir opcionalmente los resultados de Semantic Pressure (descubrimiento de significado), Work Semantics Modeling (trabajo organizacional), System Realizations Modeling (solución de software) y Docs Standard (reorganización documental) como evidencia. No exigir un orden de ejecución ni modificar resultados ajenos. Preservar autoridad, revisión y procedencia; una interpretación de software no establece por sí sola una regla organizacional. Una representación documental no constituye una decisión nueva.

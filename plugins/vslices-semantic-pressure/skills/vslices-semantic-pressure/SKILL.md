@@ -37,3 +37,7 @@ No reemplazar investigación, autoridad humana o fuentes externas por coherencia
 Ejecutar `python scripts/diagnose_context.py <archivo> [--previous <revision>]` para recuperar solicitudes de revision de solo lectura. Usar el alcance incremental como candidatos, no como prueba de cobertura semantica; revisar el contexto completo antes del cierre. Resolver subjectIds mediante subjects y consultas get/history/references cuando falte evidencia. Examinar coherencia, cohesion y continuidad por separado. Registrar razon y evidencia de cada hallazgo; no convertir solicitudes pendientes en veredictos ni modificar estados sin las decisiones exigidas por el contrato. El diagnostico no reemplaza la revision de continuidad ni el JSON original.
 
 Read [semantic review](references/semantic-review.md) when examining diagnostic requests, revising material knowledge or preparing closure. Use full schema validation when available; distinguish it from runtime integrity checks.
+
+## Colaboración entre skills
+
+Consumir opcionalmente los resultados de Semantic Pressure (descubrimiento de significado), Work Semantics Modeling (trabajo organizacional), System Realizations Modeling (solución de software) y Docs Standard (reorganización documental) como evidencia. No exigir un orden de ejecución ni modificar resultados ajenos. Preservar autoridad, revisión y procedencia; una interpretación de software no establece por sí sola una regla organizacional. Una representación documental no constituye una decisión nueva.
