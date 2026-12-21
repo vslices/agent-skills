@@ -1,5 +1,5 @@
 import unittest
-from vocabulary import inventory, classify
+from vocabulary import inventory, classify, document_type
 
 class VocabularyTests(unittest.TestCase):
     def test_inventory(self):
@@ -18,3 +18,12 @@ class VocabularyTests(unittest.TestCase):
     def test_unknown_family(self):
         with self.assertRaisesRegex(ValueError, 'unknown-family'):
             classify('unknown', 'anything')
+
+    def test_document_types(self):
+        entries = inventory()['documents']
+        self.assertEqual(len({e['type'] for e in entries}), 16)
+        self.assertEqual({e['path'] for e in entries}, set(inventory()['families']['documents']))
+        self.assertEqual(document_type('behavior')['question']['text'], '¿Qué debe ocurrir?')
+        self.assertTrue(all(e['question']['id'] and e['question']['text'] and e['blob'] for e in entries))
+        with self.assertRaises(ValueError):
+            document_type('invented')
