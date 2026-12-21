@@ -86,7 +86,9 @@ class CompositionTests(unittest.TestCase):
                 create(ident,typ)
 
     def test_nexus_without_mandatory_question_or_type(self):
-        nexus = self.nexus(typ=None)
+        nexus = start_nexus(self.registry, 'capability', self.continuity, None,
+                            purpose='Compose special perspectives on authorization',
+                            reason='The sources organize a cross-cutting subject, not a capability or service.')
         self.assertNotIn('type', nexus['responsibility'])
         self.assertEqual(nexus['artifact']['targetId'], self.ids['authorization'])
         self.assertNotIn('rootId', nexus)

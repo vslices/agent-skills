@@ -6,7 +6,7 @@ import fcntl
 from targets import key, load, save, validate_artifacts, stable_id, redirects
 
 
-def operate(path, operation, ident, kind=None, target=None, perspective=None, targets=None):
+def operate(path, operation, ident, kind=None, target=None, perspective=None, targets=None, *, typeless=False):
     ident = key(ident)
     path = path.resolve()
     with open(str(path) + '.lock', 'a') as lock:
@@ -31,7 +31,9 @@ def operate(path, operation, ident, kind=None, target=None, perspective=None, ta
             raise ValueError('invalid-operation')
         if ident in artifacts:
             raise ValueError('artifact-already-exists')
-        if kind == 'document' and target and perspective and not targets:
+        if typeless and (kind != 'document' or perspective is not None):
+            raise ValueError('invalid-typeless-association')
+        if kind == 'document' and target and (perspective or typeless) and not targets:
             item = {'kind': kind, 'target': target, 'perspective': perspective}
         elif kind == 'nexus' and target and not perspective and not targets:
             item = {'kind': kind, 'target': target}
@@ -59,13 +61,15 @@ def main():
     register.add_argument('ident')
     register.add_argument('--kind', required=True, choices=['document', 'nexus', 'path'])
     register.add_argument('--target')
-    register.add_argument('--perspective')
+    choice = register.add_mutually_exclusive_group()
+    choice.add_argument('--perspective')
+    choice.add_argument('--typeless', action='store_true')
     register.add_argument('--participates', action='append', default=[])
     query = sub.add_parser('for-target')
     query.add_argument('ident')
     args = parser.parse_args()
     try:
-        result = operate(args.registry, args.operation, args.ident, getattr(args, 'kind', None), getattr(args, 'target', None), getattr(args, 'perspective', None), getattr(args, 'participates', None))
+        result = operate(args.registry, args.operation, args.ident, getattr(args, 'kind', None), getattr(args, 'target', None), getattr(args, 'perspective', None), getattr(args, 'participates', None), typeless=getattr(args, 'typeless', False))
         print(json.dumps(result))
     except (ValueError, OSError) as error:
         print(json.dumps({'error': str(error)}))

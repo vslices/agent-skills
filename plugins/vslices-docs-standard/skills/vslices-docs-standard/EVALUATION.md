@@ -31,3 +31,7 @@
 **Prueba recomendada:** dar al agente solo este skill y el contexto R35, solicitar documentación del dominio, revisar la transcripción y los archivos contra E01–E13. Después retirar R35, comprobar lectura autónoma y reconciliación temporal; finalmente simular un cambio y comprobar si las relaciones justificadas permiten localizar candidatos a revisión. No confundir enlaces válidos con semántica correcta. Registrar resultados, no asumirlos a partir de la existencia de instrucciones.
 
 Evaluación adicional DS-05.7–11: comprobar Nexus sin preguntas, recomendaciones no exhaustivas, Path con grafo sustentado (puntos, conexiones y convergencia), referencias granulares compartidas y referencias rotas detectables tras retirar un nodo; no atribuir ownership ni crear una deuda por ramas no seleccionadas. La regresión curada de test_composition.py no sustituye una evaluación conductual real.
+
+## DS-05 — Type selection and typeless
+
+Automated cases: `test_typeless.py` covers explicit association, no fallback from unknown types, responsibility/reason validation, rekey stability, citations, graph constraints and cross-family references; `test_catalog.py` covers exact inventory coverage, family disambiguation, invalid selections and lightweight CLI retrieval. These are structural/synthetic tests; real agent evaluation of whether typeless is justified, whether the chosen type fits and whether its questions faithfully organize sources remains for DS-11.

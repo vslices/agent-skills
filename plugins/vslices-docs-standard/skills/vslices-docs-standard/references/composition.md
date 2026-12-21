@@ -35,7 +35,7 @@ nexus = add_reference(nexus, node_reference(nexus),
                       refs, snapshots=snapshots)
 ```
 
-El tipo conocido es opcional en este experimento de instancia (Nexus sin tipo no es nueva definición normativa). Si se proporciona, resolverlo y preservar su procedencia. Un Nexus puede reunir referencias sin preguntas; cuando sea útil organizar la composición con preguntas, formularlas explícitamente y sustentar las respuestas mediante fuentes. No reproducir contenido de Documents como responsabilidades propias del Nexus. Un Nexus puede referenciar otro Nexus o una perspectiva que no esté entre sus recomendaciones. La pertinencia de cada asociación debe explicarse, no inferirse de coincidencia de targets.
+Preferir un tipo registrado pertinente y preservar su procedencia. Una instancia typeless requiere propósito propio y razón explícita; no es una definición normativa nueva. Ver [selección](type-selection.md). Un Nexus puede reunir referencias sin preguntas; cuando sea útil organizar la composición con preguntas, formularlas explícitamente y sustentar las respuestas mediante fuentes. No reproducir contenido de Documents como responsabilidades propias del Nexus. Un Nexus puede referenciar otro Nexus o una perspectiva que no esté entre sus recomendaciones. La pertinencia de cada asociación debe explicarse, no inferirse de coincidencia de targets.
 
 ## Continuity Path (DS-05.9)
 
@@ -74,3 +74,7 @@ Un extremo se identifica por artifactId, kind y nodeId; tipos admitidos artifact
 `test_composition.py` ejercita los 13 tipos Path, 2 tipos Nexus, Nexus sin pregunta ni tipo, selección de preguntas anidadas, puntos con evidencia, grafo convergente, limitaciones explícitas, referencias de granularidades distintas y reutilización de un fragmento de Document por dos Nexus independientes, junto a un Path que navega a esos artefactos. Contrasta un caso sintético de autorización/transferencias con los pasajes suministrados; no pretende evaluación general de IA ni conformance normativa. Verifica que conservar un ID retiene una referencia y eliminarlo produce error al revalidar. No elimina artefactos ni guarda instancias, tampoco implementa una consulta de lectura de repositorios.
 
 Antes de DS-06 están disponibles los mecanismos de las tres familias en memoria. DS-06 debe definir persistencia de artefactos, alcance referencial, revisiones, grafo final y evolución; DS-07 debe verificar integridad transversal y DS-08 la escritura localizada. DS-09 proyectará los artefactos sin condicionar su semántica al formato Markdown. Knowledge Reader sigue en issue #15, incluidos SQLite y consultas optimizadas. No hay nuevas dependencias de ejecución.
+
+## DS-05 — Selección y composición typeless
+
+La alternativa typeless conserva requerimientos de target, continuidad, fuentes y referencias. Nexus declara un propósito propio sin raíz obligatoria; Path declara una pregunta raíz propia y no admite selección de hijos normativos. Ambos conservan el modelo de composición anterior. Consultar [selección de tipos](type-selection.md) y `test_typeless.py` para el recorrido integrado.

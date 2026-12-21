@@ -86,3 +86,7 @@ La revisión curada de test_authoring_integration.py utiliza los tres ejemplos o
 
 ## DS-05.6 — Límite de consolidación
 En DS-05.6 la composición ejecutable cubría Documents registrados y sus preguntas/respuestas. DS-05.7–11 amplía esta realización a Nexus y Paths; consultar composition.md para sus responsabilidades específicas, referencias y límites. La raíz normativa, contexto proporcionado, identidad y citas integran una sola instancia experimental; no hay juicio de suficiencia, segundo modelo semántico, caché ni lowering. DS-06 debe definir contratos persistentes de las tres familias, incluyendo IDs y referencias, y DS-07 su validación transversal; DS-08 operaciones de escritura localizadas. Knowledge Reader queda en issue #15; no implementar consultas de lectura ni SQLite aquí.
+
+## Selección de responsabilidad para Documents typeless
+
+Preferir una pregunta base registrada pertinente. Una instancia typeless requiere la pregunta raíz propia y la razón concreta por la cual su responsabilidad no encaja en los tipos registrados, además de la asociación explícita con target. Conserva IDs, fragmentos, procedencia y referencias con los mismos mecanismos; no atribuye su pregunta a una definición normativa. Consultar [selección](type-selection.md).

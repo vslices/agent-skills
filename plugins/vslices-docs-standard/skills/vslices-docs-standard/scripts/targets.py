@@ -89,7 +89,7 @@ def validate_artifacts(keys, artifacts, reference=key):
             expected = {'kind', 'target'} | ({'perspective'} if kind == 'document' else set())
             if set(item) != expected or reference(item['target']) not in known:
                 raise ValueError('invalid-artifact-target')
-            if kind == 'document':
+            if kind == 'document' and item['perspective'] is not None:
                 key(item['perspective'])
         elif kind == 'path':
             if set(item) != {'kind', 'targets'} or not isinstance(item['targets'], list):

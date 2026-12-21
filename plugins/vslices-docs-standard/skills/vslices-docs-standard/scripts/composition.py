@@ -6,6 +6,7 @@ import re
 from uuid import uuid4
 
 from interrogation import read_association, add_question
+from authoring import custom_responsibility, _required_text
 from provenance import validate_sources
 from vocabulary import inventory
 
@@ -98,12 +99,17 @@ def _origin(entry):
     return {k: entry[k] for k in ('path', 'blob')}
 
 
-def start_nexus(registry, artifact_id, continuity, nexus_type=None):
+def start_nexus(registry, artifact_id, continuity, nexus_type=None, *, purpose=None, reason=None):
     """A Nexus composes perspectives about one target; no mandatory root."""
     artifact_id, item, reverse, continuity = read_association(
         registry, artifact_id, 'nexus', continuity)
     responsibility = {'target': reverse[item['target']]}
-    if nexus_type is not None:
+    if nexus_type is None:
+        responsibility.update(custom_responsibility(
+            reason, purpose=_required_text(purpose, 'custom-purpose-required')))
+    else:
+        if purpose is not None or reason is not None:
+            raise ValueError('unexpected-typeless-options')
         entry = definition('nexus', nexus_type)
         responsibility.update(type=nexus_type, definition=_origin(entry))
     return {'artifact': {'id': artifact_id, 'kind': 'nexus', 'targetId': item['target']},
@@ -111,14 +117,20 @@ def start_nexus(registry, artifact_id, continuity, nexus_type=None):
             'questions': [], 'references': []}
 
 
-def start_path(registry, artifact_id, continuity, path_type):
+def start_path(registry, artifact_id, continuity, path_type, *, question=None, reason=None):
     """A Path navigates points and relations; participants are not ownership."""
     artifact_id, item, _, continuity = read_association(
         registry, artifact_id, 'path', continuity)
-    entry = definition('continuity-paths', path_type)
+    if path_type is None:
+        responsibility = custom_responsibility(reason, question=question)
+    else:
+        if question is not None or reason is not None:
+            raise ValueError('unexpected-typeless-options')
+        entry = definition('continuity-paths', path_type)
+        responsibility = {'type': path_type, 'definition': _origin(entry),
+                          'question': {k: entry['question'][k] for k in ('id', 'text')}}
     return {'artifact': {'id': artifact_id, 'kind': 'path', 'targetIds': item['targets']},
-            'responsibility': {'type': path_type, 'definition': _origin(entry),
-                               'question': {k: entry['question'][k] for k in ('id', 'text')}},
+            'responsibility': responsibility,
             'continuity': continuity, 'rootId': str(uuid4()), 'questions': [],
             'points': [], 'connections': [], 'references': []}
 
@@ -132,7 +144,8 @@ def _question(instance, ident):
     if ident is None and 'rootId' in instance:
         ident = instance['rootId']
     if ident == instance.get('rootId') and 'rootId' in instance:
-        return {'id': ident, 'definitionId': instance['responsibility']['question']['id']}
+        question = instance['responsibility']['question']
+        return {'id': ident, **({'definitionId': question['id']} if 'id' in question else {})}
     matches = [q for q in instance['questions'] if q['id'] == ident]
     if len(matches) != 1:
         raise ValueError('unknown-or-ambiguous-question')
@@ -142,6 +155,8 @@ def _question(instance, ident):
 def add_defined_path_question(instance, definition_id, reason, parent=None):
     """Select one normative child in context; never expand unused branches."""
     _kind(instance, 'path')
+    if 'type' not in instance['responsibility']:
+        raise ValueError('normative-definition-required')
     parent_q = _question(instance, parent)
     parent_definition = parent_q.get('definitionId')
     entry = definition('continuity-paths', instance['responsibility']['type'])
@@ -217,7 +232,9 @@ def resolve_node(instance, reference):
     elif kind == 'question':
         nodes = list(instance['questions'])
         if 'rootId' in instance:
-            nodes.append({'id': instance['rootId'], 'definition': instance['responsibility']['question']})
+            question = instance['responsibility']['question']
+            nodes.append({'id': instance['rootId'], **(
+                {'definition': question} if 'id' in question else {'text': question['text']})})
     elif kind in ('answer', 'fragment'):
         answers = [q['answer'] for q in instance['questions'] if 'answer' in q]
         if 'rootAnswer' in instance:

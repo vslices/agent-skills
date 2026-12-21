@@ -5,8 +5,8 @@ from copy import deepcopy
 from provenance import validate_sources
 from targets import key, load
 
-def start(target, perspective):
-    return {'responsibility': prepare(target, perspective), 'rootId': str(uuid4()), 'questions': []}
+def start(target, perspective, *, question=None, reason=None):
+    return {'responsibility': prepare(target, perspective, question=question, reason=reason), 'rootId': str(uuid4()), 'questions': []}
 
 def read_association(registry, artifact_id, kind, continuity):
     """Resolve a registered association in one read, with no write or registration."""
@@ -25,11 +25,11 @@ def read_association(registry, artifact_id, kind, continuity):
     return artifact_id, item, reverse, continuity.strip()
 
 
-def start_document(registry, artifact_id, continuity):
+def start_document(registry, artifact_id, continuity, *, question=None, reason=None):
     """Start one new instance; do not call again to continue existing content."""
     artifact_id, item, reverse, continuity = read_association(
         registry, artifact_id, 'document', continuity)
-    instance = start(reverse[item['target']], item['perspective'])
+    instance = start(reverse[item['target']], item['perspective'], question=question, reason=reason)
     instance['artifact'] = {'id': artifact_id, 'kind': 'document',
                             'targetId': item['target']}
     instance['continuity'] = continuity
