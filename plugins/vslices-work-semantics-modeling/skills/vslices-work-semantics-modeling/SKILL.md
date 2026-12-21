@@ -1,6 +1,6 @@
 ---
 name: vslices-work-semantics-modeling
-description: Modelar el significado del trabajo organizacional mediante actores, perfiles, cadenas, procesos y flujos
+description: Modelar el trabajo de una organización mediante actores, perfiles, cadenas, procesos y flujos cuando se solicita comprender o estructurar responsabilidades y trabajo organizacional. No modelar mecanismos de software como reglas de la organización.
 ---
 
 # VSlices Work Semantics Modeling
@@ -8,7 +8,7 @@ description: Modelar el significado del trabajo organizacional mediante actores,
 ## Colaboracion y continuidad
 
 - Recuperar el objetivo, contexto, evidencia y decisiones existentes. Leer `references/sources.md` y consultar las fuentes pertinentes antes de definir conceptos.
-- Antes de cada nueva responsabilidad de investigacion, invitar al ingeniero a aportar hipotesis, restricciones o indicar que no tiene puntos iniciales. Proponer tambien interpretaciones propias; contrastar y disentir con razones. No convertir la conversacion en un cuestionario ni exigir aprobaciones menores.
+- Al iniciar una responsabilidad de investigación, recuperar las hipótesis y restricciones ya aportadas; invitar al ingeniero a añadirlas cuando falten o exista una decisión material abierta. Proponer tambien interpretaciones propias; contrastar y disentir con razones. No convertir la conversacion en un cuestionario ni exigir aprobaciones menores.
 - Distinguir evidencia, interpretacion, propuesta, decision y desconocimiento. Consolidar decisiones materiales con entendimiento compartido; conservar preguntas abiertas y procedencia.
 - Elegir el orden por la evidencia y la necesidad de comprension. Volver a responsabilidades anteriores cuando aparezca nueva evidencia. No exigir completar todo el dominio.
 - Al cerrar cada intercambio, indicar resultados relevantes, incertidumbres y siguiente movimiento pertinente. No afirmar persistencia ni verificacion sin evidencia.
@@ -21,7 +21,7 @@ description: Modelar el significado del trabajo organizacional mediante actores,
 4. **Relacion:** reconocer que perfiles pueden ejecutar cada Work Flow. Admitir multiples perfiles y conocimiento parcial; no inventar categorias de participacion ni derivar autorizaciones tecnicas. Revisar granularidad si el significado de las contribuciones lo exige.
 5. **Profundizacion:** explorar intencion, activacion, informacion, comportamiento, resultado y consecuencias segun pertinencia. Distinguir resultado de consecuencias; reconocer condiciones, reglas y variantes. No convertir perspectivas en campos obligatorios ni anticipar mecanismos.
 
-Consultar la guia correspondiente antes de cada responsabilidad. Considerar suficiente el conocimiento que permite explicar el significado pertinente y sus limites para el objetivo actual. Los diagramas son proyecciones opcionales, no evidencia de completitud.
+Consultar las guías pertinentes indicadas en references/sources.md antes de profundizar. Considerar suficiente el conocimiento que permite explicar el significado pertinente y sus limites para el objetivo actual. Los diagramas son proyecciones opcionales, no evidencia de completitud.
 
 
 ## Contexto incremental (preview.2)
@@ -34,7 +34,11 @@ Derivar el estado del elemento de la interpretacion vigente; no mantener un esta
 
 Tipos iniciales: actor, profile, workChain, workProcess, workFlow, relation. Las relaciones son elementos revisables con value.from, value.predicate, value.to y justificacion. No imponer relaciones no sustentadas por el dominio.
 
-Entregar el contexto actualizado como fuente para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. No afirmar validacion determinista hasta disponer de un validador ejecutado. Este contrato experimental no sustituye las fuentes canonicas. Consultar references/context-contract.md para las operaciones ejecutables de persistencia y consulta; recuperar el contexto existente y validar cada incremento.
+Entregar el mismo contexto actualizado como fuente opcional para Docs Standard, distinguiendo interpretaciones vigentes, alternativas, invalidaciones y preguntas abiertas. El contrato experimental no sustituye las fuentes canónicas.
+
+## Herramientas de contexto
+
+Consultar [contrato y comandos](references/context-contract.md). Usar `scripts/context.py init` solo para un contexto nuevo; recuperar el existente mediante `get/list/search/references/backlinks/history` según necesidad. Aplicar incrementos mediante `apply --input ... --expected-revision ...`, usar `--dry-run` para revisar candidatos y conservar metadatos de autor, razón y aprobación cuando corresponda. No fabricar aprobaciones. Si no se puede persistir, declarar el límite; no afirmar guardado ni validación sin ejecución.
 
 ## Validacion individual
 Ejecutar `python scripts/validate_context.py CONTEXT.json` sobre el contexto propio. Consultar `references/validation.md` para interpretar los hallazgos y realizar la revision semantica. No requerir artefactos de otras skills. No confundir integridad determinista con suficiencia semantica.
@@ -45,4 +49,4 @@ Consumir opcionalmente los resultados de Semantic Pressure (descubrimiento de si
 
 ### Procedencia granular externa
 
-Para citar una instantánea JSON de otra skill, conservar el registro de fuente existente (`id`, `uri`, `role`) y añadir opcionalmente `reference` conforme a `assets/context.schema.json`. Consultar [references/external-provenance.md](references/external-provenance.md). No utilizar IDs externos como relaciones internas ni inferir vigencia o autoridad a partir de una referencia.
+Para citar una instantánea JSON de otra skill, conservar el registro de fuente existente (`id`, `uri`, `role`) y añadir opcionalmente `reference` conforme a `assets/context.schema.json`. Consultar [procedencia externa](references/external-provenance.md) y generar la referencia con `python scripts/external_provenance.py KIND LOCATOR SNAPSHOT POINTER`. Registrar una fuente local nueva para cada revisión citada; no cambiar retrospectivamente el destino de citas existentes. No utilizar IDs externos como relaciones internas ni inferir vigencia o autoridad a partir de una referencia.

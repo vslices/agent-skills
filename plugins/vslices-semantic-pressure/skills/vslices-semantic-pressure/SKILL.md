@@ -1,6 +1,6 @@
 ---
 name: vslices-semantic-pressure
-description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente.
+description: Descubrir y esclarecer significado mediante Semantic Pressure de VSlices cuando el usuario solicita explícitamente iniciar o continuar esa exploración sobre una orientación, continuidad o contexto incremental. No activar ante consultas genéricas.
 ---
 
 # VSlices Semantic Pressure — v1.1
@@ -8,7 +8,7 @@ description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usua
 ## Autoridad y comienzo
 
 1. Reconstruir la orientación, la continuidad buscada y las fuentes propietarias. Consultar la [procedencia y divergencia](references/provenance.md). El mecanismo es **candidato de Method**, de aplicabilidad transversal; este skill es una realización particular, no su norma canónica.
-2. **No activar** el proceso ante una consulta genérica. Activar solo ante inicio o continuación explícitos. Proponer una orientación y obtener confirmación del usuario **antes de ejercer presión**. Al transferir a otro agente, reconstruir y volver a confirmar la orientación, sin inventar una aprobación histórica. Mantener separadas la orientación confirmada y las preguntas pendientes.
+2. **No activar** el proceso ante una consulta genérica. Activar solo ante inicio o continuación explícitos. Proponer una orientación y obtener confirmación del usuario **antes de ejercer presión**. Al transferir a otro agente, reconstruir la orientación y su confirmación verificable; volver a confirmar si cambió, falta evidencia o existe ambigüedad. No inventar una aprobación histórica. Mantener separadas la orientación confirmada y las preguntas pendientes.
 3. Recuperar el contexto existente o iniciar `scripts/context.py init <archivo> --orientation "..."`. Nunca sobrescribirlo. Cuando se importe una reconstrucción retrospectiva usar `scripts/import_legacy.py`: sus estados anteriores no son aprobaciones nuevas.
 
 ## Ciclo de resolución
@@ -27,7 +27,7 @@ description: Aplicar deliberadamente Semantic Pressure de VSlices cuando el usua
 - Leer [contrato y comandos](references/context-contract.md) y usar `scripts/context.py get/list/search/tree/references/backlinks/history` antes de cargar todo el archivo en el contexto del agente. Consultas por ID devuelven proyecciones pequeñas; el proceso lee internamente el JSON completo.
 - Cambiar mediante `add/edit/transition/move/apply` con JSON de entrada, `--expected-revision`, `--dry-run` y metadatos de autor, razón y, cuando corresponda, aprobación. El script verifica **estructura de evidencia**, no que el usuario haya aprobado realmente. Nunca fabricar `approval`.
 - Validar con `python scripts/validate_context.py <archivo> [--previous <revisión>]`. Conservar versiones anteriores para comparar cambios materiales.
-- Ejecutar `python scripts/test_context.py` tras modificar el contrato o la CLI. Esas pruebas verifican mecanismos estructurales, **no** calidad del juicio semántico.
+- Ejecutar `python -m unittest discover -s scripts -p 'test_*.py'` tras modificar el contrato o la CLI. Esas pruebas verifican mecanismos estructurales, **no** calidad del juicio semántico.
 
 ## Límites
 
@@ -36,7 +36,7 @@ No reemplazar investigación, autoridad humana o fuentes externas por coherencia
 ## Diagnostico de revision (experimental)
 Ejecutar `python scripts/diagnose_context.py <archivo> [--previous <revision>]` para recuperar solicitudes de revision de solo lectura. Usar el alcance incremental como candidatos, no como prueba de cobertura semantica; revisar el contexto completo antes del cierre. Resolver subjectIds mediante subjects y consultas get/history/references cuando falte evidencia. Examinar coherencia, cohesion y continuidad por separado. Registrar razon y evidencia de cada hallazgo; no convertir solicitudes pendientes en veredictos ni modificar estados sin las decisiones exigidas por el contrato. El diagnostico no reemplaza la revision de continuidad ni el JSON original.
 
-Read [semantic review](references/semantic-review.md) when examining diagnostic requests, revising material knowledge or preparing closure. Use full schema validation when available; distinguish it from runtime integrity checks.
+Consultar [revisión semántica](references/semantic-review.md) al examinar solicitudes de diagnóstico, revisar conocimiento material o preparar el cierre. Usar validación completa del esquema cuando esté disponible y distinguirla de la integridad en ejecución.
 
 ## Colaboración entre skills
 
@@ -44,4 +44,4 @@ Consumir opcionalmente los resultados de Semantic Pressure (descubrimiento de si
 
 ### Procedencia granular externa
 
-Para citar una instantánea JSON de otra skill, conservar el registro de fuente existente (`id`, `uri`, `role`) y añadir opcionalmente `reference` conforme a `assets/context.schema.json`. Consultar [references/external-provenance.md](references/external-provenance.md). No utilizar IDs externos como relaciones internas ni inferir vigencia o autoridad a partir de una referencia.
+Para citar una instantánea JSON de otra skill, conservar el registro de fuente existente (`id`, `uri`, `role`) y añadir opcionalmente `reference` conforme a `assets/context.schema.json`. Consultar [procedencia externa](references/external-provenance.md) y generar la referencia con `python scripts/external_provenance.py KIND LOCATOR SNAPSHOT POINTER`. Registrar una fuente local nueva para cada revisión citada; no cambiar retrospectivamente el destino de citas existentes. No utilizar IDs externos como relaciones internas ni inferir vigencia o autoridad a partir de una referencia.
