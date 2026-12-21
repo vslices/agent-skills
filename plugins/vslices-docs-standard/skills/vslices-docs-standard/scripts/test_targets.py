@@ -97,8 +97,16 @@ class TargetTests(unittest.TestCase):
 
     def test_legacy_names(self):
         self.path.write_text('{"schemaVersion":1,"targets":["a"]}')
+        before = self.path.read_bytes()
+        self.assertTrue(self.run_op('find', 'a')[1]['found'])
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(self.run_op('name', 'a', '--name', 'Pago'), (1, {'error': 'migration-required', 'target': 'a'}))
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(self.run_op('migrate', 'registry')[0], 0)
+        ident = json.loads(self.path.read_text())['ids']['a']
         self.assertEqual(self.run_op('name', 'a', '--name', 'Pago')[0], 0)
         self.assertEqual(self.run_op('search', 'Pago')[1]['matches'], ['a'])
+        self.assertEqual(json.loads(self.path.read_text())['ids']['a'], ident)
 
     def test_invalid(self):
         self.assertEqual(self.run_op('create', 'Payment Authorization')[0], 1)
