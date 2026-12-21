@@ -1,5 +1,6 @@
 import unittest
-from interrogation import start, add_question, answer, limit
+from interrogation import start, add_question, answer, answer_fragments, limit
+from provenance import cite_json
 
 class InterrogationTests(unittest.TestCase):
     def test_progressive_questions(self):
@@ -31,9 +32,9 @@ class InterrogationTests(unittest.TestCase):
         child = answer(root, plan['questions'][0]['id'], 'Before execution.', sources)
         self.assertNotIn('rootAnswer', plan)
         self.assertNotIn('answer', root['questions'][0])
-        self.assertEqual(child['rootAnswer']['text'], 'Authorization precedes payment.')
+        self.assertEqual(child['rootAnswer']['fragments'][0]['text'], 'Authorization precedes payment.')
         sources[0]['locator'] = 'changed'
-        self.assertEqual(child['questions'][0]['answer']['sources'][0]['locator'], 'payment.py:10')
+        self.assertEqual(child['questions'][0]['answer']['fragments'][0]['sources'][0]['locator'], 'payment.py:10')
 
     def test_invalid_answers(self):
         plan = start('payment', 'behavior')
@@ -43,15 +44,16 @@ class InterrogationTests(unittest.TestCase):
                     answer(plan, ident, text, sources)
 
     def test_model_provenance(self):
-        source = {'kind':'semantic-pressure','locator':'context.json','contextId':'c','elementId':'q','interpretationId':'a','revision':2,'schemaVersion':'1'}
-        result = answer(start('payment','behavior'), None, 'Accepted rule.', [source])
-        self.assertEqual(result['rootAnswer']['sources'], [source])
+        snapshot = {'schemaVersion':'1.0.0','contextId':'c','revision':2,'topics':[{'id':'q','text':'Accepted rule.'}]}
+        source = cite_json('semantic-pressure','context.json',snapshot,'/topics/0/text')
+        result = answer(start('payment','behavior'), None, 'Accepted rule.', [source], snapshots={'context.json':snapshot})
+        self.assertEqual(result['rootAnswer']['fragments'][0]['sources'], [source])
 
     def test_partial_and_resolution(self):
         plan = start('payment', 'behavior')
         sources = [{'kind':'code','locator':'payment.py'}]
         known = answer(plan, None, 'Authorization required.', sources)
-        partial = limit(known, None, 'partial', 'Exceptions unknown.')
+        partial = limit(known, None, 'partial', 'Exceptions unknown.', sources)
         self.assertEqual(partial['rootAnswer'], known['rootAnswer'])
         self.assertNotIn('rootLimitation', known)
         resolved = answer(partial, None, 'Authorization always required.', sources)
@@ -60,10 +62,10 @@ class InterrogationTests(unittest.TestCase):
     def test_unknown_and_not_applicable(self):
         plan = add_question(start('payment','behavior'), 'When?', 'Clarify')
         ident = plan['questions'][0]['id']
-        unknown = limit(plan, ident, 'unknown', 'No evidence.')
+        unknown = limit(plan, ident, 'unknown', 'Source explicitly leaves timing open.', [{'kind':'document','locator':'notes.md#timing'}])
         self.assertNotIn('answer', unknown['questions'][0])
         self.assertEqual(unknown['questions'][0]['limitation']['status'], 'unknown')
-        excluded = limit(unknown, ident, 'not-applicable', 'Outside scope.')
+        excluded = limit(unknown, ident, 'not-applicable', 'Outside scope.', [{'kind':'document','locator':'notes.md#scope'}])
         self.assertEqual(excluded['questions'][0]['limitation']['status'], 'not-applicable')
 
     def test_conflict_preserves_attributed_positions(self):
@@ -82,3 +84,23 @@ class InterrogationTests(unittest.TestCase):
             limit(plan, 'missing', 'unknown', 'Reason')
         with self.assertRaises(ValueError):
             limit(plan, None, 'unknown', '')
+
+    def test_silence_is_not_a_source(self):
+        plan = start('payment', 'behavior')
+        for status in ('unknown', 'not-applicable'):
+            with self.assertRaisesRegex(ValueError, 'sources-required'):
+                limit(plan, None, status, 'No mention.')
+        self.assertNotIn('rootLimitation', plan)
+
+    def test_independent_fragments(self):
+        snapshot = {'rule':'Approval required.', 'exception':'Except internal transfers.'}
+        sources = [cite_json('json', 'rules.json', snapshot, '/' + k) for k in snapshot]
+        fragments = [{'text': snapshot[k], 'sources': [source]} for k, source in zip(snapshot, sources)]
+        plan = start('payment','behavior')
+        result = answer_fragments(plan, None, fragments, snapshots={'rules.json': snapshot})
+        self.assertEqual(result['rootAnswer']['fragments'], fragments)
+        with self.assertRaisesRegex(ValueError, 'source-snapshot-required'):
+            answer_fragments(plan, None, fragments)
+        with self.assertRaisesRegex(ValueError, 'sources-required'):
+            answer_fragments(plan, None, [fragments[0], {'text':'Unsupported.', 'sources':[]}], snapshots={'rules.json':snapshot})
+        self.assertNotIn('rootAnswer', plan)
