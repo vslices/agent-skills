@@ -2,7 +2,8 @@
 from authoring import prepare
 from uuid import uuid4
 from copy import deepcopy
-from provenance import validate_sources
+from provenance import validate_sources, verify_structured
+from persistence import fragment as validate_fragment, tags as validate_tags
 from targets import key, load
 
 def start(target, perspective, *, question=None, reason=None):
@@ -76,7 +77,8 @@ def answer_fragments(plan, question_id, fragments, *, snapshots=None):
     existing_ids = {f['id'] for f in previous['fragments']} if previous else set()
     retained = set()
     for fragment in fragments:
-        if not isinstance(fragment, dict) or set(fragment) not in ({'text', 'sources'}, {'id', 'text', 'sources'}):
+        if (not isinstance(fragment, dict) or not {'text', 'sources'} <= set(fragment)
+                or set(fragment) - {'id', 'text', 'sources', 'structured'}):
             raise ValueError('invalid-fragment')
         if not isinstance(fragment['text'], str) or not fragment['text'].strip():
             raise ValueError('answer-required')
@@ -85,11 +87,14 @@ def answer_fragments(plan, question_id, fragments, *, snapshots=None):
             if not isinstance(ident, str) or ident not in existing_ids or ident in retained:
                 raise ValueError('invalid-or-duplicate-fragment-id')
             retained.add(ident)
+        validate_fragment({'id': 'candidate', **fragment})
         validate_sources(fragment['sources'], snapshots)
+        verify_structured(fragment, snapshots)
     result = deepcopy(plan)
     entry = {'id': previous['id'] if previous else str(uuid4()),
              'fragments': [{'id': f['id'] if 'id' in f else str(uuid4()),
-                            'text': f['text'].strip(), 'sources': deepcopy(f['sources'])}
+                            'text': f['text'].strip(), 'sources': deepcopy(f['sources']),
+                            **({'structured': deepcopy(f['structured'])} if 'structured' in f else {})}
                            for f in fragments]}
     if question_id is None:
         result['rootAnswer'] = entry
@@ -149,4 +154,15 @@ def limit(plan, question_id, status, reason, sources=None, positions=None, *, sn
     node[limit_key] = {'status': status, 'reason': reason.strip(), 'sources': deepcopy(sources)}
     if positions is not None:
         node[limit_key]['positions'] = deepcopy(positions)
+    return result
+
+
+def set_tags(plan, tags):
+    """Classify the artifact; preserve every documentary identity and node."""
+    validate_tags(tags)
+    result = deepcopy(plan)
+    if tags:
+        result['tags'] = deepcopy(tags)
+    else:
+        result.pop('tags', None)
     return result

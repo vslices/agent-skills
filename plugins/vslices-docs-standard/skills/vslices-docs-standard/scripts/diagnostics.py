@@ -242,7 +242,7 @@ def review_units(instances, evidence, focus=()):
                           'evidenceIds': ids, 'signals': signals})
 
         add('responsibility', aid, '/responsibility', resp, [],
-            {'artifact': artifact, 'continuity': instance['continuity']})
+            {'artifact': artifact, 'continuity': instance['continuity'], **({'tags': instance['tags']} if 'tags' in instance else {})})
 
         def question_content(owner, pointer, qid, answer_key, limit_key):
             context = {'questionPath': lineage(qid)}
@@ -250,7 +250,7 @@ def review_units(instances, evidence, focus=()):
                 answer = owner[answer_key]
                 for index, fragment in enumerate(answer['fragments']):
                     add('fragment', fragment['id'], f'{pointer}/{answer_key}/fragments/{index}',
-                        {'text': fragment['text']}, fragment['sources'],
+                        {k: fragment[k] for k in ('text', 'structured', 'sources') if k in fragment} if 'structured' in fragment else {'text': fragment['text']}, fragment['sources'],
                         {**context, 'answerId': answer['id']})
             if limit_key in owner:
                 lim = owner[limit_key]

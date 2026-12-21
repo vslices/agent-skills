@@ -95,3 +95,18 @@ def validate_sources(sources, snapshots=None):
             resolve_json(source, candidates[source['snapshotSha256']])
         elif 'pointer' in source or 'snapshotSha256' in source:
             raise ValueError('unsupported-json-source-kind')
+
+
+def verify_structured(fragment, snapshots=None):
+    """Require exact value equality, not merely a resolvable citation."""
+    if 'structured' not in fragment:
+        return
+    index = snapshot_index(snapshots if snapshots is not None else ())
+    for entry in fragment['structured']['entries']:
+        source = fragment['sources'][entry['sourceIndex']]
+        candidates = index.get(source['locator'], {})
+        if source.get('snapshotSha256') not in candidates:
+            raise ValueError('source-snapshot-required')
+        expected = resolve_json(source, candidates[source['snapshotSha256']])
+        if _digest(expected) != _digest(entry['value']):
+            raise ValueError('structured-value-mismatch')

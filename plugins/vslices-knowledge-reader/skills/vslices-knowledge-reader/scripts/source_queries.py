@@ -7,7 +7,7 @@ def occurrences(snapshot):
             for i, source in enumerate(value.get('sources', [])):
                 yield pointer+'/sources/'+str(i), source
             for key, child in value.items():
-                if key!='sources':
+                if key not in ('sources', 'structured'):
                     yield from walk(child,pointer+'/'+key.replace('~','~0').replace('/','~1'))
         elif isinstance(value,list):
             for i, child in enumerate(value):

@@ -67,7 +67,7 @@ COLLECTIONS = {'question': 'questions', 'point': 'points',
                'connection': 'connections', 'reference': 'references'}
 DATA_FIELDS = {
     'question': ({'text', 'reason', 'parent'}, set()),
-    'fragment': ({'text', 'sources'}, set()),
+    'fragment': ({'text', 'sources'}, {'structured'}),
     'point': ({'questionId', 'label', 'sources'}, {'targetId'}),
     'connection': ({'from', 'to', 'relation', 'sources'}, set()),
     'reference': ({'from', 'to', 'relation', 'reason', 'sources'}, set()),
@@ -85,6 +85,7 @@ def check_evidence(verifier, item):
     """Require exact revisions for newly supplied JSON evidence, not untouched evidence."""
     verifier.diagnostics.clear()
     verifier.check_sources('@edit', '/sources', item['sources'])
+    verifier.check_structured('@edit', '', item)
     if any(d['severity'] == 'error' or d['code'] == 'source-revision-unavailable'
            for d in verifier.diagnostics):
         raise EditError('changed-evidence-not-verified', verifier.report(0))
@@ -110,7 +111,7 @@ def insert(instance, kind, op, verifier):
         require(isinstance(data['fragments'], list) and bool(data['fragments']), 'answer-fragments-required')
         items = []
         for fragment in data['fragments']:
-            fields(fragment, ('text', 'sources'))
+            fields(fragment, ('text', 'sources'), ('structured',))
             item = {'id': str(uuid4()), **fragment}
             persistence.fragment(item)
             check_evidence(verifier, item)
@@ -154,6 +155,9 @@ def update(instance, kind, op, verifier):
         if kind == 'point' and data.get('targetId', False) is None:
             item.pop('targetId', None)
             data.pop('targetId')
+        if kind == 'fragment' and 'structured' in data and data['structured'] is None:
+            item.pop('structured', None)
+            data.pop('structured')
         item.update(data)
         CHECKS[kind](item)
         check_evidence(verifier, item)
@@ -207,7 +211,12 @@ def apply_operations(previous, operations, *, snapshots=(), complete=False):
     for op in operations:
         require(isinstance(op, dict) and isinstance(op.get('op'), str), 'invalid-edit-operation')
         action = op['op']
-        if action in ('set-limitation', 'clear-limitation'):
+        if action == 'set-tags':
+            fields(op, ('op', 'tags', 'reason'))
+            persistence.text(op['reason'])
+            from interrogation import set_tags
+            instance = set_tags(instance, op['tags'])
+        elif action in ('set-limitation', 'clear-limitation'):
             instance = edit_limitation(instance, op, verifier)
         else:
             kind = op.get('kind')

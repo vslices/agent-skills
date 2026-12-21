@@ -160,8 +160,13 @@ class Renderer:
                 if triple not in seen:
                     relations.append(triple)
                     seen.add(triple)
+        tags = self.instance.get('tags', [])
+        if tags or relations:
+            lines += ['metadata:']
+        if tags:
+            lines += ['  tags:'] + ['    - ' + scalar(tag) for tag in tags]
         if relations:
-            lines += ['metadata:', '  relates:']
+            lines += ['  relates:']
             for path, relation, reason in relations:
                 lines += ['    - target: ' + scalar(path), '      relation: ' + scalar(relation),
                           '      reason: ' + scalar(reason)]
@@ -182,6 +187,11 @@ class Renderer:
         for fragment in answer['fragments']:
             self.line(anchor_line('fragment', fragment['id']), '', paragraphs(fragment['text']),
                       '', 'Fuentes: ' + self.evidence(fragment['sources']), '')
+            for entry in fragment.get('structured', {}).get('entries', []):
+                raw = json.dumps(entry['value'], ensure_ascii=False, sort_keys=True, indent=2)
+                fence = chr(96) * max(3, 1 + max((len(m) for m in re.findall(chr(96) + '+', raw)), default=0))
+                self.line('Contenido estructurado — ' + self.evidence([fragment['sources'][entry['sourceIndex']]]), '',
+                          fence + 'json', raw, fence, '')
 
     def limitation(self, lim):
         self.line('**' + STATUS[lim['status']] + ':** ' + paragraphs(lim['reason']), '')
@@ -246,6 +256,8 @@ class Renderer:
             self.line('Responsabilidad sin tipo registrado: ' + paragraphs(resp['typelessReason']), '')
             if 'purpose' in resp:
                 self.line('Propósito: ' + paragraphs(resp['purpose']), '')
+        if instance.get('tags'):
+            self.line('Tags: ' + ', '.join(inline(t) for t in instance['tags']), '')
         self.line('Continuidad: ' + paragraphs(instance['continuity']), '')
         self.render_questions()
         if instance.get('connections'):

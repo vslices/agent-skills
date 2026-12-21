@@ -101,6 +101,19 @@ class Validator:
             except (ValueError, TypeError, KeyError, OverflowError) as exc:
                 self.issue(file, at, 'invalid-json-citation', detail=exc)
 
+    def check_structured(self, file, path, fragment):
+        for n, entry in enumerate(fragment.get('structured', {}).get('entries', [])):
+            source = fragment['sources'][entry['sourceIndex']]
+            candidate = self.snapshots.get(source['locator'], {}).get(source.get('snapshotSha256'))
+            if candidate is None:
+                continue  # check_sources reports unavailable evidence
+            try:
+                expected = provenance.resolve_json(source, candidate)
+                if provenance._digest(expected) != provenance._digest(entry['value']):
+                    self.issue(file, f'{path}/structured/entries/{n}/value', 'structured-value-mismatch')
+            except (ValueError, TypeError, KeyError, OverflowError):
+                pass  # check_sources reports invalid citations
+
     def check_registry(self, registry, label):
         try:
             if not isinstance(registry, dict) or registry.get('schemaVersion') != 2:
@@ -189,6 +202,7 @@ class Validator:
                 p = f'{at}/fragments/{n}'
                 node(fragment['id'], 'fragment', p + '/id')
                 self.check_sources(file, p + '/sources', fragment['sources'])
+                self.check_structured(file, p, fragment)
 
         def limitation(item, at, known):
             if (item['status'] == 'partial') != known and kind != 'path':

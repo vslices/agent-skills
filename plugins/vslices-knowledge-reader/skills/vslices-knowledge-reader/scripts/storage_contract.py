@@ -56,11 +56,35 @@ def sources(items, *, empty=False):
     sequence(items, source)
 
 
+def tags(items):
+    require(isinstance(items, list), 'invalid-tags')
+    for item in items:
+        text(item)
+        require(item == item.strip(), 'invalid-tag-whitespace')
+    require(len(set(items)) == len(items), 'duplicate-tag')
+
+
 def fragment(item):
-    fields(item, ('id', 'text', 'sources'))
+    fields(item, ('id', 'text', 'sources'), ('structured',))
     text(item['id'])
     text(item['text'])
     sources(item['sources'])
+    if 'structured' in item:
+        block = item['structured']
+        fields(block, ('format', 'entries'))
+        require(block['format'] == 'json-excerpts-v1', 'unknown-structured-format')
+        require(isinstance(block['entries'], list) and bool(block['entries']), 'structured-entries-required')
+        used = set()
+        for entry in block['entries']:
+            fields(entry, ('sourceIndex', 'value'))
+            n = entry['sourceIndex']
+            require(type(n) is int and 0 <= n < len(item['sources']) and n not in used,
+                    'invalid-structured-source-index')
+            used.add(n)
+            require(item['sources'][n]['kind'] in ('json', 'semantic-pressure',
+                    'work-semantics-modeling', 'system-realizations-modeling'),
+                    'structured-json-source-required')
+            json_value(entry['value'])
 
 
 def answer(item):
@@ -166,7 +190,7 @@ def validate(instance, *, persisted=True):
     kind = artifact.get('kind')
     require(kind in ('document', 'nexus', 'path'))
     required = {'artifact', 'responsibility', 'continuity', 'questions', 'references'}
-    optional = set()
+    optional = {'tags'}
     if persisted:
         required |= {'schemaVersion', 'revision'}
     if kind != 'nexus':
@@ -178,6 +202,8 @@ def validate(instance, *, persisted=True):
     if kind == 'path':
         required |= {'points', 'connections'}
     fields(instance, required, optional)
+    if 'tags' in instance:
+        tags(instance['tags'])
     if persisted:
         require(instance['schemaVersion'] == SCHEMA_VERSION, 'unsupported-instance-version')
         require(type(instance['revision']) is int and instance['revision'] >= 1, 'invalid-revision')
