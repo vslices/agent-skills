@@ -196,6 +196,7 @@ def main():
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--target-id')
     parser.add_argument('--perspective')
+    parser.add_argument('--expect-snapshot',help='Reject results from a different observed snapshot')
     parser.add_argument('--strict',action='store_true',help='Read canonical bytes rather than trusting file metadata')
     parser.add_argument('--mode', choices=['auto','native','cached'], default='auto')
     args = parser.parse_args()
@@ -206,6 +207,8 @@ def main():
             raise ValueError('scope-not-directory')
         with open_cache(Path(args.root).resolve()/'.knowledge-reader'/'cache.sqlite3',args.mode) as cache:
             snapshot = Snapshot(args.registry, args.root, complete=args.complete,cache=cache,strict=args.strict)
+            if args.expect_snapshot and snapshot.digest != args.expect_snapshot:
+                raise ValueError('snapshot-changed')
             if args.operation in ('search','get-sources','source-revisions','source-inverse','get-incoming','get-outgoing'):
                 for entries in snapshot.instances.values():
                     for e in entries:

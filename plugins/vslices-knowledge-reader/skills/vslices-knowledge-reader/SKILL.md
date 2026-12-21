@@ -27,3 +27,5 @@ Usar `python scripts/reader.py --registry REGISTRY --root ROOT overview` para or
 No modificar instancias, registros, fuentes ni proyecciones. El contrato de interoperabilidad es el formato documental, no la ejecución del escritor.
 
 Para modos de acceso y caché derivada consultar [caché](references/cache.md). Usar auto por defecto; native evita la caché; cached exige contenido previamente materializado.
+
+Para continuar una consulta sobre la misma instantánea usar `--expect-snapshot DIGEST`; si cambia, revisar el alcance y recuperar nuevamente las unidades pertinentes. Consultar [continuidad temporal](references/temporal.md). No interpretar una revisión local como orden global ni una rama como garantía de vigencia.
