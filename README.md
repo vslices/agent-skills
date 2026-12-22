@@ -1,6 +1,8 @@
 # VSlices Agent Skills
 
-Espacio para desarrollar y evaluar capacidades reutilizables de agentes que trabajan con VSlices. Este repositorio parte como **espacio de investigación y preparación**; no presupone que las Skills descritas ya estén implementadas, validadas o instaladas.
+Espacio para desarrollar, distribuir y evaluar capacidades reutilizables de agentes que trabajan con VSlices. Abarca el desarrollo y la continuidad del conocimiento, el modelado, la orientación arquitectónica y técnica, y la realización y verificación de software. Las capacidades de conocimiento no están limitadas al dominio del software.
+
+El repositorio conserva su carácter de investigación y evolución: la disponibilidad de una Skill no demuestra su suficiencia ni la validación integral de su uso.
 
 ## Guías de arquitectura y desarrollo (preview)
 
@@ -22,13 +24,27 @@ Capability Architecture fue retirada de la superficie activa; consultar [registr
 
 [LanguageExt Development](plugins/vslices-development-guide/skills/language-ext-development/SKILL.md) se distribuye como segunda skill del plugin Development Guide. Consultarla según necesidad para APIs y composición funcional; no sustituye los contratos de VSlices.
 
-Las tres dependen de la **disponibilidad** de Knowledge Reader y de los recursos comunes de Development Guide ([contrato de correspondencias](plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md), [validador](plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py)). Instalar/distribuir los recursos conjuntamente cuando se necesite esa suite. No es una secuencia obligatoria: las entradas documentales ya recuperadas y las especificaciones directas siguen siendo válidas. Los manifiestos registran los plugins; no se afirma resolución automática de dependencias ni instalación efectiva hasta DI-13. Desarrollo entrega metadatos por archivo y hallazgos; Docs Standard documenta en una acción separada.
+Las tres dependen de la **disponibilidad** de Knowledge Reader y de los recursos comunes de Development Guide ([contrato de correspondencias](plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md), [validador](plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py)). Instalar/distribuir los recursos conjuntamente cuando se necesite esa suite. No es una secuencia obligatoria: las entradas documentales ya recuperadas y las especificaciones directas siguen siendo válidas. Los manifiestos registran los plugins; no se afirma resolución automática de dependencias. La disponibilidad de las 11 Skills se comprobó en una sesión de ChatGPT el 22-12-2026; esto no acredita por sí solo la ejecución integral ni la equivalencia exacta de versiones. Desarrollo entrega metadatos por archivo y hallazgos; Docs Standard documenta en una acción separada.
 
 ## Propósito
 
-Las Skills deben permitir a un agente nuevo comprender **qué decisión arquitectónica existe, por qué existe, qué beneficio busca, qué costo introduce, dónde está la autoridad y cómo actuar frente a un caso no previsto**. No deben convertirse en un conjunto de órdenes descontextualizadas ni en un reemplazo de la evidencia.
+Las Skills permiten a los agentes desarrollar, recuperar y organizar conocimiento, comprender y modelar problemas y realizaciones, aplicar criterios y realizar y verificar soluciones dentro de responsabilidades delimitadas. Deben facilitar la comprensión de qué decisiones existen, por qué existen, qué beneficios buscan, qué costos introducen, dónde está la autoridad y cómo actuar ante casos no previstos. No son órdenes descontextualizadas ni reemplazos de la evidencia.
 
-La responsabilidad de **definir o cambiar** la arquitectura sigue en sus responsables humanos/organizacionales; una Skill ayuda a comprenderla, aplicarla, detectar tensiones y proponer revisiones, sin declarar decisiones nuevas como aprobadas.
+La autoridad sobre hechos, significado y decisiones permanece en sus fuentes y responsables humanos u organizacionales. Los agentes pueden investigar, proponer, realizar y revisar dentro de su ámbito autorizado, sin declarar decisiones nuevas como aprobadas ni atribuirse verificaciones no ejecutadas.
+
+## Evolución en exploración
+
+El [issue #17](https://github.com/vslices/agent-skills/issues/17) registra la exploración de Skills de responsabilidad individual, Skills derivadoras que orienten la selección y composición de capacidades, y definiciones de agentes a partir de roles y responsabilidades. Los pipelines se estudian como recorridos orientativos según escenarios reales, no como secuencias obligatorias. Esta dirección está en exploración; no implica que las Skills derivadoras, los roles o los agentes estén ya definidos o implementados.
+
+## Modelado especializado y recuperación de conocimiento
+
+| Skill | Responsabilidad |
+| --- | --- |
+| [Work Semantics Modeling](plugins/vslices-work-semantics-modeling/skills/vslices-work-semantics-modeling/SKILL.md) | Comprender trabajo organizacional: actores, perfiles, cadenas, procesos, flujos y relaciones de participación. |
+| [System Realizations Modeling](plugins/vslices-system-realizations-modeling/skills/vslices-system-realizations-modeling/SKILL.md) | Modelar realizaciones de software: Spaces, Features, Capabilities y organización semántica, secuencial y arquitectónica. |
+| [Knowledge Reader](plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/SKILL.md) | Recuperar y navegar conocimiento documental, grillas y procedencia sin modificarlo. |
+
+Las capacidades de modelado son complementarias e independientes; pueden consumir evidencia de otras Skills sin exigir su ejecución previa.
 
 ## Conocimiento incremental y continuidad documental
 
@@ -65,16 +81,18 @@ Los contratos específicos de un repositorio conservan sus responsabilidades con
 
 Las mejoras de las Skills y su justificación se registran en [notas/](notas/README.md). Cada nota describe ubicación, motivo, mecanismo de resolución y riesgos reducidos y aumentados; no debe confundir una propuesta con una validación ejecutada.
 
-## Skill de continuidad documental (primera realización)
+## Antecedente histórico: primera realización de continuidad documental
 
 - [`vslices-docs-standard`](plugins/vslices-docs-standard/skills/vslices-docs-standard/SKILL.md) conserva conocimiento y carencias desde una continuidad seleccionada explícitamente. La v1 soporta `domain-context`, incorpora la definición del recorrido y de Capability Nexus, y utiliza solo las preguntas base de ocho Documents recomendados.
 - Las recomendaciones de Documents/Nexus son opcionales. Los tags agrupan temas; las relaciones directas expresan vínculos justificados entre artefactos para facilitar futuras revisiones de impacto. Su convención Markdown es provisional, no un nuevo contrato normativo de Tooling.
-- Es una capacidad independiente de Semantic Pressure. La generación autónoma de nuevos Continuity Paths se ha diferido al [issue #4](https://github.com/vslices/agent-skills/issues/4). La evaluación con agentes reales continúa pendiente.
+- Es una capacidad independiente de Semantic Pressure. La generación autónoma de nuevos Continuity Paths se ha diferido al [issue #4](https://github.com/vslices/agent-skills/issues/4). La evaluación con agentes reales figuraba pendiente en esta primera realización; no extrapolar ese estado histórico al catálogo actual.
 
 ## Estado
 
-**30-10-2026:** primeros borradores de ambas Skills publicados con referencias y casos de evaluación. **No instaladas ni evaluadas todavía con agentes reales**. Spaces, Work y Grounding pertenecen conceptualmente a VSlices Framework; Language Specification articula su expresión en el lenguaje sin asumir ownership. No adoptar como norma definitiva los nombres de las dimensiones sin contrastarlos con el vocabulario canónico.
+**22-12-2026:** el marketplace contiene 10 plugins y 11 Skills (LanguageExt Development se distribuye dentro de Development Guide). Las 11 fueron descubiertas en el catálogo de Skills de una sesión de ChatGPT y se consultaron sus instrucciones principales. Esto acredita disponibilidad en esa sesión, no validación integral, paridad exacta con main ni disponibilidad en todos los entornos. Los pipelines, roles y agentes permanecen en exploración (#17).
+
+**Antecedente — 30-10-2026:** primeros borradores de ambas Skills publicados con referencias y casos de evaluación. **No instaladas ni evaluadas todavía con agentes reales**. Spaces, Work y Grounding pertenecen conceptualmente a VSlices Framework; Language Specification articula su expresión en el lenguaje sin asumir ownership. No adoptar como norma definitiva los nombres de las dimensiones sin contrastarlos con el vocabulario canónico.
 
 ## VSlices Marketplace
 
-Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las skills distribuidas viven en `plugins/<plugin>/skills/<skill>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. Las nuevas guías están registradas como preview en la rama del PR #14; la instalación efectiva y la distribución integral se verifican en DI-13. Las referencias antiguas en repositorios consumidores se reconciliarán entonces.
+Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las skills distribuidas viven en `plugins/<plugin>/skills/<skill>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. El catálogo se encuentra en main. Las guías y capacidades especializadas conservan su carácter preview donde se indica. Consultar los registros DI-09–14 para la trayectoria de integración y sus evidencias; la comprobación de disponibilidad del 22-12-2026 no sustituye esas verificaciones.
