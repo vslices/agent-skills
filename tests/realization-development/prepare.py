@@ -55,16 +55,18 @@ def main(output, revision_output=None):
         locator='model.json'
         registry=docs/'registry.json'
         target(registry,'create','assessment')
+        exports={}
         for ident,kind,_ in specs[:3]:
             export=run(srm/'grids.py',source,ident,'--locator',locator)
+            exports[kind]=export
             for entry in export['structured']['entries']:
                 assert _digest(entry['value'])==_digest(resolve_json(export['sources'][entry['sourceIndex']],model))
             register(registry,'register',kind,'document','assessment','behavior')
             doc=document_grid(start_document(registry,kind,'Assessment fixture'),None,export,snapshots=[(locator,model)])
             save(docs/(kind+'.json'),doc)
         source.unlink()
-        def read(*args):
-            result=run(kr/'reader.py','--registry',registry,'--root',docs,'--mode','native','--complete',*args)
+        def read(*args, mode='native'):
+            result=run(kr/'reader.py','--registry',registry,'--root',docs,'--mode',mode,'--complete',*args)
             assert result['diagnostics']==[],result
             return result
         collected={}
@@ -74,7 +76,17 @@ def main(output, revision_output=None):
             assert len(found)==1
             result=read('get-grid',found[0]['artifactId'],found[0]['fragmentId'],'--expect-snapshot',digest)['result']
             assert result['status']=='found' and result['grid']['state']=='Defined'
+            assert result['fragment']['structured']==exports[kind]['structured'],kind
             collected[kind]=result
+        canonical={p.name:p.read_bytes() for p in docs.glob('*.json')}
+        for mode in ('auto','cached'):
+            assert read('list-tags',mode=mode)['snapshot']==digest
+            for kind,original in collected.items():
+                found=read('find-grids','--tag',kind,'--expect-snapshot',digest,mode=mode)['result']['matches']
+                assert len(found)==1
+                assert read('get-grid',found[0]['artifactId'],found[0]['fragmentId'],'--expect-snapshot',digest,mode=mode)['result']==original
+        assert canonical=={p.name:p.read_bytes() for p in docs.glob('*.json')}
+        print('DI-14: original structured grids equal recovered grids; three modes agree; canonical bytes unchanged.')
         Path(output).write_text(json.dumps(collected,indent=2),encoding='utf-8')
         print("Documentary input recovered after removing source; snapshot:",digest)
         if revision_output is not None:
