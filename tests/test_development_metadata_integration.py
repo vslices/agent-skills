@@ -70,27 +70,7 @@ class DevelopmentMetadataIntegration(unittest.TestCase):
                     identity=entry.parent.name
                     self.assertNotIn(identity,catalog)
                     catalog[identity]=entry.parent
-                    self.assertRegex(entry.read_text(),rf'(?m)^name: {identity}
-        # Copy only the shared guide resource and exercise standard-library CLI
-        # outside the authoring checkout. This is not a real marketplace install.
-        with tempfile.TemporaryDirectory() as d:
-            root=Path(d)
-            resources=root/'separate-plugin'
-            shutil.copytree(skill(GUIDE),resources,ignore=shutil.ignore_patterns('__pycache__'))
-            report=root/'feedback.json'
-            report.write_text(json.dumps({'schemaVersion':'1.0.0','findings':[]}))
-            proc=subprocess.run([sys.executable,str(resources/'scripts/realization_metadata.py'),
-                                 '--code-root',str(root),'--feedback',str(report)],
-                                cwd=root,capture_output=True,text=True)
-            self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
-            output=json.loads(proc.stdout)
-            self.assertEqual(output['status'],'unchanged-observed')
-            self.assertIsNone(output['snapshot'])
-            self.assertEqual(output['semanticVerification'],'not-performed')
-
-if __name__=='__main__':
-    unittest.main()
-)
+                    self.assertIn('name: '+identity, entry.read_text().split('---',2)[1].splitlines())
                     self.assertTrue((entry.parent/'agents/openai.yaml').is_file())
                     for doc in entry.parent.rglob('*.md'):
                         for link in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
