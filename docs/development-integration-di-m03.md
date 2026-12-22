@@ -1,11 +1,11 @@
 # DI-M03 — Validación determinista de correspondencias de realización
 
-Fecha: 2026-12-21. Contrato: DI-M01; reportes de retroalimentación: DI-M02. Mecanismo común experimental en `tools/realization_metadata.py`. Se conserva una implementación y se posterga su empaquetado/distribución para DI-M04/DI-13; no se distribuyen copias por skill.
+Fecha: 2026-12-21. Contrato: DI-M01; reportes de retroalimentación: DI-M02. Mecanismo común experimental originalmente en `tools/realization_metadata.py`; DI-M04 lo traslada a [Development Guide](../plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py). Se conserva una implementación. Instalación efectiva en DI-13.
 
 ## Uso
 
 ```sh
-python tools/realization_metadata.py \
+python plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py \
   --code-root src \
   --file Product.Spaces/RequestedUnits.cs \
   --file Product.Work/AssessRequest.cs \
@@ -25,7 +25,7 @@ El mecanismo llama al CLI de Knowledge Reader con ámbito explícito, consultas 
 - Documentos: no localizado/ambiguo/no verificable, alcance limitado, revisión/digest cambiado, fragmento cambiado o intacto ante cambio del documento. Se verifica identidad de grilla y que la interpretación referida existe; una interpretación histórica no vigente se reporta, no se reemplaza. Puntero que resuelve después de un cambio no acredita que la selección sigue siendo pertinente: requiere revisión cuando cambia el fragmento o no hay digest del fragmento. No se atribuye equivalencia semántica a un puntero que resuelve.
 - Fuentes directas: digest/pasaje exacto cuando un locator local está disponible; sin digest o sin acceso, indicar alcance no verificado. No seguir URLs ni buscar en otros repositorios.
 - Resultados: `invalid` (exit 1: forma/asociación no válida), `review-required` (exit 2: cambios observados, referencias no recuperadas, alcance incompleto o selectores no verificables), `unchanged-observed` (exit 0: ninguna anomalía observada en el subconjunto examinado). Diagnósticos por archivo, correspondencia y fuente. Todos los informes dicen `semanticVerification: not-performed`. No convertir resultado de integridad en aceptación, obligación de modificar el código ni autorización de publicar. No se actualizan hashes automáticamente.
-- Reporte DI-M02 separado: el test usa el contrato de hallazgos con procedencia. La validación genérica de reportes y su consumo al integrar instrucciones queda para DI-M04/M05. No bloquear desarrollo por una referencia faltante sin evaluar su relevancia.
+- Reporte DI-M02 separado: el test usa el contrato de hallazgos con procedencia. La validación genérica se añadió en DI-M04 con --feedback; integración de ciclo en DI-M05. No bloquear desarrollo por una referencia faltante sin evaluar su relevancia.
 
 ## Pruebas
 

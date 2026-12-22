@@ -3,7 +3,7 @@ name: vslices-spaces-development
 description: >-
   Modelar, implementar y revisar definiciones semánticas de Spaces en VSlices Framework (.NET).
   Usar cuando una tarea cree o modifique valores, identidades, transformaciones, invariantes
-  o estados evolvables en un módulo Spaces, antes de implementar Features que los consuman.
+  o estados evolvables en un módulo Spaces, incluidos cambios motivados por Features que los consuman.
 ---
 
 # Desarrollo de Spaces
@@ -18,7 +18,15 @@ Los tipos funcionales de LanguageExt son parte de la base conceptual escogida po
 
 ## Consumir conocimiento documentado (DI-09)
 
-Cuando la tarea se apoya en Docs Standard, consultar [consumo de grillas](references/documented-realizations.md). Localizar la grilla con tag `space`, recuperar por identidad documental y preservar la interpretación, sus condiciones, límites y evidencia. No elegir una propuesta por parecer más completa ni asumir suficiencia por el tag. La documentación directamente disponible sigue siendo una entrada válida; no exigir Knowledge Reader ni modelado previo para toda tarea.
+Cuando la tarea se apoya en Docs Standard, consultar [consumo de grillas](references/documented-realizations.md). Localizar la grilla con tag `space`, recuperar por identidad documental y preservar la interpretación, sus condiciones, límites y evidencia. No elegir una propuesta por parecer más completa ni asumir suficiencia por el tag. Knowledge Reader (`vslices-knowledge-reader`) es una dependencia explícita de disponibilidad; usarlo para recuperar o ampliar conocimiento cuando haga falta. Consumir directamente una entrada íntegra ya recuperada o una especificación directa suficiente, sin repetir búsquedas ni exigir modelado o documentación previa. Si el lector o su ámbito no están disponibles, declarar esa limitación, no implementar otro lector ni inventar referencias.
+
+## Correspondencias de realización y retroalimentación
+
+Aplicar el contrato común **realization-metadata 1.0.0**, disponible en la skill `vslices-development-guide`: leer `references/realization-metadata.md` y usar su único `scripts/realization_metadata.py`. Localizar esos recursos y el lector mediante sus instalaciones o el checkout de agent-skills; no asumir una ruta absoluta, copiar scripts ni exigir ejecutar la guía como fase. Declarar la falta de un recurso y el alcance verificable si no está disponible.
+
+- Conservar un Space por archivo, salvo variantes semánticamente inseparables. Crear o actualizar `<archivo>.meta.json` junto a cada archivo de realización afectado. Registrar símbolos, fuentes exactas, interpretación utilizada y decisiones; usar procedencia directa cuando no exista referencia documental. Conservar identidad y referencias anteriores que sigan siendo pertinentes. No fabricar IDs.
+- Entregar `development-feedback.json` por incremento con conocimiento utilizado no localizado, vacantes, contradicciones y decisiones nuevas, o `findings: []` si no hay hallazgos. Distinguir búsqueda parcial de ausencia global. Reportar al consumidor; no escribir Docs Standard desde desarrollo.
+- En una modificación, inspeccionar acompañantes existentes y ejecutar el validador antes/después cuando sea posible. Ante cambios en código o documentos, revisar las correspondencias y sus efectos; actualizar digest y referencias solo tras esa revisión. Verificar compilación, Laws y comportamiento por separado. No bloquear universalmente el desarrollo por falta de documentación ni tomar integridad como corrección semántica.
 
 ## Procedimiento mínimo
 
@@ -29,7 +37,7 @@ Cuando la tarea se apoya en Docs Standard, consultar [consumo de grillas](refere
 
 5. **Realizar lo mínimo.** Aplicar [validación y composición de `Fin`](references/fin-validation.md): acumular errores de invariantes independientes con composición aplicativa, encadenar reglas dependientes monádicamente y conservar la atribución a cada propiedad. Preferir pattern matching, composición funcional y C# moderno sin encadenamientos de `Match` innecesarios; verificar los métodos efectivos de LanguageExt v5 antes de presentar código como compilable. Un Space por archivo es la convención predeterminada; agrupar exclusivamente variantes que formen una unidad semántica inseparable. Las funciones puras pueden constituir características del Space (por ejemplo, elegibilidad expresada como `Func<Facts, Error>`), sin convertirlas en operaciones con efectos ni casos de uso de Work. Consultar [organización y funciones semánticas](references/space-organization.md). Cuando el caso necesite normalización, conservar su autoridad en el mismo Space y exponer `NormalizedValue` como proyección computada de solo lectura, no como nuevo Space ni estado independiente. No imponer esta propiedad a todo Space ni inventar una política de normalización o un trait universal; consultar [proyecciones y referencias externas](references/semantic-projections.md). Escribir la transformación pura con la evidencia explícita disponible. No introducir `IO`, consultas, servicios o adaptadores en `Transform` para obtener hechos faltantes. No confundir `UnsafeAccessor` (mecanismo de .NET para acceder a un constructor privado) con una garantía semántica.
 6. **Probar y revisar.** Compilar. Ejecutar `SpaceModelingLaws.InspectDefinitions(assembly, definitionsNamespace)` o `Inspect(type)` en pruebas del consumidor y revisar los diagnósticos SM001–SM008. Derivar casos positivos y negativos de cada invariante y permiso funcional (incluidas ramas de uniones discriminadas): probar que se acepten las transiciones admitidas, no solo que se rechacen las inválidas. Verificar que ninguna operación pública adicional pueda materializar un estado eludiendo invariantes. Agregar pruebas de comportamiento para aceptación/rechazo, igualdad, preservación de invariantes y transiciones admitidas/rechazadas; si hay `Evolvable`, seguir también la [matriz de pruebas](references/evolvable.md#matriz-mínima-de-pruebas). La fachada `SpaceModelingLaws` ejecuta verificaciones **estructurales** (incluido el contrato nominal `DiscreteSpace<SELF>`); `DiscreteSpaceSemanticLaws.Verify` requiere testigos concretos para comprobar propiedades de igualdad, sin demostrar exhaustivamente la corrección semántica del dominio. Declarar explícitamente lo no ejecutado o no demostrado.
-7. **Emitir informe de modelado obligatorio.** Al finalizar, presentar las incoherencias verificadas, vacíos de especificación, decisiones predeterminadas y riesgos de validación, con la evidencia y la consecuencia de cada uno. Usar [criterios y formato del informe](references/modeling-report.md); si no hay hallazgos, indicarlo explícitamente, sin inventarlos.
+7. **Emitir informe de modelado y correspondencias.** Entregar también acompañantes por archivo, reporte JSON de retroalimentación y resultados/límites del validador común. Al finalizar, presentar las incoherencias verificadas, vacíos de especificación, decisiones predeterminadas y riesgos de validación, con la evidencia y la consecuencia de cada uno. Usar [criterios y formato del informe](references/modeling-report.md); si no hay hallazgos, indicarlo explícitamente, sin inventarlos.
 
 ## Identificadores, primitivas y responsabilidad del cambio
 
@@ -97,7 +105,7 @@ La precedencia se deriva del significado, no de palabras como «puede»:
 
 ## Resultado esperado
 
-Entregar las definiciones implementadas con su construcción/transformación y, si corresponde, evolución; pruebas aplicables; un resumen de **significado, invariantes, decisiones, evidencia ejecutada y límites**; y **siempre un informe de modelado** según [modeling-report.md](references/modeling-report.md). Separar errores o incoherencias demostradas de información no especificada y convenciones provisionales. No bloquear el desarrollo ni inventar reglas porque falte información, salvo que esa ausencia impida establecer una garantía indispensable.
+Entregar las definiciones implementadas con su construcción/transformación y, si corresponde, evolución; pruebas aplicables; un resumen de **significado, invariantes, decisiones, evidencia ejecutada y límites**; acompañantes y reporte JSON de retroalimentación, y **siempre un informe de modelado** según [modeling-report.md](references/modeling-report.md). Separar errores o incoherencias demostradas de información no especificada y convenciones provisionales. No bloquear el desarrollo ni inventar reglas porque falte información, salvo que esa ausencia impida establecer una garantía indispensable.
 
 ## Namespaces de las definiciones del propio Framework
 

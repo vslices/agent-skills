@@ -10,7 +10,18 @@ Espacio para desarrollar y evaluar capacidades reutilizables de agentes que trab
 | [VSlices Development Guide](plugins/vslices-development-guide/skills/vslices-development-guide/SKILL.md) | Spaces, Work, Grounding, Hosting, organización interna y pruebas por responsabilidad. |
 | [Capability Architecture](vslices-capability-architecture/SKILL.md) | Antecedente transitorio; retirar solo tras comprobar la absorción de sus responsabilidades en DI-12. |
 
-Son dimensiones complementarias, invocables por separado. Consultar [reconciliación DI-01–03](docs/development-integration-di-01-03.md). La integración semántica de las skills de desarrollo y su instalación efectiva permanecen por verificar en DI-09–14.
+Son dimensiones complementarias, invocables por separado. Consultar [reconciliación DI-01–03](docs/development-integration-di-01-03.md). La integración semántica de las skills de desarrollo y su instalación efectiva se verifican por incrementos DI-09–14.
+
+
+## Skills especializadas de desarrollo (preview)
+
+| Skill | Responsabilidad |
+| --- | --- |
+| [Spaces Development](plugins/vslices-spaces-development/skills/vslices-spaces-development/SKILL.md) | Realizar definiciones semánticas e invariantes de Spaces. |
+| [Feature Development](plugins/vslices-feature-development/skills/vslices-feature-development/SKILL.md) | Realizar operaciones de Work, Request/Response y Algebra mínimo. |
+| [Capability Development](plugins/vslices-capability-development/skills/vslices-capability-development/SKILL.md) | Realizar contratos ejecutables y proveedores, verificar garantías de implementación. |
+
+Las tres dependen de la **disponibilidad** de Knowledge Reader y de los recursos comunes de Development Guide ([contrato de correspondencias](plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md), [validador](plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py)). Instalar/distribuir los recursos conjuntamente cuando se necesite esa suite. No es una secuencia obligatoria: las entradas documentales ya recuperadas y las especificaciones directas siguen siendo válidas. Los manifiestos registran los plugins; no se afirma resolución automática de dependencias ni instalación efectiva hasta DI-13. Desarrollo entrega metadatos por archivo y hallazgos; Docs Standard documenta en una acción separada.
 
 ## Propósito
 

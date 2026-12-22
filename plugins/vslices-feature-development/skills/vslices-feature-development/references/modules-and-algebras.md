@@ -24,6 +24,6 @@ Cada Feature declara un `public interface Algebra` o `public interface Alg` anid
 
 Una Feature obtiene un `Eff<ALG,Response>`; Grounding proporciona una realización del Algebra. Para composición entre módulos puede emplearse `AlgebraMix<A,B>`, proyectando la capacidad del hijo mediante `Child.Get(request).RunIO(mix.A)`. Una mezcla no concede garantías de rollback o compensación. Consultar firmas actuales antes de implementar.
 
-Los átomos de punto, los contratos `HasPoint*`, `ClockIO`, `DelayIO` y `AlgebraMix` pertenecen al namespace `VSlices.Work.Algebra`. Cada `HasPoint*` se declara en el mismo archivo que su átomo `Point*`; los contratos temporales están en `Algebra/Temporal.cs`. Importar ese namespace en consumidores; no usar el antiguo `VSlices.Work` para estos tipos.
+Los átomos de punto, los contratos `HasPoint*`, `Clock`, `Delay` y `AlgebraMix` pertenecen al namespace `VSlices.Work.Algebra`. Cada `HasPoint*` se declara en el mismo archivo que su átomo `Point*`; los contratos temporales observados están en `Algebra/Clock.cs` y `Algebra/Delay.cs` (comprobar versión instalada). Importar ese namespace en consumidores; no usar el antiguo `VSlices.Work` para estos tipos.
 
 El nombre `Capacities` está sujeto a examen semántico. No renombrar tipos, namespaces o carpetas como parte automática de esta Skill.

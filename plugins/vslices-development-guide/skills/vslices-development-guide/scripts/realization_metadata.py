@@ -1,4 +1,4 @@
-"""Validate per-file realization metadata; query documents only through Knowledge Reader.
+"""Validate realization metadata and feedback; query documents only through Knowledge Reader.
 
 Neither an unchanged digest nor a textual C# declaration proves semantics,
 compilation, or correctness. The caller supplies the realization file scope.
@@ -116,6 +116,88 @@ def validate_metadata(obj):
             raise ValueError('unsourced-correspondence-requires-decision')
         for ref in counterpart['sources']:
             validate_source(ref)
+    return obj
+
+
+def relative_locator(value, allow_current=False):
+    # Reject absolute and drive-relative paths, parent traversal and URI
+    # locators for fields that describe an explicitly local code/scope path.
+    if not string(value) or "\\" in value or ":" in value or value.startswith("/"):
+        raise ValueError('relative-locator-required')
+    if ".." in Path(value).parts or (not Path(value).parts and not (allow_current and value==".")):
+        raise ValueError('relative-locator-required')
+
+
+def validate_search(search):
+    shape(search, ('status',), ('scope','query','method','snapshot','completeDeclared',
+                               'diagnostics','total','filters','reason'))
+    status = search['status']
+    if status not in ('not-searched','not-located','located','incomplete','unavailable'):
+        raise ValueError('invalid-search-status')
+    for k in ('scope','query','method','reason'):
+        if k in search and not string(search[k]):
+            raise ValueError('invalid-search-field: '+k)
+    if 'scope' in search:
+        relative_locator(search['scope'],allow_current=True)
+    if 'snapshot' in search and not sha256(search['snapshot']):
+        raise ValueError('invalid-search-snapshot')
+    if 'completeDeclared' in search and type(search['completeDeclared']) is not bool:
+        raise ValueError('invalid-search-completeness')
+    if 'diagnostics' in search and not isinstance(search['diagnostics'], list):
+        raise ValueError('invalid-search-diagnostics')
+    if 'total' in search and (type(search['total']) is not int or search['total']<0):
+        raise ValueError('invalid-search-total')
+    if 'filters' in search and not isinstance(search['filters'],dict):
+        raise ValueError('invalid-search-filters')
+    if status in ('located','not-located'):
+        if not {'scope','query','method','snapshot','completeDeclared','diagnostics'} <= set(search):
+            raise ValueError('search-observation-required')
+        if search['diagnostics']:
+            raise ValueError('search-diagnostics-require-incomplete-status')
+        if status=='not-located' and search.get('total')!=0 and not string(search.get('reason')):
+            raise ValueError('discarded-candidates-require-reason')
+        if status=='located' and search.get('total')==0:
+            raise ValueError('located-requires-candidate')
+    # These are observations reported by development. Do not infer semantic
+    # exhaustiveness from a lexical query, nor replay against a later snapshot.
+
+
+def validate_feedback(obj):
+    shape(obj, ('schemaVersion','findings'))
+    if obj['schemaVersion']!='1.0.0' or not isinstance(obj['findings'],list):
+        raise ValueError('invalid-feedback-header')
+    seen=set()
+    for f in obj['findings']:
+        shape(f, ('id','kind','target','claim','sources','interpretation','disposition'),
+              ('search','decision'))
+        strings(f, ('id','claim','interpretation'))
+        if f['id'] in seen:
+            raise ValueError('duplicate-finding-id')
+        seen.add(f['id'])
+        if f['kind'] not in ('knowledge-not-located','vacancy','inconsistency','realization-decision'):
+            raise ValueError('invalid-finding-kind')
+        if f['disposition'] not in ('document','investigate','review'):
+            raise ValueError('invalid-finding-disposition')
+        shape(f['target'], ('path','symbol'), ('member',))
+        strings(f['target'], f['target'])
+        relative_locator(f['target']['path'])
+        if not isinstance(f['sources'],list):
+            raise ValueError('sources-list-required')
+        for ref in f['sources']:
+            validate_source(ref)
+        if 'decision' in f:
+            strings(f, ('decision',))
+        if 'search' in f:
+            validate_search(f['search'])
+        if f['disposition']=='document' and (not f['sources'] or f['kind'] in ('vacancy','inconsistency')):
+            raise ValueError('document-disposition-requires-supported-knowledge')
+        if f['kind']=='knowledge-not-located':
+            if not f['sources']:
+                raise ValueError('knowledge-not-located-requires-source')
+            if f.get('search',{}).get('status') not in ('not-located','incomplete','unavailable','not-searched'):
+                raise ValueError('knowledge-not-located-requires-search-status')
+        if f['kind']=='realization-decision' and not f['sources'] and not string(f.get('decision')):
+            raise ValueError('unsourced-decision-requires-explicit-choice')
     return obj
 
 
@@ -250,6 +332,9 @@ def observe_direct(ref, root, items):
 
 
 def observe_document(ref, reader, items):
+    if reader is None:
+        issue(items, 'document-unverified', 'Knowledge Reader or explicit documentary scope unavailable.')
+        return
     try:
         observed = reader.get('get-grid' if 'grid' in ref else 'get-fragment', ref['artifactId'], ref['fragmentId'])
         result = observed['result']
@@ -357,31 +442,61 @@ def all_diagnostics(file):
             yield from source['diagnostics']
 
 
-def validate(root, files, reader, direct_root=None):
+def validate_feedback_file(path, reader, direct_root):
+    result={'path':str(path), 'diagnostics':[], 'findings':[]}
+    try:
+        report=validate_feedback(read_json(path))
+        for f in report['findings']:
+            entry={'id':f['id'],'kind':f['kind'],'disposition':f['disposition'],'sources':[]}
+            result['findings'].append(entry)
+            for ix,ref in enumerate(f['sources']):
+                observation={'index':ix,'kind':ref['kind'],'diagnostics':[]}
+                entry['sources'].append(observation)
+                if ref['kind']=='document':
+                    observe_document(ref,reader,observation['diagnostics'])
+                else:
+                    observe_direct(ref,direct_root,observation['diagnostics'])
+    except (ValueError,OSError,TypeError) as e:
+        issue(result['diagnostics'],'invalid-feedback',str(e),'invalid')
+    return result
+
+
+def validate(root, files, reader, direct_root=None, feedback=()):
     root = Path(root).resolve()
     direct_root = Path(direct_root).resolve() if direct_root is not None else None
     results = [validate_file(root, p, reader, direct_root) for p in files]
+    reports = [validate_feedback_file(p, reader, direct_root) for p in feedback]
     severity = {d['severity'] for file in results for d in all_diagnostics(file)}
+    severity.update(d['severity'] for report in reports for d in report['diagnostics'])
+    severity.update(d['severity'] for report in reports for f in report['findings']
+                    for source in f['sources'] for d in source['diagnostics'])
     status = 'invalid' if 'invalid' in severity else 'review-required' if 'review' in severity else 'unchanged-observed'
-    return {'schemaVersion': '1.0.0', 'status': status, 'snapshot': reader.snapshot,
-            'completeDeclared': reader.complete, 'readerDiagnostics': reader.diagnostics,
-            'semanticVerification': 'not-performed', 'files': results}
+    return {'schemaVersion': '1.0.0', 'status': status, 'snapshot': reader.snapshot if reader else None,
+            'completeDeclared': reader.complete if reader else None,
+            'readerDiagnostics': reader.diagnostics if reader else None,
+            'semanticVerification': 'not-performed', 'files': results,'feedback':reports}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--code-root', required=True, type=Path)
-    parser.add_argument('--file', action='append', required=True,
+    parser.add_argument('--file', action='append', default=[],
                         help='Explicit relative realization source or companion; repeat for each file.')
-    parser.add_argument('--reader', required=True, type=Path, help='Actual Knowledge Reader reader.py.')
-    parser.add_argument('--registry', required=True, type=Path)
-    parser.add_argument('--root', required=True, type=Path, help='Documentary scope, not code root.')
+    parser.add_argument('--feedback', action='append', default=[], type=Path, help='Explicit feedback report, repeat if needed.')
+    parser.add_argument('--reader', type=Path, help='Actual Knowledge Reader reader.py; supply with registry and root.')
+    parser.add_argument('--registry', type=Path)
+    parser.add_argument('--root', type=Path, help='Documentary scope, not code root.')
     parser.add_argument('--direct-root', type=Path, help='Explicit local root for direct source locators.')
     parser.add_argument('--complete', action='store_true')
     parser.add_argument('--mode', choices=('native','auto','cached'), default='native')
     args = parser.parse_args(argv)
-    reader = Reader(args.reader, args.registry, args.root, args.mode, args.complete)
-    report = validate(args.code_root, args.file, reader, args.direct_root)
+    if not args.file and not args.feedback:
+        parser.error('Specify at least one --file or --feedback.')
+    supplied = [args.reader, args.registry, args.root]
+    if any(supplied) and not all(supplied):
+        parser.error('--reader, --registry and --root must be supplied together.')
+    reader = Reader(args.reader, args.registry, args.root, args.mode, args.complete) if all(supplied) else None
+    report = validate(args.code_root, args.file, reader, args.direct_root,args.feedback)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2))
     return {'unchanged-observed': 0, 'invalid': 1, 'review-required': 2}[report['status']]
 

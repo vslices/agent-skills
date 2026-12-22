@@ -3,10 +3,11 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'plugins/vslices-development-guide/skills/vslices-development-guide/scripts'))
 import realization_metadata as m
 
 
@@ -95,6 +96,95 @@ class Contract(unittest.TestCase):
             self.assertEqual(result['diagnostics'][0]['severity'],'invalid')
             (root/'B.cs').symlink_to(path)
             self.assertEqual(m.validate_file(root,'B.cs',None)['diagnostics'][0]['severity'],'invalid')
+
+    def test_feedback_contract(self):
+        ref={'kind':'direct','locator':'notes.md','text':'evidence'}
+        f={'id':'f','kind':'knowledge-not-located','target':{'path':'A.cs','symbol':'N.T'},
+           'claim':'Known direct evidence','sources':[ref],
+           'interpretation':'Meaning','disposition':'document',
+           'search':{'status':'not-searched'}}
+        report={'schemaVersion':'1.0.0','findings':[f]}
+        self.assertIs(m.validate_feedback(report),report)
+        self.assertIsNotNone(m.validate_feedback({'schemaVersion':'1.0.0','findings':[]}))
+        for mutate in (
+            lambda r: r['findings'].append(deepcopy(r['findings'][0])),
+            lambda r: r['findings'][0].update(sources=[]),
+            lambda r: r['findings'][0].update(kind='vacancy'),
+            lambda r: r['findings'][0].update(search={'status':'not-located'}),
+            lambda r: r['findings'][0]['target'].update(path='../outside.cs'),
+            lambda r: r['findings'][0]['target'].update(path='C:/outside.cs'),
+        ):
+            with self.subTest(mutate=mutate):
+                value=deepcopy(report);mutate(value)
+                with self.assertRaises(ValueError):
+                    m.validate_feedback(value)
+        f['search']={'status':'not-located','scope':'docs','query':'evidence',
+                     'method':'lexical-v1','snapshot':'a'*64,'completeDeclared':False,
+                     'diagnostics':[],'total':0}
+        m.validate_feedback(report)
+        f['search']['total']=1
+        with self.assertRaises(ValueError):
+            m.validate_feedback(report)
+        f['search']['reason']='Examined returned candidate; different meaning.'
+        m.validate_feedback(report)
+        f['search']['diagnostics']=['scope-error']
+        with self.assertRaises(ValueError):
+            m.validate_feedback(report)
+        f['search']['status']='incomplete'
+        m.validate_feedback(report)
+        f.update(kind='vacancy',sources=[],disposition='investigate')
+        m.validate_feedback(report)
+        f.update(kind='realization-decision',decision='Local implementation choice',disposition='review')
+        m.validate_feedback(report)
+        del f['decision']
+        with self.assertRaises(ValueError):
+            m.validate_feedback(report)
+
+    def test_direct_only_and_feedback_cli_without_reader(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            code=root/'A.cs'
+            code.write_text('namespace N; class T {}')
+            source=root/'notes.md'
+            source.write_text('Direct evidence')
+            import hashlib
+            ref={'kind':'direct','locator':source.name,'text':'Direct evidence',
+                 'digest':hashlib.sha256(source.read_bytes()).hexdigest()}
+            self.obj['codeSha256']=hashlib.sha256(code.read_bytes()).hexdigest()
+            self.obj['correspondences'][0]['sources']=[ref]
+            meta=root/'A.cs.meta.json'
+            meta.write_text(json.dumps(self.obj))
+            feedback=root/'development-feedback.json'
+            report={'schemaVersion':'1.0.0','findings':[{'id':'f','kind':'knowledge-not-located',
+                    'target':{'path':'A.cs','symbol':'N.T'},'claim':'Direct evidence',
+                    'sources':[ref],'interpretation':'Meaning','disposition':'document',
+                    'search':{'status':'not-searched'}}]}
+            feedback.write_text(json.dumps(report))
+            command=[sys.executable,m.__file__,'--code-root',str(root),'--direct-root',str(root),
+                     '--file','A.cs','--feedback',str(feedback)]
+            def run():
+                before={p.name:p.read_bytes() for p in root.iterdir()}
+                proc=subprocess.run(command,capture_output=True,text=True)
+                self.assertEqual(before,{p.name:p.read_bytes() for p in root.iterdir()})
+                return proc.returncode,json.loads(proc.stdout)
+            rc,data=run()
+            self.assertEqual(rc,0,data)
+            self.assertIsNone(data['snapshot'])
+            self.assertEqual(data['feedback'][0]['findings'][0]['id'],'f')
+            # A supplied documentary observation with no accessible KR scope
+            # is review-required, not a fabricated not-found or invalid metadata.
+            self.obj['correspondences'][0]['sources']=[{'kind':'document','artifactId':'a','fragmentId':'f',
+                                                        'revision':1,'digest':'b'*64}]
+            meta.write_text(json.dumps(self.obj))
+            rc,data=run()
+            self.assertEqual(rc,2,data)
+            self.assertEqual(data['files'][0]['correspondences'][0]['sources'][0]['diagnostics'][0]['code'],
+                             'document-unverified')
+            report['findings'][0]['sources']=[]
+            feedback.write_text(json.dumps(report))
+            rc,data=run()
+            self.assertEqual(rc,1,data)
+            self.assertEqual(data['feedback'][0]['diagnostics'][0]['code'],'invalid-feedback')
 
 if __name__=='__main__':
     unittest.main()

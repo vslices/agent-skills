@@ -30,6 +30,10 @@ Estas son responsabilidades compatibles, no aliases de Domain/Application/Infras
 - Si se considera compartir Spaces, comprobar identidad semántica, admisibilidad y ownership explícito; distinguir referencia a un concepto externo de propiedad del concepto, representación coherente de preferencias de cultura/formato. No extraer Shared.Spaces por igualdad de nombres.
 - La separación física y el despliegue son decisiones distintas. En Serviu, consultar [organización y casos de consumidor](references/organization.md) antes de mover archivos o nombres.
 
+## Recursos comunes de continuidad de desarrollo
+
+Spaces, Feature y Capability Development comparten el [contrato de correspondencias y retroalimentación](references/realization-metadata.md) y el validador `scripts/realization_metadata.py`. Proveer estos recursos a las tres skills desde esta ubicación única; no es necesario activar la guía como fase. Knowledge Reader es dependencia explícita de disponibilidad para desarrollo; invocarlo cuando falte recuperación, no cuando ya se dispone de una entrada documental completa o una especificación directa suficiente. Docs Standard documenta hallazgos en una acción separada. No evaluar corrección semántica por hash ni crear un lector paralelo.
+
 ## Verificación según responsabilidad
 
 - Spaces: leyes estructurales aplicables y testigos positivos/negativos de construcción, igualdad, admisibilidad y evolución.
@@ -38,6 +42,6 @@ Estas son responsabilidades compatibles, no aliases de Domain/Application/Infras
 - Hosting: ensamblaje, configuración, DI, permisos, disponibilidad, ciclo de vida y rutas/activación cuando correspondan. Views: interacción, navegación, representación y feedback.
 - Para compatibilidad interparticipantes, contratos versionados y E2E de solución, acudir a Architecture Guide. Local verde no demuestra integración.
 
-Consultar [realización y fuentes](references/framework-realization.md) al elegir mecanismos; comprobar las APIs efectivamente instaladas. Para implementar, usar vslices-spaces-development o vslices-feature-development en su ámbito; la especialización de Capability Development aún se construirá en DI-11. No fingir que esa skill existe ni duplicar aquí sus futuras reglas. Si la documentación disponible es suficiente para la tarea, usarla directamente; no exigir una cadena de modelado, documentación y lectura. Si una realización revela una contradicción del significado, comunicarla y conservar la autoridad para revisarla antes de modificarlo.
+Consultar [realización y fuentes](references/framework-realization.md) al elegir mecanismos; comprobar las APIs efectivamente instaladas. Para implementar, usar vslices-spaces-development, vslices-feature-development o vslices-capability-development en su ámbito. No duplicar aquí sus contratos de realización. Si la documentación disponible es suficiente para la tarea, usarla directamente; no exigir una cadena de modelado, documentación y lectura. Si una realización revela una contradicción del significado, comunicarla y conservar la autoridad para revisarla antes de modificarlo.
 
 Registrar lo realizado, revisiones, pruebas ejecutadas y límites; explicar beneficio, costo y evidencia de decisiones materiales.

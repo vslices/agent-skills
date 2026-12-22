@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-feature-development",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "description": "Implementar Features, capacidades requeridas y composición de efectos en .NET.",
   "author": {
     "name": "VSlices"

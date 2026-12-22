@@ -231,14 +231,16 @@ class MetadataContinuity(unittest.TestCase):
             self.assertEqual(p['matches'][0]['fragment']['text'], passage)
 
             # DI-M03 real validator: all four original records resolve.
-            tool = ROOT/'tools/realization_metadata.py'
-            def validate(*paths, mode='native', complete=True):
+            tool = ROOT/'plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py'
+            def validate(*paths, mode='native', complete=True, with_feedback=False):
                 files = [part for path in paths for part in ('--file', str(path))]
                 flags = ['--code-root', str(code_root), '--reader', str(KR/'reader.py'),
                          '--registry', str(registry), '--root', str(docs), '--mode', mode,
                          '--direct-root', str(ROOT)]
                 if complete:
                     flags.append('--complete')
+                if with_feedback:
+                    flags += ['--feedback',str(base/'development-feedback.json')]
                 before_bytes = {p.name:p.read_bytes() for p in code_root.iterdir() if p.is_file()}
                 proc = subprocess.run([sys.executable, str(tool), *flags, *files],
                                       capture_output=True, text=True)
@@ -264,7 +266,10 @@ class MetadataContinuity(unittest.TestCase):
                 clean = validate(*(p.name for p,_ in pairs[:3]), mode=mode)
                 self.assertEqual(clean['status'], 'unchanged-observed', clean)
                 self.assertEqual(codes(clean), {'symbol-textual-match'})
-                final = validate(code.name, mode=mode)
+                final = validate(code.name, mode=mode, with_feedback=True)
+                self.assertEqual(final['feedback'][0]['findings'][0]['id'],'invalid-entry')
+                self.assertEqual(final['feedback'][0]['diagnostics'],[])
+                self.assertEqual(final['feedback'][0]['findings'][0]['sources'][0]['diagnostics'],[])
                 self.assertEqual(codes(final), {'symbol-textual-match','member-not-verifiable'}, final)
             self.assertIn('document-scope-limited', codes(validate(pairs[0][0].name, complete=False)))
 
