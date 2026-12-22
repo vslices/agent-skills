@@ -166,7 +166,7 @@ def exercise(root, base, docs, registry, source, model, metadata, initial, outpu
         changed=inspect(code,'native')
         for kind,name in paths.items():
             if kind=='capability':
-                assert not codes(changed,name),changed
+                assert codes(changed,name)=={'symbol-textual-match'},changed
                 continue
             assert {'document-changed','fragment-changed'} <= codes(changed,name),changed
             assert 'code-changed' not in codes(changed,name),changed
