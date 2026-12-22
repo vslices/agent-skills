@@ -2,14 +2,27 @@
 
 Espacio para desarrollar y evaluar capacidades reutilizables de agentes que trabajan con VSlices. Este repositorio parte como **espacio de investigación y preparación**; no presupone que las Skills descritas ya estén implementadas, validadas o instaladas.
 
-## Dos Skills propuestas
+## Guías de arquitectura y desarrollo (preview)
 
-| Skill candidata | Responsabilidad | Caso de uso |
-| --- | --- | --- |
-| [`vslices-solution-architecture`](vslices-solution-architecture/SKILL.md) | Enseñar y aplicar la organización **Service / Product / Composition**, con su semántica, límites, beneficios, costos y comprobación de integración. | Un agente modifica Landing, Account Service o una Composition y necesita respetar su ownership. |
-| [`vslices-capability-architecture`](vslices-capability-architecture/SKILL.md) | Enseñar y aplicar **Spaces / Work / Grounding** a las capacidades internas, comenzando por servicios, sin equipararlos automáticamente con Domain / Application / Infrastructure. | Un agente implementa una capacidad de un servicio y debe preservar sus invariantes, operaciones y realización de efectos. |
+| Skill | Responsabilidad |
+| --- | --- |
+| [VSlices Architecture Guide](plugins/vslices-architecture-guide/skills/vslices-architecture-guide/SKILL.md) | Service, Product, Composition, ownership, contratos, despliegue y verificación transversal. Sustituye Solution Architecture. |
+| [VSlices Development Guide](plugins/vslices-development-guide/skills/vslices-development-guide/SKILL.md) | Spaces, Work, Grounding, Hosting, organización interna y pruebas por responsabilidad. |
 
-Son **dimensiones complementarias**, no sinónimas ni dos niveles obligatorios de todo repositorio. Una tarea de integración puede requerir solo Solution Architecture; una funcionalidad de servicio puede requerir ambas.
+Capability Architecture fue retirada de la superficie activa; consultar [registro de retiro DI-12](docs/development-integration-di-12.md) y su snapshot histórico. Son dimensiones complementarias, invocables por separado. Consultar [reconciliación DI-01–03](docs/development-integration-di-01-03.md). La integración semántica de las skills de desarrollo y su instalación efectiva se verifican por incrementos DI-09–14.
+
+
+## Skills especializadas de desarrollo (preview)
+
+| Skill | Responsabilidad |
+| --- | --- |
+| [Spaces Development](plugins/vslices-spaces-development/skills/vslices-spaces-development/SKILL.md) | Realizar definiciones semánticas e invariantes de Spaces. |
+| [Feature Development](plugins/vslices-feature-development/skills/vslices-feature-development/SKILL.md) | Realizar operaciones de Work, Request/Response y Algebra mínimo. |
+| [Capability Development](plugins/vslices-capability-development/skills/vslices-capability-development/SKILL.md) | Realizar contratos ejecutables y proveedores, verificar garantías de implementación. |
+
+[LanguageExt Development](plugins/vslices-development-guide/skills/language-ext-development/SKILL.md) se distribuye como segunda skill del plugin Development Guide. Consultarla según necesidad para APIs y composición funcional; no sustituye los contratos de VSlices.
+
+Las tres dependen de la **disponibilidad** de Knowledge Reader y de los recursos comunes de Development Guide ([contrato de correspondencias](plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md), [validador](plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py)). Instalar/distribuir los recursos conjuntamente cuando se necesite esa suite. No es una secuencia obligatoria: las entradas documentales ya recuperadas y las especificaciones directas siguen siendo válidas. Los manifiestos registran los plugins; no se afirma resolución automática de dependencias ni instalación efectiva hasta DI-13. Desarrollo entrega metadatos por archivo y hallazgos; Docs Standard documenta en una acción separada.
 
 ## Propósito
 
@@ -64,4 +77,4 @@ Las mejoras de las Skills y su justificación se registran en [notas/](notas/REA
 
 ## VSlices Marketplace
 
-Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las cuatro skills distribuidas viven en `plugins/<nombre>/skills/<nombre>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. Las demás propuestas no forman parte del catálogo inicial.
+Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las skills distribuidas viven en `plugins/<plugin>/skills/<skill>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. Las nuevas guías están registradas como preview en la rama del PR #14; la instalación efectiva y la distribución integral se verifican en DI-13. Las referencias antiguas en repositorios consumidores se reconciliarán entonces.

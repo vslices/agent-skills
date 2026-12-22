@@ -1,0 +1,327 @@
+{
+  "source": {
+    "repository": "vslices/docs-standard",
+    "path": "manifest.yaml",
+    "blob": "f1146e1d1bffaaf5e096269b320ae82dd39f777e"
+  },
+  "families": {
+    "documents": [
+      "documents/context-document.yml",
+      "documents/structure-document.yml",
+      "documents/domain-vocabulary.yml",
+      "documents/consistency-document.yml",
+      "documents/update-document.yml",
+      "documents/behavior-document.yml",
+      "documents/decision-record.yml",
+      "documents/feedback-document.yml",
+      "documents/navigation-document.yml",
+      "documents/scope-document.yml",
+      "documents/viability-document.yml",
+      "documents/constraint-document.yml",
+      "documents/realization-document.yml",
+      "documents/drift-document.yml",
+      "documents/diagnostic-document.yml",
+      "documents/validation-document.yml",
+      "documents/explanation-document.yml",
+      "documents/hypothesis-document.yml",
+      "documents/observation-document.yml",
+      "documents/objective-document.yml",
+      "documents/strategy-document.yml",
+      "documents/comparison-document.yml",
+      "documents/rationale-document.yml",
+      "documents/assumption-document.yml",
+      "documents/criterion-document.yml",
+      "documents/procedure-document.yml",
+      "documents/principle-document.yml"
+    ],
+    "support-notes": [
+      "support-notes/draft.yml",
+      "support-notes/result.yml",
+      "support-notes/validation.yml",
+      "support-notes/risk.yml"
+    ],
+    "nexus": [
+      "nexus/capability-nexus.yml",
+      "nexus/service-consumption-nexus.yml",
+      "nexus/process-nexus.yml",
+      "nexus/actor-nexus.yml",
+      "nexus/integration-nexus.yml",
+      "nexus/realization-nexus.yml",
+      "nexus/problem-nexus.yml",
+      "nexus/requirement-nexus.yml",
+      "nexus/risk-nexus.yml",
+      "nexus/history-nexus.yml",
+      "nexus/experiment-nexus.yml",
+      "nexus/concept-nexus.yml",
+      "nexus/proposal-nexus.yml",
+      "nexus/policy-nexus.yml",
+      "nexus/model-nexus.yml"
+    ],
+    "continuity-paths": [
+      "continuity-paths/business-driver.yml",
+      "continuity-paths/business-scenario.yml",
+      "continuity-paths/client-product.yml",
+      "continuity-paths/consumable-service.yml",
+      "continuity-paths/domain-context.yml",
+      "continuity-paths/evolution.yml",
+      "continuity-paths/impact.yml",
+      "continuity-paths/knowledge-handoff.yml",
+      "continuity-paths/ownership.yml",
+      "continuity-paths/software-initiative.yml",
+      "continuity-paths/software-project.yml",
+      "continuity-paths/traceability.yml",
+      "continuity-paths/viability.yml",
+      "continuity-paths/research.yml",
+      "continuity-paths/problem-resolution.yml",
+      "continuity-paths/learning.yml",
+      "continuity-paths/planning.yml",
+      "continuity-paths/decision-making.yml",
+      "continuity-paths/verification.yml"
+    ]
+  },
+  "documents": [
+    {
+      "path": "documents/context-document.yml",
+      "blob": "f045ae37df503fce5e4d4461a92330c26e094e16",
+      "type": "context",
+      "question": {
+        "id": "context",
+        "text": "¿Dónde existe?"
+      }
+    },
+    {
+      "path": "documents/structure-document.yml",
+      "blob": "8e0c8c91a2150cf424420bb0d6de611719729717",
+      "type": "structure",
+      "question": {
+        "id": "structure",
+        "text": "¿Cómo se organiza?"
+      }
+    },
+    {
+      "path": "documents/domain-vocabulary.yml",
+      "blob": "3fc2ffbb88350c2d3fd1387d6f77c66bb494bda6",
+      "type": "domain-vocabulary",
+      "question": {
+        "id": "domain-vocabulary",
+        "text": "¿Cómo hablamos?"
+      }
+    },
+    {
+      "path": "documents/consistency-document.yml",
+      "blob": "364eca773a91b9291178dc93bb415e4337ebd238",
+      "type": "consistency",
+      "question": {
+        "id": "consistency",
+        "text": "¿Qué debe mantenerse coherente?"
+      }
+    },
+    {
+      "path": "documents/update-document.yml",
+      "blob": "b9bfb173cecab5b8c616f590b3d4fac63c24d182",
+      "type": "update",
+      "question": {
+        "id": "update",
+        "text": "¿Qué cambia?"
+      }
+    },
+    {
+      "path": "documents/behavior-document.yml",
+      "blob": "ebc009ede40e9b775eeaf1dff6cad3fc5e4e0654",
+      "type": "behavior",
+      "question": {
+        "id": "behavior",
+        "text": "¿Qué debe ocurrir?"
+      }
+    },
+    {
+      "path": "documents/decision-record.yml",
+      "blob": "a36e8d39a25481348586cf38c4460fac0d04ae99",
+      "type": "decision-record",
+      "question": {
+        "id": "decision-record",
+        "text": "¿Qué se decidió?"
+      }
+    },
+    {
+      "path": "documents/feedback-document.yml",
+      "blob": "7a4c1571f5e8250842100d3c7e0c3dc824433486",
+      "type": "feedback",
+      "question": {
+        "id": "feedback",
+        "text": "¿Qué recibimos al aplicar algo?"
+      }
+    },
+    {
+      "path": "documents/navigation-document.yml",
+      "blob": "3964f4d3066c4d6476d0fc2d35cdf36c3f1fae36",
+      "type": "navigation",
+      "question": {
+        "id": "navigation",
+        "text": "¿Cómo exploramos?"
+      }
+    },
+    {
+      "path": "documents/scope-document.yml",
+      "blob": "27c8354118c02c8073948154a4bd38769e037a5c",
+      "type": "scope",
+      "question": {
+        "id": "scope",
+        "text": "¿Hasta dónde llega?"
+      }
+    },
+    {
+      "path": "documents/viability-document.yml",
+      "blob": "d9cddf6408ab94d237c1760443d6a6b8cd497f43",
+      "type": "viability",
+      "question": {
+        "id": "viability",
+        "text": "¿Es viable?"
+      }
+    },
+    {
+      "path": "documents/constraint-document.yml",
+      "blob": "5d7976855587502cd607de7b0114de86a1004a2f",
+      "type": "constraint",
+      "question": {
+        "id": "constraint",
+        "text": "¿Qué condiciona la realización?"
+      }
+    },
+    {
+      "path": "documents/realization-document.yml",
+      "blob": "6b1be06797436403756a9e1d78526027ab3f9b70",
+      "type": "realization",
+      "question": {
+        "id": "realization",
+        "text": "¿Cómo se realiza?"
+      }
+    },
+    {
+      "path": "documents/drift-document.yml",
+      "blob": "7e07ec562a278120d9c8ff366a21cf6e4a880501",
+      "type": "drift",
+      "question": {
+        "id": "drift",
+        "text": "¿Qué divergencia sigue sin reconciliarse?"
+      }
+    },
+    {
+      "path": "documents/diagnostic-document.yml",
+      "blob": "d0f7bfcad6f99bb8276e85cee56b25ca4caa253b",
+      "type": "diagnostic",
+      "question": {
+        "id": "diagnostic",
+        "text": "¿Qué tensión, fragilidad o contradicción revela lo que observamos?"
+      }
+    },
+    {
+      "path": "documents/validation-document.yml",
+      "blob": "fe1913f939e3a23efd4b5d65bad774c1388699e7",
+      "type": "validation",
+      "question": {
+        "id": "validation",
+        "text": "¿Sigue siendo válida esta representación?"
+      }
+    },
+    {
+      "path": "documents/explanation-document.yml",
+      "blob": "1c444e51fd6d62941246a209ebab950a6876ca0d",
+      "type": "explanation",
+      "question": {
+        "id": "explanation",
+        "text": "¿Cómo podemos comprender esto?"
+      }
+    },
+    {
+      "path": "documents/hypothesis-document.yml",
+      "blob": "18662f734c803d9d84417bf34754ada8c7caa3fd",
+      "type": "hypothesis",
+      "question": {
+        "id": "hypothesis",
+        "text": "¿Qué suponemos y qué permitiría comprobarlo?"
+      }
+    },
+    {
+      "path": "documents/observation-document.yml",
+      "blob": "1bf291b19f46f6136ef860075118584d9a34ad1b",
+      "type": "observation",
+      "question": {
+        "id": "observation",
+        "text": "¿Qué hemos observado?"
+      }
+    },
+    {
+      "path": "documents/objective-document.yml",
+      "blob": "2c01324320411ee63bda02912c21bd25e503a26c",
+      "type": "objective",
+      "question": {
+        "id": "objective",
+        "text": "¿Qué buscamos conseguir?"
+      }
+    },
+    {
+      "path": "documents/strategy-document.yml",
+      "blob": "ae6eaa06268dee28055cc254684abd75e0851e42",
+      "type": "strategy",
+      "question": {
+        "id": "strategy",
+        "text": "¿Cómo pretendemos alcanzar esto?"
+      }
+    },
+    {
+      "path": "documents/comparison-document.yml",
+      "blob": "eff70001f433f1d979c9e4afe592bfda2ed62c12",
+      "type": "comparison",
+      "question": {
+        "id": "comparison",
+        "text": "¿En qué se parecen y diferencian estos elementos?"
+      }
+    },
+    {
+      "path": "documents/rationale-document.yml",
+      "blob": "065e796b99ee57bfb8582da211669d5826226e9a",
+      "type": "rationale",
+      "question": {
+        "id": "rationale",
+        "text": "¿Por qué esto tiene esta forma?"
+      }
+    },
+    {
+      "path": "documents/assumption-document.yml",
+      "blob": "0bfb5b8d7a63b4d98d4ecaa7515ca5d29c494c08",
+      "type": "assumption",
+      "question": {
+        "id": "assumption",
+        "text": "¿Qué estamos dando por supuesto?"
+      }
+    },
+    {
+      "path": "documents/criterion-document.yml",
+      "blob": "462d0062388dc8a5c28db2d2746cee2731ded448",
+      "type": "criterion",
+      "question": {
+        "id": "criterion",
+        "text": "¿Bajo qué criterios evaluamos esto?"
+      }
+    },
+    {
+      "path": "documents/procedure-document.yml",
+      "blob": "0799de7a1b68d00bbc596939b003f8f6c6b2b331",
+      "type": "procedure",
+      "question": {
+        "id": "procedure",
+        "text": "¿Cómo debemos proceder para realizar esto?"
+      }
+    },
+    {
+      "path": "documents/principle-document.yml",
+      "blob": "f314a56c39354711ab556f435ed6059cac81466d",
+      "type": "principle",
+      "question": {
+        "id": "principle",
+        "text": "¿Qué principios orientan esto?"
+      }
+    }
+  ]
+}

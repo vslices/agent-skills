@@ -1,0 +1,10 @@
+# Consumo de grillas de Capability
+
+Con Knowledge Reader disponible, recuperar según necesidad: usar el registro y root reales, `find-grids --tag capability` con targetId/perspectiva/contextId/elementId si se conocen, paginar hasta resolver identidad; luego `get-grid ARTIFACT FRAGMENT_ID --expect-snapshot SNAPSHOT`. Native/auto/cached son modos, no etapas. Usar un snapshot observado para consultas relacionadas; no seleccionar el mayor número de revisión por conveniencia. Con entrada íntegra ya recuperada, no repetir la búsqueda.
+
+- Confirmar perfil system-realizations-grid-v1, kind capability, contextId/elementId, revisión/digest, interpretación actual, estado/efecto, historial, limitaciones, preguntas y anexos. Partial permite trabajar solo con lo sustentado; Defined no significa verdad o suficiencia.
+- La raíz observada capabilityValue admite name, need, operations, guarantees; pueden faltar campos. Contract y Condition son elementos independientes. Recuperar entradas/salidas, compromisos y condiciones mediante relaciones, referencias, registros y anexos pertinentes; no inventar firmas ni valores omitidos. Las relaciones incidentes no constituyen cierre transitivo. No interpretar propuestas o interpretaciones históricas como vigentes sin evidencia.
+- Distinguir obligación de operación, autoridad de Space, condiciones de Work, mecanismo del proveedor y garantía documentada de implementación. No formalizar garantías en código ni sustituir desconocimiento por falso cumplimiento.
+- Registrar las referencias de grilla, revisión, interpretación y pasajes efectivamente usados mediante el contrato común de `vslices-development-guide`, también para contrato y proveedor separados. Si falta una referencia, usar evidencia directa cuando exista y reportar la búsqueda o vacante; no afirmar ausencia global.
+
+La realización DI-11 en agent-skills/tests/capability-development es evidencia situada, no una plantilla universal. La documentación original no se modifica para hacer coincidir una realización.

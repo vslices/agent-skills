@@ -1,0 +1,38 @@
+[
+  {
+    "path": "assets/evaluation/contradiction.json",
+    "target": "relation-1",
+    "expected": "contradicted",
+    "dimension": "coherence"
+  },
+  {
+    "path": "assets/evaluation/insufficient.json",
+    "target": "relation-1",
+    "expected": "insufficient-evidence",
+    "dimension": "coherence"
+  },
+  {
+    "path": "assets/evaluation/supported.json",
+    "target": "relation-1",
+    "expected": "supported",
+    "dimension": "coherence"
+  },
+  {
+    "path": "assets/evaluation/cohesion-a.json",
+    "target": "relation-2",
+    "dimension": "cohesion",
+    "expected": "supported"
+  },
+  {
+    "path": "assets/evaluation/cohesion-b.json",
+    "target": "relation-2",
+    "dimension": "cohesion",
+    "expected": "insufficient-evidence"
+  },
+  {
+    "path": "assets/evaluation/cohesion-c.json",
+    "target": "relation-2",
+    "dimension": "cohesion",
+    "expected": "insufficient-evidence"
+  }
+]

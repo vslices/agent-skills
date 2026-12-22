@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "work-semantics",
+  "id": "evaluation-insufficient",
+  "contextId": "evaluation-insufficient",
+  "revision": 0,
+  "previousRevision": null,
+  "orientation": {
+    "id": "orientation",
+    "text": "Synthetic integration scenario",
+    "confirmed": true,
+    "history": []
+  },
+  "activity": {
+    "id": "activity",
+    "phase": "exploring"
+  },
+  "elements": [
+    {
+      "id": "operator",
+      "kind": "actor",
+      "currentInterpretationId": "operator-v1",
+      "interpretations": [
+        {
+          "id": "operator-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Operador de planta",
+            "meaning": "Participante del pesaje"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "weigher",
+      "kind": "profile",
+      "currentInterpretationId": "weigher-v1",
+      "interpretations": [
+        {
+          "id": "weigher-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Responsable de pesaje",
+            "capacities": [],
+            "responsibilities": []
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "kind": "workChain",
+      "currentInterpretationId": "chain-v1",
+      "interpretations": [
+        {
+          "id": "chain-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Recepcion de material",
+            "purpose": "Recibir material"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "kind": "workProcess",
+      "currentInterpretationId": "process-v1",
+      "interpretations": [
+        {
+          "id": "process-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Control de ingreso",
+            "purpose": "Coordinar recepcion"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "kind": "workFlow",
+      "currentInterpretationId": "flow-v1",
+      "interpretations": [
+        {
+          "id": "flow-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "name": "Registrar pesaje",
+            "intention": "Determinar peso recibido",
+            "activation": "Vehiculo en balanza",
+            "information": [
+              "Lectura de balanza"
+            ],
+            "behavior": "Comprobar y registrar lectura",
+            "result": "Peso registrado",
+            "consequences": [
+              "Recepcion puede continuar"
+            ]
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-0",
+      "kind": "relation",
+      "currentInterpretationId": "relation-0-v1",
+      "interpretations": [
+        {
+          "id": "relation-0-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "operator",
+            "predicate": "assumes",
+            "to": "weigher",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-1",
+      "kind": "relation",
+      "currentInterpretationId": "relation-1-v1",
+      "interpretations": [
+        {
+          "id": "relation-1-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "weigher",
+            "predicate": "executes",
+            "to": "flow",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-2",
+      "kind": "relation",
+      "currentInterpretationId": "relation-2-v1",
+      "interpretations": [
+        {
+          "id": "relation-2-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "flow",
+            "predicate": "belongsTo",
+            "to": "process",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "relation-3",
+      "kind": "relation",
+      "currentInterpretationId": "relation-3-v1",
+      "interpretations": [
+        {
+          "id": "relation-3-v1",
+          "state": "Defined",
+          "effect": "definesElement",
+          "value": {
+            "from": "process",
+            "predicate": "belongsTo",
+            "to": "chain",
+            "justification": "Synthetic scenario relationship"
+          },
+          "author": "fixture",
+          "provenance": [
+            "scenario-source"
+          ],
+          "citations": [],
+          "history": []
+        }
+      ]
+    }
+  ],
+  "openQuestions": [],
+  "pendingConsequences": [],
+  "events": [],
+  "sources": [
+    {
+      "id": "scenario-source",
+      "uri": "urn:vslices:synthetic:work-semantics",
+      "role": "synthetic fixture"
+    }
+  ]
+}

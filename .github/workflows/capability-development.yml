@@ -1,0 +1,25 @@
+# DI-14 final candidate regression
+name: Capability development realization
+on:
+  push:
+    branches: [feat/modeling-context-preview-2, main]
+    paths: ['tests/capability-development/**', '.github/workflows/capability-development.yml']
+  pull_request:
+    paths: ['tests/capability-development/**', '.github/workflows/capability-development.yml']
+permissions:
+  contents: read
+jobs:
+  realization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vslices/framework
+          ref: bc3cb174d673231de16b716b9b224c4032f87afa
+          path: .framework
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project tests/capability-development/CapabilityDevelopment.csproj

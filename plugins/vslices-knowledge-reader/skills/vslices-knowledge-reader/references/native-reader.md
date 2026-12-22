@@ -1,0 +1,3 @@
+# KR-02/03 — Lectura nativa
+
+Registro v2 explícito dentro de un directorio raíz. Explorar JSON recursivamente, excluir .git y .knowledge-reader, no seguir enlaces simbólicos de archivos. Reconocer candidatos por artifact y responsibility; reportar JSON ilegible y candidatos inválidos. No elegir duplicados. El registro delimita identidad y asociaciones; no se mezclan registros. El alcance completo es una declaración del consumidor. El digest identifica los bytes observados y el alcance, no garantiza atomicidad multiarchivo. No crear locks ni escribir archivos. Contratos de lectura copiados de DS-06 y DS-03 en el commit base; no importar escritor ni fcntl. Validación estructural y asociación mínima, no DS-07 completo. Consultas granulares, fuentes y caché pendientes.
