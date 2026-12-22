@@ -68,6 +68,36 @@ catch (Exception e)
 }
 Check(propagated && failed.Calls == 1, "read failure propagated without successful response");
 
+// Same Work contract, two Grounding realizations. The file is an observed
+// quantity, not a reservation ledger or a durability guarantee.
+var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(directory);
+try
+{
+    var file = Path.Combine(directory, "availability.txt");
+    File.WriteAllText(file, "2");
+    var provider = new FileAvailability(file);
+    var effect = AssessRequest.Get(new(two));
+    Check(provider.Calls == 0, "file provider deferred");
+    Check((await effect.RunIO(provider).RunAsync()).Accepted && provider.Calls == 1,
+        "file provider satisfies same contextual condition");
+    File.WriteAllText(file, "1");
+    Check(!(await effect.RunIO(provider).RunAsync()).Accepted && provider.Calls == 2,
+        "file provider observes changed availability without reservation");
+    Check(File.ReadAllText(file) == "1", "assessment does not mutate provider state");
+    File.WriteAllText(file, "-1");
+    bool rejected = false;
+    try { await effect.RunIO(provider).RunAsync(); }
+    catch (Exception e) { rejected = e.ToString().Contains("invalid availability"); }
+    Check(rejected && provider.Calls == 3, "negative provider value rejected");
+    File.Delete(file);
+    bool missing = false;
+    try { await effect.RunIO(provider).RunAsync(); }
+    catch (Exception e) { missing = e.ToString().Contains("availability unavailable"); }
+    Check(missing && provider.Calls == 4, "missing source propagates failure");
+}
+finally { Directory.Delete(directory, true); }
+
 sealed class Availability(int available, bool fail = false) : AssessRequest.Algebra
 {
     public int Calls { get; private set; }
@@ -76,5 +106,20 @@ sealed class Availability(int available, bool fail = false) : AssessRequest.Alge
         Calls++;
         if (fail) throw new InvalidOperationException("availability unavailable");
         return available;
+    });
+}
+
+sealed class FileAvailability(string path) : AssessRequest.Algebra
+{
+    public int Calls { get; private set; }
+    public IO<int> ReadAvailableUnits() => IO.lift(() =>
+    {
+        Calls++;
+        string text;
+        try { text = File.ReadAllText(path); }
+        catch (IOException e) { throw new InvalidOperationException("availability unavailable", e); }
+        if (!int.TryParse(text, out var value) || value < 0)
+            throw new InvalidOperationException("invalid availability");
+        return value;
     });
 }
