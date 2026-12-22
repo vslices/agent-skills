@@ -8,9 +8,8 @@ Espacio para desarrollar y evaluar capacidades reutilizables de agentes que trab
 | --- | --- |
 | [VSlices Architecture Guide](plugins/vslices-architecture-guide/skills/vslices-architecture-guide/SKILL.md) | Service, Product, Composition, ownership, contratos, despliegue y verificación transversal. Sustituye Solution Architecture. |
 | [VSlices Development Guide](plugins/vslices-development-guide/skills/vslices-development-guide/SKILL.md) | Spaces, Work, Grounding, Hosting, organización interna y pruebas por responsabilidad. |
-| [Capability Architecture](vslices-capability-architecture/SKILL.md) | Antecedente transitorio; retirar solo tras comprobar la absorción de sus responsabilidades en DI-12. |
 
-Son dimensiones complementarias, invocables por separado. Consultar [reconciliación DI-01–03](docs/development-integration-di-01-03.md). La integración semántica de las skills de desarrollo y su instalación efectiva se verifican por incrementos DI-09–14.
+Capability Architecture fue retirada de la superficie activa; consultar [registro de retiro DI-12](docs/development-integration-di-12.md) y su snapshot histórico. Son dimensiones complementarias, invocables por separado. Consultar [reconciliación DI-01–03](docs/development-integration-di-01-03.md). La integración semántica de las skills de desarrollo y su instalación efectiva se verifican por incrementos DI-09–14.
 
 
 ## Skills especializadas de desarrollo (preview)

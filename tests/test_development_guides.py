@@ -38,7 +38,12 @@ class DevelopmentGuideDistribution(unittest.TestCase):
 
     def test_transition_and_case_inventory(self):
         self.assertFalse((ROOT / "vslices-solution-architecture/SKILL.md").exists())
-        self.assertTrue((ROOT / "vslices-capability-architecture/SKILL.md").is_file())
+        self.assertFalse((ROOT / "vslices-capability-architecture").exists())
+        marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        self.assertTrue({"vslices-capability-architecture", "vslices-solution-architecture"}.isdisjoint(e["name"] for e in marketplace["plugins"]))
+        for instruction in (ROOT / "plugins").glob("*/skills/*/SKILL.md"):
+            self.assertNotRegex(instruction.read_text(), r"vslices-(?:capability|solution)-architecture")
+        self.assertTrue((ROOT / "docs/development-integration-di-12.md").is_file())
         doc = (ROOT / "docs/development-integration-di-01-03.md").read_text()
         for case_id in [f"CA{i}" for i in range(1, 8)] + [f"SA{i}" for i in range(1, 9)] + [f"NEW{i}" for i in range(1, 5)]:
             self.assertIn(f"| {case_id} |", doc)
