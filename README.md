@@ -20,6 +20,8 @@ Capability Architecture fue retirada de la superficie activa; consultar [registr
 | [Feature Development](plugins/vslices-feature-development/skills/vslices-feature-development/SKILL.md) | Realizar operaciones de Work, Request/Response y Algebra mínimo. |
 | [Capability Development](plugins/vslices-capability-development/skills/vslices-capability-development/SKILL.md) | Realizar contratos ejecutables y proveedores, verificar garantías de implementación. |
 
+[LanguageExt Development](plugins/vslices-development-guide/skills/language-ext-development/SKILL.md) se distribuye como segunda skill del plugin Development Guide. Consultarla según necesidad para APIs y composición funcional; no sustituye los contratos de VSlices.
+
 Las tres dependen de la **disponibilidad** de Knowledge Reader y de los recursos comunes de Development Guide ([contrato de correspondencias](plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md), [validador](plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py)). Instalar/distribuir los recursos conjuntamente cuando se necesite esa suite. No es una secuencia obligatoria: las entradas documentales ya recuperadas y las especificaciones directas siguen siendo válidas. Los manifiestos registran los plugins; no se afirma resolución automática de dependencias ni instalación efectiva hasta DI-13. Desarrollo entrega metadatos por archivo y hallazgos; Docs Standard documenta en una acción separada.
 
 ## Propósito
@@ -75,4 +77,4 @@ Las mejoras de las Skills y su justificación se registran en [notas/](notas/REA
 
 ## VSlices Marketplace
 
-Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las skills distribuidas viven en `plugins/<nombre>/skills/<nombre>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. Las nuevas guías están registradas como preview en la rama del PR #14; la instalación efectiva y la distribución integral se verifican en DI-13. Las referencias antiguas en repositorios consumidores se reconciliarán entonces.
+Importar https://github.com/vslices/agent-skills desde la consola de administración de ChatGPT, rama main, Path vacío. Revisar las políticas de instalación. Las fuentes de las skills distribuidas viven en `plugins/<plugin>/skills/<skill>/`; editar allí, no duplicar. Incrementar la versión del manifiesto cuando cambie el contenido distribuido. Las nuevas guías están registradas como preview en la rama del PR #14; la instalación efectiva y la distribución integral se verifican en DI-13. Las referencias antiguas en repositorios consumidores se reconciliarán entonces.
