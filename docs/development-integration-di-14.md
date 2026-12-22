@@ -13,3 +13,7 @@ Decisión acordada: instalación administrativa y evaluación ciega posterior a 
 ## Incremento 2 — proveedor en el mismo caso
 
 CI del incremento 1: documental 50955678859 y funcional 50955678642, ambos success. Se agrega un proveedor de archivo al mismo contrato AssessRequest.Algebra, con observación diferida, cambio de disponibilidad entre ejecuciones, no mutación, rechazo de cantidad negativa y propagación de fuente ausente. El fixture controlado anterior se conserva. El ciclo DI-M05 copia Program.cs y vuelve a ejecutar ambos proveedores tras la revisión. No se atribuye reserva, atomicidad, concurrencia ni durabilidad al archivo. CI pendiente; acompañante del proveedor y caso arquitectónico todavía pendientes.
+
+## Incremento 3 — correspondencia del proveedor
+
+CI del incremento 2: 50970497467 y 50970497580 success. Extraer FileAvailability a archivo Grounding propio, asociar acompañante con la grilla Capability y comprobar que su correspondencia permanece idéntica cuando cambia únicamente el límite del Space. El mismo validador inspecciona los tres archivos y el ciclo vuelve a ejecutar los proveedores. CI pendiente. No se afirma verificación semántica automática. Caso arquitectónico y regresiones finales pendientes.

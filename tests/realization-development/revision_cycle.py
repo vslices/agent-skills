@@ -39,12 +39,14 @@ def exercise(root, base, docs, registry, source, model, metadata, initial, outpu
     srm = scripts('vslices-system-realizations-modeling')
     validator = scripts('vslices-development-guide')/'realization_metadata.py'
     fixture = root/'tests/realization-development'
-    paths = {'space':'RequestedUnits.cs','feature':'AssessRequest.cs'}
+    paths = {'space':'RequestedUnits.cs','feature':'AssessRequest.cs','capability':'FileAvailability.cs'}
     symbols = {'space':'DocumentaryDevelopment.Spaces.Definitions.RequestedUnits',
-               'feature':'DocumentaryDevelopment.Work.Features.AssessRequest'}
+               'feature':'DocumentaryDevelopment.Work.Features.AssessRequest',
+               'capability':'DocumentaryDevelopment.Grounding.FileAvailability'}
     interpretations = {
         'space':'Accept integer quantities from 1 through 100, inclusive.',
-        'feature':'Observe availability once, compare, and do not reserve.'
+        'feature':'Observe availability once, compare, and do not reserve.',
+        'capability':'Read nonnegative availability once per execution; propagate failure; no reservation or durability guarantee.'
     }
     assert not source.exists()
     def read(kind, mode='native', snapshot=None):
@@ -163,6 +165,9 @@ def exercise(root, base, docs, registry, source, model, metadata, initial, outpu
         assert ref(observed['capability'])==ref(initial['capability'])
         changed=inspect(code,'native')
         for kind,name in paths.items():
+            if kind=='capability':
+                assert not codes(changed,name),changed
+                continue
             assert {'document-changed','fragment-changed'} <= codes(changed,name),changed
             assert 'code-changed' not in codes(changed,name),changed
         write(output/'diagnostics-before-reconciliation.json',changed)
@@ -210,7 +215,11 @@ def exercise(root, base, docs, registry, source, model, metadata, initial, outpu
             old=initial_meta[kind]['correspondences'][0]['sources'][0]
             new=revised_meta[kind]['correspondences'][0]['sources'][0]
             assert old['artifactId']==new['artifactId'] and old['fragmentId']==new['fragmentId']
-            assert old['grid']==new['grid'] and new['revision']==old['revision']+1
+            assert old['grid']==new['grid']
+            if kind=='capability':
+                assert old==new and initial_meta[kind]==revised_meta[kind]
+            else:
+                assert new['revision']==old['revision']+1
             write_companion(code,kind,revised_meta[kind])
         assert revised_meta['feature']['correspondences'][0]['sources'][1]==initial_meta['feature']['correspondences'][0]['sources'][1]
         write(output/'metadata-after.json',revised_meta)
