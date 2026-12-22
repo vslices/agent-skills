@@ -24,6 +24,7 @@ from targets import operate as target
 from interrogation import start_document, answer_fragments
 from realization_grids import document_grid
 from persistence import save
+from editing import edit_file
 from provenance import cite_json, _digest
 
 SRM = scripts('vslices-system-realizations-modeling')
@@ -228,6 +229,119 @@ class MetadataContinuity(unittest.TestCase):
                      snapshot=observed['snapshot'])['result']
             self.assertEqual(p['digest'], additional['digest'])
             self.assertEqual(p['matches'][0]['fragment']['text'], passage)
+
+            # DI-M03 real validator: all four original records resolve.
+            tool = ROOT/'tools/realization_metadata.py'
+            def validate(*paths, mode='native', complete=True):
+                files = [part for path in paths for part in ('--file', str(path))]
+                flags = ['--code-root', str(code_root), '--reader', str(KR/'reader.py'),
+                         '--registry', str(registry), '--root', str(docs), '--mode', mode,
+                         '--direct-root', str(ROOT)]
+                if complete:
+                    flags.append('--complete')
+                before_bytes = {p.name:p.read_bytes() for p in code_root.iterdir() if p.is_file()}
+                proc = subprocess.run([sys.executable, str(tool), *flags, *files],
+                                      capture_output=True, text=True)
+                data = json.loads(proc.stdout)
+                self.assertEqual(proc.returncode, {'unchanged-observed':0,'invalid':1,'review-required':2}[data['status']],
+                                 proc.stdout+proc.stderr)
+                self.assertEqual(data['semanticVerification'], 'not-performed')
+                self.assertEqual(before_bytes, {p.name:p.read_bytes() for p in code_root.iterdir() if p.is_file()})
+                return data
+            def codes(data):
+                found = set()
+                for f in data['files']:
+                    found.update(d['code'] for d in f['diagnostics'])
+                    for c in f['correspondences']:
+                        found.update(d['code'] for d in c['diagnostics'])
+                        for ref in c['sources']:
+                            found.update(d['code'] for d in ref['diagnostics'])
+                return found
+
+            # Member selector explicitly not verified; the other three
+            # top-level C# symbols and exact references are observed unchanged.
+            for mode in ('native','auto','cached'):
+                clean = validate(*(p.name for p,_ in pairs[:3]), mode=mode)
+                self.assertEqual(clean['status'], 'unchanged-observed', clean)
+                self.assertEqual(codes(clean), {'symbol-textual-match'})
+                final = validate(code.name, mode=mode)
+                self.assertEqual(codes(final), {'symbol-textual-match','member-not-verifiable'}, final)
+            self.assertIn('document-scope-limited', codes(validate(pairs[0][0].name, complete=False)))
+
+            # A move of both files changes no documentary identity. Moving
+            # only the code or querying the old companion reports invalid association.
+            first, first_meta = pairs[0]
+            moved = code_root/'Renamed.cs'
+            moved_meta = code_root/'Renamed.cs.meta.json'
+            first.rename(moved)
+            first_meta.rename(moved_meta)
+            self.assertEqual(validate(moved.name)['status'], 'unchanged-observed')
+            self.assertIn('code-not-located', codes(validate(first.name+'.meta.json')))
+            moved_meta.rename(first_meta)
+            self.assertIn('companion-not-located', codes(validate(moved.name)))
+            moved.rename(first)
+            # A code change alone is detected without "refreshing" the hash.
+            first_bytes = first.read_bytes()
+            first.write_bytes(first_bytes+b'\n// code changed\n')
+            self.assertIn('code-changed', codes(validate(first.name)))
+            first.write_bytes(first_bytes)
+            initial_meta = first_meta.read_bytes()
+            wrong = json.loads(initial_meta)
+            wrong['correspondences'][0]['target']['symbol'] = 'DocumentaryDevelopment.Spaces.Definitions.Missing'
+            wrong['correspondences'][0]['sources'][0]['fragmentId'] = 'negative-test-missing-fragment'
+            write_json(first_meta, wrong)
+            self.assertTrue({'document-reference-not-found','symbol-not-located'} <= codes(validate(first.name)))
+            wrong['codeSha256'] = 'bad'
+            write_json(first_meta, wrong)
+            self.assertEqual(validate(first.name)['status'], 'invalid')
+            first_meta.write_bytes(initial_meta)
+            self.assertEqual(validate('../outside.cs')['status'], 'invalid')
+            wrong = json.loads(initial_meta)
+            wrong['correspondences'][0]['sources'][0]['pointer'] = '/not-a-field'
+            write_json(first_meta, wrong)
+            self.assertIn('pointer-unresolved', codes(validate(first.name)))
+            wrong['correspondences'][0]['sources'][0]['pointer'] = '/bad~4'
+            write_json(first_meta, wrong)
+            self.assertEqual(validate(first.name)['status'], 'invalid')
+            wrong = json.loads(initial_meta)
+            wrong['correspondences'][0]['sources'][0]['grid']['interpretationId'] = 'negative-test'
+            write_json(first_meta, wrong)
+            self.assertIn('interpretation-not-located', codes(validate(first.name)))
+            first_meta.write_bytes(initial_meta)
+            code_metadata = companion.read_bytes()
+            unavailable = json.loads(code_metadata)
+            unavailable['correspondences'][1]['sources'][0]['locator'] = 'tests/nonexistent-source.md'
+            write_json(companion, unavailable)
+            self.assertIn('direct-source-not-located', codes(validate(code.name)))
+            unavailable['correspondences'][1]['sources'][0]['locator'] = 'tests/capability-development/README.md'
+            unavailable['correspondences'][1]['sources'][0]['digest'] = '0'*64
+            write_json(companion, unavailable)
+            self.assertIn('direct-source-changed', codes(validate(code.name)))
+            companion.write_bytes(code_metadata)
+            # A duplicated canonical instance is not silently selected.
+            dup = docs/'duplicate-units.json'
+            shutil.copyfile(docs/'units.json', dup)
+            self.assertIn('document-reference-ambiguous', codes(validate(first.name)))
+            dup.unlink()
+
+            # Revise documents with the actual DS editor, not a fabricated
+            # revision number. First change tags only; then the fragment.
+            def edit(operations):
+                path = docs/'entry-errors.json'
+                scope = sorted(p for p in docs.glob('*.json') if p != registry)
+                sources = [('model.json',model),('development-feedback.json',report)]
+                preview = edit_file(registry,path,scope,operations,snapshots=sources,complete=True)
+                edit_file(registry,path,scope,operations,snapshots=sources,complete=True,
+                          apply=True,expected=preview['baseSha256'])
+            edit([{'op':'set-tags','tags':['error'],'reason':'classify fixture'}])
+            changed_doc = codes(validate(code.name))
+            self.assertTrue({'document-changed','fragment-unchanged-document-changed'} <= changed_doc)
+            self.assertNotIn('fragment-changed', changed_doc)
+            edit([{'op':'update','kind':'fragment','id':fid,
+                   'data':{'text': finding['interpretation'],'sources':[citation]}}])
+            changed_fragment = codes(validate(code.name))
+            self.assertTrue({'document-changed','fragment-changed','pointer-review-required'} <= changed_fragment)
+            self.assertEqual(json.loads(companion.read_text()), updated)
 
 if __name__ == '__main__':
     unittest.main()

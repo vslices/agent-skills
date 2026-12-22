@@ -14,6 +14,8 @@ on:
       - 'tests/test_reader_interoperability.py'
       - 'tests/test_realization_grid_interoperability.py'
       - 'tests/test_realization_metadata_interoperability.py'
+      - 'tests/test_realization_metadata.py'
+      - 'tools/realization_metadata.py'
       - 'tests/test_development_guides.py'
       - 'plugins/vslices-architecture-guide/**'
       - 'plugins/vslices-development-guide/**'
@@ -50,6 +52,7 @@ jobs:
       - run: python tests/test_modeling_interoperability.py -v
       - run: python tests/test_reader_interoperability.py -v
       - run: python tests/test_realization_grid_interoperability.py -v
+      - run: python tests/test_realization_metadata.py -v
       - run: python tests/test_realization_metadata_interoperability.py -v
 
   development-guides:
