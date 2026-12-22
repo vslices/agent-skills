@@ -37,8 +37,13 @@ jobs:
           dotnet-version: '10.0.x'
       - run: python tests/realization-development/prepare.py realization-input.json
       - run: dotnet run --project tests/realization-development/DocumentaryDevelopment.csproj -- realization-input.json
+      - name: Exercise documentary revision and code reconciliation
+        run: python tests/realization-development/prepare.py realization-input-before-revision.json revision-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: realization-input
-          path: realization-input.json
+          path: |
+            realization-input.json
+            realization-input-before-revision.json
+            revision-evidence/

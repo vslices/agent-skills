@@ -21,7 +21,7 @@ def run(script,*args):
     if p.returncode: raise RuntimeError(p.stdout+p.stderr)
     return json.loads(p.stdout)
 
-def main(output):
+def main(output, revision_output=None):
     with tempfile.TemporaryDirectory() as directory:
         base=Path(directory)
         docs=base/'docs'; docs.mkdir()
@@ -77,5 +77,8 @@ def main(output):
             collected[kind]=result
         Path(output).write_text(json.dumps(collected,indent=2),encoding='utf-8')
         print("Documentary input recovered after removing source; snapshot:",digest)
+        if revision_output is not None:
+            from revision_cycle import exercise
+            exercise(ROOT, base, docs, registry, source, model, metadata, collected, revision_output)
 
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':main(sys.argv[1], sys.argv[2] if len(sys.argv)>2 else None)
