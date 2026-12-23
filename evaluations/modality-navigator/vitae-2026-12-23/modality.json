@@ -1,0 +1,201 @@
+{
+  "assessments": {
+    "context-fit": {
+      "basis": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "interpretation",
+        "sources": [
+          {
+            "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+            "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+          },
+          {
+            "detail": "Context-First profundiza contexto pertinente cuando insuficiencia material hace fr\u00e1gil una decisi\u00f3n.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/context-first.md"
+          },
+          {
+            "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+          }
+        ],
+        "text": "La definici\u00f3n conceptual disponible reduce la necesidad de descubrimiento general por defecto. Context-First ser\u00eda defendible si se identifica una incertidumbre contextual material y fuentes \u00fatiles; todav\u00eda no se ha establecido esa necesidad concreta."
+      },
+      "considerationIds": [
+        "product-understanding",
+        "mvp-planning"
+      ],
+      "feasibility": "uncertain",
+      "modality": "context-first"
+    },
+    "problem-fit": {
+      "basis": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "interpretation",
+        "sources": [
+          {
+            "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+            "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+          },
+          {
+            "detail": "Problem-First parte de problema espec\u00edfico y examina causas, l\u00edmites y mejoras posibles.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/problem-first.md"
+          },
+          {
+            "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+          }
+        ],
+        "text": "Problem-First ser\u00eda defendible si un problema u oportunidad espec\u00edfica determina el siguiente objetivo de MVP; la ausencia de planificaci\u00f3n no identifica por s\u00ed sola tal problema ni sus l\u00edmites."
+      },
+      "considerationIds": [
+        "product-understanding",
+        "mvp-planning"
+      ],
+      "feasibility": "uncertain",
+      "modality": "problem-first"
+    },
+    "slice-fit": {
+      "basis": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "interpretation",
+        "sources": [
+          {
+            "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+            "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+          },
+          {
+            "detail": "Slice-First exige una realizaci\u00f3n vertical significativa, aprendizaje observable y riesgo acotado.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/slice-first.md"
+          },
+          {
+            "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+          }
+        ],
+        "text": "Los PoCs y benchmarks previos pueden informar una realizaci\u00f3n acotada. Para recomendar Slice-First se necesita explicitar aprendizaje, ruta vertical significativa, observaci\u00f3n y reversibilidad; la mera existencia de PoCs no lo demuestra."
+      },
+      "considerationIds": [
+        "mvp-planning",
+        "experimental-evidence"
+      ],
+      "feasibility": "uncertain",
+      "modality": "slice-first"
+    }
+  },
+  "considerations": {
+    "experimental-evidence": {
+      "attributedTo": "Recorrido de evaluaci\u00f3n de Lifecycle",
+      "kind": "observed",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        }
+      ],
+      "text": "El recorrido previo conserva evidencia de comparaci\u00f3n de configuraciones y candidatos para m\u00e1s validaci\u00f3n, no prueba de aceptaci\u00f3n de producto."
+    },
+    "mvp-planning": {
+      "attributedTo": "Recorrido de evaluaci\u00f3n de Lifecycle / Hern\u00e1n",
+      "kind": "observed",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        }
+      ],
+      "text": "El escenario publicado indica PoCs existentes y MVP todav\u00eda no planificado."
+    },
+    "product-understanding": {
+      "attributedTo": "Recorrido de evaluaci\u00f3n de Lifecycle",
+      "kind": "observed",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        }
+      ],
+      "text": "La evaluaci\u00f3n publicada registra prop\u00f3sito, responsabilidades y l\u00edmites del producto ya documentados."
+    }
+  },
+  "kind": "vslices-modality",
+  "lifecycleReferences": {
+    "lifecycle-evaluation": {
+      "attributedTo": "Limen \u2014 Development",
+      "kind": "observed",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        }
+      ],
+      "text": "Referencia a la evaluaci\u00f3n previa de Lifecycle, revisi\u00f3n 2; no implica dependencia de ejecuci\u00f3n ni sincronizaci\u00f3n."
+    }
+  },
+  "openQuestions": {
+    "next-decision": {
+      "attributedTo": "Limen \u2014 Development",
+      "kind": "unknown",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        },
+        {
+          "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+        }
+      ],
+      "text": "Qu\u00e9 pr\u00f3xima decisi\u00f3n de MVP es material, qu\u00e9 incertidumbre la amenaza y qu\u00e9 evidencia es accesible."
+    }
+  },
+  "recommendations": {
+    "clarify-next-decision": {
+      "action": "defer",
+      "assessmentIds": [
+        "context-fit",
+        "problem-fit",
+        "slice-fit"
+      ],
+      "basis": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "proposal",
+        "sources": [
+          {
+            "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+            "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+          },
+          {
+            "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+            "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+          }
+        ],
+        "text": "Antes de fijar modalidad de este alcance experimental, delimitar con quien tenga autoridad la pr\u00f3xima decisi\u00f3n responsable de MVP y la incertidumbre determinante; reconsiderar las tres alternativas seg\u00fan evidencia y viabilidad."
+      },
+      "modality": null
+    }
+  },
+  "revision": 2,
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Recorrido experimental de Modality Navigator a partir de la evaluaci\u00f3n publicada de Lifecycle; no registro operacional de Vitae",
+    "id": "vitae-modality-evaluation"
+  },
+  "selection": {
+    "current": {
+      "assessmentIds": [],
+      "basis": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "unknown",
+        "sources": [
+          {
+            "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+            "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+          }
+        ],
+        "text": "No se ha establecido una selecci\u00f3n de modalidad atribuible en las fuentes de evaluaci\u00f3n consultadas; desconocido no significa que nunca se haya seleccionado."
+      },
+      "modality": null,
+      "status": "unknown"
+    }
+  }
+}

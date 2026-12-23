@@ -1,0 +1,231 @@
+{
+  "actor": "Limen \u2014 Development",
+  "changes": [
+    {
+      "after": {
+        "basis": {
+          "attributedTo": "Limen \u2014 Development",
+          "kind": "interpretation",
+          "sources": [
+            {
+              "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+              "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+            },
+            {
+              "detail": "Context-First profundiza contexto pertinente cuando insuficiencia material hace fr\u00e1gil una decisi\u00f3n.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/context-first.md"
+            },
+            {
+              "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+            }
+          ],
+          "text": "La definici\u00f3n conceptual disponible reduce la necesidad de descubrimiento general por defecto. Context-First ser\u00eda defendible si se identifica una incertidumbre contextual material y fuentes \u00fatiles; todav\u00eda no se ha establecido esa necesidad concreta."
+        },
+        "considerationIds": [
+          "product-understanding",
+          "mvp-planning"
+        ],
+        "feasibility": "uncertain",
+        "modality": "context-first"
+      },
+      "before": null,
+      "collection": "assessments",
+      "id": "context-fit",
+      "reason": "Distinguir recuperar contexto de profundizarlo como trabajo de Design.",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        },
+        {
+          "detail": "Context-First profundiza contexto pertinente cuando insuficiencia material hace fr\u00e1gil una decisi\u00f3n.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/context-first.md"
+        },
+        {
+          "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+        }
+      ],
+      "summary": "Examinar Context-First"
+    },
+    {
+      "after": {
+        "basis": {
+          "attributedTo": "Limen \u2014 Development",
+          "kind": "interpretation",
+          "sources": [
+            {
+              "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+              "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+            },
+            {
+              "detail": "Problem-First parte de problema espec\u00edfico y examina causas, l\u00edmites y mejoras posibles.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/problem-first.md"
+            },
+            {
+              "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+            }
+          ],
+          "text": "Problem-First ser\u00eda defendible si un problema u oportunidad espec\u00edfica determina el siguiente objetivo de MVP; la ausencia de planificaci\u00f3n no identifica por s\u00ed sola tal problema ni sus l\u00edmites."
+        },
+        "considerationIds": [
+          "product-understanding",
+          "mvp-planning"
+        ],
+        "feasibility": "uncertain",
+        "modality": "problem-first"
+      },
+      "before": null,
+      "collection": "assessments",
+      "id": "problem-fit",
+      "reason": "No confundir una situaci\u00f3n pendiente con un diagn\u00f3stico del problema.",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        },
+        {
+          "detail": "Problem-First parte de problema espec\u00edfico y examina causas, l\u00edmites y mejoras posibles.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/problem-first.md"
+        },
+        {
+          "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+        }
+      ],
+      "summary": "Examinar Problem-First"
+    },
+    {
+      "after": {
+        "basis": {
+          "attributedTo": "Limen \u2014 Development",
+          "kind": "interpretation",
+          "sources": [
+            {
+              "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+              "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+            },
+            {
+              "detail": "Slice-First exige una realizaci\u00f3n vertical significativa, aprendizaje observable y riesgo acotado.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/slice-first.md"
+            },
+            {
+              "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+            }
+          ],
+          "text": "Los PoCs y benchmarks previos pueden informar una realizaci\u00f3n acotada. Para recomendar Slice-First se necesita explicitar aprendizaje, ruta vertical significativa, observaci\u00f3n y reversibilidad; la mera existencia de PoCs no lo demuestra."
+        },
+        "considerationIds": [
+          "mvp-planning",
+          "experimental-evidence"
+        ],
+        "feasibility": "uncertain",
+        "modality": "slice-first"
+      },
+      "before": null,
+      "collection": "assessments",
+      "id": "slice-fit",
+      "reason": "Distinguir experimentaci\u00f3n previa de una elecci\u00f3n contextual actual.",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        },
+        {
+          "detail": "Slice-First exige una realizaci\u00f3n vertical significativa, aprendizaje observable y riesgo acotado.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/slice-first.md"
+        },
+        {
+          "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+        }
+      ],
+      "summary": "Examinar Slice-First"
+    },
+    {
+      "after": {
+        "action": "defer",
+        "assessmentIds": [
+          "context-fit",
+          "problem-fit",
+          "slice-fit"
+        ],
+        "basis": {
+          "attributedTo": "Limen \u2014 Development",
+          "kind": "proposal",
+          "sources": [
+            {
+              "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+              "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+            },
+            {
+              "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+              "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+            }
+          ],
+          "text": "Antes de fijar modalidad de este alcance experimental, delimitar con quien tenga autoridad la pr\u00f3xima decisi\u00f3n responsable de MVP y la incertidumbre determinante; reconsiderar las tres alternativas seg\u00fan evidencia y viabilidad."
+        },
+        "modality": null
+      },
+      "before": null,
+      "collection": "recommendations",
+      "id": "clarify-next-decision",
+      "reason": "La evidencia disponible no justifica fijar una modalidad ni aprobar un cambio.",
+      "sources": [
+        {
+          "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+          "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+        },
+        {
+          "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+          "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+        }
+      ],
+      "summary": "Proponer aplazar selecci\u00f3n expl\u00edcita"
+    }
+  ],
+  "from": {
+    "revision": 1,
+    "sha256": "8b4e487c453a5cf606e8ad80be148f0d2f3a7013cfb188776367dd95e52d263c"
+  },
+  "kind": "vslices-modality-evolution",
+  "outcome": "changed",
+  "reason": "Evaluar fit y l\u00edmites frente a la comprensi\u00f3n y experimentaci\u00f3n existentes; falta delimitar el objetivo de aprendizaje del siguiente trabajo.",
+  "recordedAt": "2026-12-23T06:57:54.347611+00:00",
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Recorrido experimental de Modality Navigator a partir de la evaluaci\u00f3n publicada de Lifecycle; no registro operacional de Vitae",
+    "id": "vitae-modality-evaluation"
+  },
+  "sources": [
+    {
+      "detail": "Estado de evaluaci\u00f3n de Lifecycle, revisi\u00f3n 2: orientaci\u00f3n, propuesta de siguiente participaci\u00f3n y ausencia de referencias de modalidad; no es estado operativo de Vitae.",
+      "locator": "https://github.com/vslices/agent-skills/blob/eeda3e91577929c1f80472f1cc4f84ccfa5288fe/evaluations/lifecycle-navigator/vitae-2026-12-23/lifecycle.json"
+    },
+    {
+      "detail": "Method selecciona seg\u00fan incertidumbre material, viabilidad y pr\u00f3xima decisi\u00f3n responsable; no asigna una modalidad por defecto.",
+      "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/method/modality-selection.md"
+    },
+    {
+      "detail": "Context-First profundiza contexto pertinente cuando insuficiencia material hace fr\u00e1gil una decisi\u00f3n.",
+      "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/context-first.md"
+    },
+    {
+      "detail": "Problem-First parte de problema espec\u00edfico y examina causas, l\u00edmites y mejoras posibles.",
+      "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/problem-first.md"
+    },
+    {
+      "detail": "Slice-First exige una realizaci\u00f3n vertical significativa, aprendizaje observable y riesgo acotado.",
+      "locator": "https://github.com/the-alive-lab/vslices/blob/d10d237aa00e08b9465d44c97473f6dcad393406/products/design/modalities/slice-first.md"
+    }
+  ],
+  "summary": "Contrastar modalidades para la siguiente decisi\u00f3n sin efectuar una selecci\u00f3n",
+  "to": {
+    "revision": 2,
+    "sha256": "8404373051b869abc0e7ba7d5d2e7cb3f3d08c414448e2fa832730e5df1886e9"
+  },
+  "useId": "5b450ad2b45b4ca29a4f05c829aa3a91"
+}

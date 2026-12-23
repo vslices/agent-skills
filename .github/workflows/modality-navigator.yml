@@ -1,0 +1,33 @@
+name: Modality navigator tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/vslices-modality-navigator/**'
+      - 'plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py'
+      - '.agents/plugins/marketplace.json'
+      - 'tests/test_modality_interoperability.py'
+      - 'evaluations/modality-navigator/**'
+      - 'evaluations/lifecycle-navigator/vitae-2026-12-23/**'
+      - '.github/workflows/modality-navigator.yml'
+  pull_request:
+    paths:
+      - 'plugins/vslices-modality-navigator/**'
+      - 'plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py'
+      - '.agents/plugins/marketplace.json'
+      - 'tests/test_modality_interoperability.py'
+      - 'evaluations/modality-navigator/**'
+      - 'evaluations/lifecycle-navigator/vitae-2026-12-23/**'
+      - '.github/workflows/modality-navigator.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s plugins/vslices-modality-navigator/skills/vslices-modality-navigator/scripts -p 'test_*.py' -v
+      - run: python tests/test_modality_interoperability.py -v
