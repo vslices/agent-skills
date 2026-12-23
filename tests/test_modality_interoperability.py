@@ -52,7 +52,7 @@ class Integration(unittest.TestCase):
         self.assertEqual(entry["source"],{"source":"local","path":"./plugins/"+NAME})
         manifest=json.loads((PLUGIN/"plugin.json").read_text())
         self.assertEqual(manifest["name"],NAME)
-        self.assertEqual(manifest["version"],"0.1.0-preview.1")
+        self.assertEqual(manifest["version"],"0.1.0-preview.3")
         frontmatter=(SKILL/"SKILL.md").read_text().split("---",2)[1]
         self.assertRegex(frontmatter,rf"(?m)^name: {NAME}$")
         self.assertRegex(frontmatter,r"(?m)^description: \S")
