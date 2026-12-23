@@ -36,6 +36,104 @@ En este marketplace, la superficie distribuida de una Skill vive en `plugins/<pl
 
 Mantener el punto de entrada suficiente para decidir qué hacer y cuándo profundizar. Las referencias pueden combinar semántica, razones y fuentes; no exigir sus nombres ni cantidad original. Los scripts no sustituyen juicio, evidencia o autoridad. Preferir recursos compartidos con un propietario cuando exista una responsabilidad común comprobada; el uso de un recurso no obliga a ejecutar la Skill que lo distribuye.
 
+## Delegación de operaciones deterministas
+
+**Reservar la inferencia para aquello que realmente requiere inferencia.** Evaluar la delegación de operaciones mecánicas a mecanismos ejecutables cuando reduzca carga cognitiva, consumo de contexto o riesgo de inconsistencias. El agente comprende, interpreta, propone, decide dentro de su autoridad y justifica; el sistema recupera, construye, transforma, valida y persiste conforme a contratos explícitos. Distinguir pruebas del mecanismo de comprobaciones durante su uso. La generación de identificadores y tiempos es mecánica, aunque no necesariamente una función pura.
+
+El siguiente catálogo de 46 operaciones es orientativo, no una lista obligatoria ni una prescripción de 46 scripts. Los precedentes son indicativos: revisión del árbol main c25624291778c83e2b7242a07838db9c99f9a453 y [PR #22](https://github.com/vslices/agent-skills/pull/22), con inspección parcial de interfaces; no auditoría exhaustiva ni pruebas nuevas. Véase [matriz en #20](https://github.com/vslices/agent-skills/issues/20#issuecomment-7982486809).
+
+### Construcción y transformación
+
+| ID | Operación | Precedente | Carga evitada |
+| --- | --- | --- | --- |
+| D01 | Inicialización de estructuras | Docs Standard, Lifecycle | Escribir estructuras vacías |
+| D02 | Generación de identificadores | Lifecycle | Administrar IDs |
+| D03 | Valores por defecto | Docs Standard | Completar campos mecánicos |
+| D04 | Operaciones incrementales | Docs Standard | Regenerar estados completos |
+| D05 | Generación de candidatos | Docs Standard | Copiar información intacta |
+| D06 | Cálculo de diferencias | Lifecycle, Docs Standard | Comparar versiones |
+| D07 | Proyecciones | Docs Standard | Representar información existente |
+| D08 | Conversión de formatos | Semantic Pressure, importación legacy | Transformar estructuras |
+| D09 | Plantillas de entrada | Docs Standard, authoring | Recordar contratos |
+
+### Recuperación y navegación
+
+| ID | Operación | Precedente | Carga evitada |
+| --- | --- | --- | --- |
+| D10 | Inventario | Docs Standard | Explorar archivos |
+| D11 | Búsqueda por ID | Docs Standard | Recorrer colecciones |
+| D12 | Filtrado por propiedades | Knowledge Reader | Leer información irrelevante |
+| D13 | Recuperación parcial | Knowledge Reader | Cargar documentos completos |
+| D14 | Navegación de relaciones | Knowledge Reader | Reconstruir relaciones explícitas |
+| D15 | Resolución de referencias | Development Guide, Docs Standard | Localizar destinos |
+| D16 | Agregación y conteo | Candidato transversal | Contar y calcular |
+| D17 | Ordenamiento | Candidato transversal | Ordenar registros |
+| D18 | Indexación y caché | Knowledge Reader | Repetir procesamiento |
+
+### Validación y diagnóstico
+
+| ID | Operación | Precedente | Carga evitada |
+| --- | --- | --- | --- |
+| D19 | Sintaxis | Lifecycle, Docs Standard | Revisar JSON |
+| D20 | Contratos | Lifecycle, Development Guide | Recordar campos y tipos |
+| D21 | Cardinalidad | Lifecycle | Contar elementos |
+| D22 | Unicidad | Lifecycle | Detectar IDs duplicados |
+| D23 | Integridad referencial | Lifecycle, Docs Standard | Buscar referencias inexistentes |
+| D24 | Invariantes explícitas | Lifecycle | Comprobar reglas estructurales |
+| D25 | Existencia de fuentes | Development Guide | Buscar archivos y fragmentos |
+| D26 | Citas exactas | Docs Standard | Comparar citas |
+| D27 | Diagnósticos | Docs Standard, Development Guide | Elaborar informes mecánicos |
+| D28 | Duplicados exactos | Candidato transversal | Comparar contenido |
+| D29 | Impactos estructurales | Docs Standard | Buscar referencias afectadas |
+
+### Persistencia y continuidad
+
+| ID | Operación | Precedente | Carga evitada |
+| --- | --- | --- | --- |
+| D30 | Revisiones | Lifecycle | Administrar versiones |
+| D31 | Hashes | Lifecycle, Development Guide | Calcular identidades |
+| D32 | Registro temporal | Lifecycle | Generar timestamps |
+| D33 | Evoluciones estructurales | Lifecycle | Construir historial |
+| D34 | Ausencia de cambios | Lifecycle | Comparar estados |
+| D35 | Protección contra escrituras obsoletas | Lifecycle, Docs Standard | Comprobar versiones |
+| D36 | Escritura atómica por archivo | Lifecycle, Docs Standard | Gestionar temporales |
+| D37 | Reconstrucción histórica | Lifecycle | Reproducir evoluciones |
+| D38 | Recuperación de interrupciones | Lifecycle | Reparar escrituras parciales |
+| D39 | Auditoría integral | Candidato a ampliar | Verificar cadenas |
+| D40 | Migración estructural | Semantic Pressure, importación legacy | Adaptar formatos |
+
+### Verificación de realizaciones
+
+| ID | Operación | Precedente | Carga evitada |
+| --- | --- | --- | --- |
+| D41 | Inspección de metadatos | Development Guide | Revisar declaraciones |
+| D42 | Artefactos referenciados | Development Guide | Localizar realizaciones |
+| D43 | Ejecución de pruebas | CI | Verificar casos |
+| D44 | Comparación de resultados esperados | Regresión | Interpretar igualdades exactas |
+| D45 | Medición de rendimiento | Knowledge Reader | Calcular tiempos |
+| D46 | Reportes estructurados | Development Guide, Docs Standard | Consolidar verificaciones |
+
+### Criterios de incorporación
+
+Considerar determinismo dadas las entradas y condiciones del entorno, frecuencia, carga cognitiva, consumo de contexto, riesgo, reutilización, coste de construcción y mantenimiento, y autonomía. Preferir mecanismos existentes cuando su contrato corresponda; no imponer un motor común. No automatizar suficiencia semántica, selección de modalidad o cierre de iteración por mera estructura. Los diagnósticos estructurales no acreditan verdad ni autoridad.
+
+### Aplicación inicial a los navegadores
+
+| Operación | Lifecycle | Modality |
+| --- | --- | --- |
+| Inicialización automática | Incorporar | Incorporar |
+| Edición incremental | Incorporar | Incorporar |
+| Generación de candidatos | Ampliar | Incorporar |
+| Consultas parciales | Incorporar | Incorporar |
+| Inventario | Incorporar | Según necesidad |
+| Diagnósticos | Ampliar | Incorporar |
+| Evoluciones | Existente | Incorporar |
+| Reconstrucción | Existente | Incorporar |
+| Auditoría integral | Ampliar | Incorporar |
+| Procedencia | Ampliar | Incorporar |
+
+Prioridades propuestas, no bloqueos de publicación. Contrastar posteriormente operación × Skill, distinguiendo implementada, ampliable, necesaria, no aplica y no verificada.
+
 ## Garantías condicionales
 
 ### Entradas, salidas y composición
