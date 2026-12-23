@@ -19,7 +19,7 @@ When a pertinent skill cannot be discovered, loaded, invoked or executed as requ
 
 At contextual skill activation, attempt complete resource materialization and verify operability as required. If the harness is insufficient, apply [resource recovery](protocols/resource-recovery.md) before abandoning the contribution. Report native limitations even when recovery succeeds; distinguish recovered execution from native execution.
 
-When publishing artifacts generated or validated by executable mechanisms, apply [integral artifact publication](protocols/artifact-publication.md). Preserve verified bytes across capability boundaries; do not silently reproduce payloads through inference. Verify staged objects before committing and verify the published destination.
+When preserving, recovering or publishing artifacts generated or validated by executable mechanisms, apply [integral artifact publication](protocols/artifact-publication.md). Preserve verified bytes across capability boundaries; do not silently reproduce payloads through inference. Verify staged objects before committing and verify the published destination.
 
 ## Continuity
 Recover existing efforts before inventing new ones. Preserve material changes in appropriate authorized knowledge and participation surfaces, with attribution and provenance. Reconstruct current situation, pertinent trajectory and commitments rather than blindly resuming the last activity. Do not transfer identity or authority across actors or sessions. Do not require a central memory store.
