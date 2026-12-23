@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "vslices-development-guide",
-  "version": "0.1.0-preview.6",
-  "description": "Organización interna del desarrollo con VSlices Framework.",
+  "name": "vslices-participation",
+  "version": "0.1.0-preview.1",
+  "description": "VSlices participation: distribución de capacidades independientes.",
   "author": {
     "name": "VSlices"
   },
@@ -10,8 +10,8 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "VSlices Development Guide",
-        "shortDescription": "Organización interna de desarrollo VSlices",
+        "displayName": "VSlices Participation",
+        "shortDescription": "Capacidades de participation",
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg"
       }

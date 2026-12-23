@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "vslices-semantic-pressure",
+      "name": "vslices-participation",
       "source": {
         "source": "local",
-        "path": "./plugins/vslices-semantic-pressure"
+        "path": "./plugins/vslices-participation"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,10 +17,10 @@
       "category": "Productivity"
     },
     {
-      "name": "vslices-docs-standard",
+      "name": "vslices-knowledge",
       "source": {
         "source": "local",
-        "path": "./plugins/vslices-docs-standard"
+        "path": "./plugins/vslices-knowledge"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -29,10 +29,10 @@
       "category": "Productivity"
     },
     {
-      "name": "vslices-work-semantics-modeling",
+      "name": "vslices-modeling",
       "source": {
         "source": "local",
-        "path": "./plugins/vslices-work-semantics-modeling"
+        "path": "./plugins/vslices-modeling"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -41,118 +41,10 @@
       "category": "Productivity"
     },
     {
-      "name": "vslices-system-realizations-modeling",
+      "name": "vslices-development",
       "source": {
         "source": "local",
-        "path": "./plugins/vslices-system-realizations-modeling"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-knowledge-reader",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-knowledge-reader"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-spaces-development",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-spaces-development"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-feature-development",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-feature-development"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-architecture-guide",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-architecture-guide"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-development-guide",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-development-guide"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-capability-development",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-capability-development"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-lifecycle-navigator",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-lifecycle-navigator"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-modality-navigator",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-modality-navigator"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "vslices-participation-guide",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vslices-participation-guide"
+        "path": "./plugins/vslices-development"
       },
       "policy": {
         "installation": "AVAILABLE",
