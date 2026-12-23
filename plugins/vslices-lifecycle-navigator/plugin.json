@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vslices-lifecycle-navigator",
+  "version": "0.1.0-preview.1",
+  "description": "Orientación y mantenimiento del estado y evolución del ciclo de vida de VSlices.",
+  "author": {
+    "name": "VSlices"
+  },
+  "repository": "https://github.com/vslices/agent-skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VSlices Lifecycle Navigator",
+        "shortDescription": "Orientación y continuidad del ciclo de vida"
+      }
+    }
+  }
+}
