@@ -16,3 +16,15 @@
 | No compatible transfer | Report blocker without inferential reconstruction |
 
 These are acceptance scenarios, not claims of executed tests.
+
+## Checkpoint acceptance additions (#40)
+- Raw binary upload, local deletion, materialization and SHA-256 comparison: observed pass for 113578 bytes.
+- Fresh execution/session recovery with manifest and original scripts: pending.
+- Four validated increments with delayed canonical publication: pending.
+- Missing/corrupt/divergent checkpoint rejection: pending.
+- Canonical GitHub-to-runtime exact byte recovery: pending.
+- Verified publication and retirement of owned checkpoints: pending.
+
+- Canonical file absent from Library and no deterministic direct bridge: request exact original upload, verify canonical object identity, checkpoint in Library, then resume; pending end-to-end test.
+- Space visualization bridge: observed failure at reference interoperability; not an accepted recovery mechanism.
+- Recovery of an already checkpointed file must not require repeated user upload; pending fresh-session test.
