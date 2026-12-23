@@ -9,10 +9,11 @@ Incorporación de `vslices-lifecycle-navigator` al catálogo como capacidad ató
 - [Plugin](../plugins/vslices-lifecycle-navigator/plugin.json) y [Skill](../plugins/vslices-lifecycle-navigator/skills/vslices-lifecycle-navigator/SKILL.md).
 - [Contrato preview](../plugins/vslices-lifecycle-navigator/skills/vslices-lifecycle-navigator/references/state-and-evolution.md), [semántica](../plugins/vslices-lifecycle-navigator/skills/vslices-lifecycle-navigator/references/lifecycle.md) y [casos](../plugins/vslices-lifecycle-navigator/skills/vslices-lifecycle-navigator/EVALUATION.md).
 - [Marketplace](../.agents/plugins/marketplace.json), [README](../README.md), [CI](../.github/workflows/lifecycle-navigator.yml) y [prueba de interoperabilidad](../tests/test_lifecycle_interoperability.py).
+- [Recorrido de evaluación Vitae](../evaluations/lifecycle-navigator/vitae-2026-12-23/README.md).
 
 ## Por qué se hicieron
 
-[#18](https://github.com/vslices/agent-skills/issues/18) requiere recuperar, revisar y mantener una dimensión viva sin confundir Orientation de Method con fase de Design. [#20](https://github.com/vslices/agent-skills/issues/20) requiere separar estado y evolución como evidencia para documentación. Es incorrecto reiniciar comprensión o fabricar estado histórico por falta de un archivo.
+[#18](https://github.com/vslices/agent-skills/issues/18) requiere recuperar, revisar y mantener una dimensión viva sin confundir Orientation de Method con fase de Design. [#20](https://github.com/vslices/agent-skills/issues/20) requiere separar estado y evolución como evidencia para documentación. El escenario Vitae tiene conocimiento propio y trabajo experimental pero no un MVP planificado; es incorrecto reiniciar comprensión o fabricar estado histórico por falta de un archivo.
 
 ## Cómo resuelven el problema
 
@@ -37,6 +38,6 @@ Decisiones de realización para probar: ruta relativa por defecto .vslices/lifec
 
 ## Estado y verificación
 
-13 pruebas unitarias y 2 pruebas de interoperabilidad/distribución pasaron localmente en Python 3.12. Validación estructural de SKILL.md con quick_validate correcta. Consumo genérico por el mecanismo real de procedencia de Docs Standard: resolución exacta y rechazo de una instantánea alterada. Se incluyó CI para repetir las pruebas.
+13 pruebas unitarias y 3 pruebas de interoperabilidad/distribución y salidas experimentales pasaron localmente en Python 3.12. Validación estructural de SKILL.md con quick_validate correcta. Consumo genérico por el mecanismo real de procedencia de Docs Standard: resolución exacta y rechazo de una instantánea alterada. Se incluyó CI para repetir las pruebas.
 
-Pendientes de evaluación publicable: desempeño conductual con/sin Skill, instalación efectiva, nueva sesión de agente, documento generado por Docs Standard, contraste en los escenarios de #18 y revisión del contrato. No cerrar #18/#20 por existir esta realización.
+Recorrido manual de Vitae con fuentes reales y procesos independientes de CLI (no agentes independientes): inicialización, revisión, no-op y replay congruente. Se conserva como evidencia experimental, no estado de producto. Pendientes de evaluación: desempeño conductual con/sin Skill, instalación efectiva, nueva sesión de agente, documento generado por Docs Standard, contraste Serviu y revisión del contrato. No cerrar #18/#20 por existir esta realización.

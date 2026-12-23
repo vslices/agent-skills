@@ -45,6 +45,24 @@ class LifecycleIntegration(unittest.TestCase):
                     continue
                 self.assertTrue((source.parent / target.split("#", 1)[0]).is_file(), (source, target))
 
+    def test_published_vitae_walkthrough_outputs(self):
+        directory = ROOT / "evaluations/lifecycle-navigator/vitae-2026-12-23"
+        state_path = directory / "lifecycle.json"
+        history = [(p, lc.load(p)) for p in (directory / "lifecycle-evolution").glob("*.json")]
+        history.sort(key=lambda pair: (pair[1]["to"]["revision"],
+                     pair[1]["outcome"] == "unchanged", pair[1]["recordedAt"], pair[1]["useId"]))
+        self.assertEqual([event["outcome"] for _, event in history], ["initialized", "changed", "unchanged"])
+        self.assertEqual(lc.from_history([p for p, _ in history]), lc.read(state_path)["state"])
+        self.assertEqual(lc.read(state_path)["state"]["scope"]["id"], "vitae-evaluation")
+        self.assertEqual(history[-1][1]["from"], history[-1][1]["to"])
+        self.assertEqual(history[-1][1]["changes"], [])
+        p, event = history[1]
+        change_idx = next(i for i, c in enumerate(event["changes"])
+                          if c["collection"] == "nextParticipation")
+        ref = provenance.cite_json("json", p.name, event, f"/changes/{change_idx}/after")
+        self.assertEqual(provenance.resolve_json(ref, event)["kind"], "proposal")
+        provenance.validate_sources([ref], [(p.name, event)])
+
     def test_real_evolution_as_generic_documentary_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "lifecycle.json"

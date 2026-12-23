@@ -1,0 +1,210 @@
+{
+  "actor": "Limen \u2014 Development (recorrido de evaluaci\u00f3n, no estado operacional)",
+  "changes": [
+    {
+      "after": {
+        "claims": [
+          {
+            "attributedTo": "Vitae, documento de alcance",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              }
+            ],
+            "text": "Existe definici\u00f3n documental del prop\u00f3sito, responsabilidades y l\u00edmites del producto."
+          },
+          {
+            "attributedTo": "Hern\u00e1n / issue #18",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "El escenario declara PoCs existentes y ausencia de planificaci\u00f3n del MVP."
+          },
+          {
+            "attributedTo": "Limen \u2014 Development",
+            "kind": "interpretation",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              },
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "Existe comprensi\u00f3n relevante reutilizable; no corresponde reiniciar Understanding por la sola incorporaci\u00f3n del navegador. No se ha establecido identidad ni cierre de una iteraci\u00f3n de Design."
+          },
+          {
+            "attributedTo": "Vitae, cierre del benchmark sem\u00e1ntico",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+              }
+            ],
+            "text": "El benchmark local documenta comparaci\u00f3n de configuraciones y candidatos para m\u00e1s validaci\u00f3n; no acredita implementaci\u00f3n completa ni aptitud autom\u00e1tica para producci\u00f3n."
+          },
+          {
+            "attributedTo": "Limen \u2014 Development",
+            "kind": "interpretation",
+            "sources": [
+              {
+                "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+              }
+            ],
+            "text": "La experimentaci\u00f3n aporta evidencia de Building y Validating sobre el trabajo de investigaci\u00f3n; no demuestra cierre de una iteraci\u00f3n de producto ni selecci\u00f3n de modalidad."
+          }
+        ],
+        "iterationIds": [],
+        "perspective": "actor",
+        "subject": "Limen \u2014 Development"
+      },
+      "before": {
+        "claims": [
+          {
+            "attributedTo": "Vitae, documento de alcance",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              }
+            ],
+            "text": "Existe definici\u00f3n documental del prop\u00f3sito, responsabilidades y l\u00edmites del producto."
+          },
+          {
+            "attributedTo": "Hern\u00e1n / issue #18",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "El escenario declara PoCs existentes y ausencia de planificaci\u00f3n del MVP."
+          },
+          {
+            "attributedTo": "Limen \u2014 Development",
+            "kind": "interpretation",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              },
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "Existe comprensi\u00f3n relevante reutilizable; no corresponde reiniciar Understanding por la sola incorporaci\u00f3n del navegador. No se ha establecido identidad ni cierre de una iteraci\u00f3n de Design."
+          }
+        ],
+        "iterationIds": [],
+        "perspective": "actor",
+        "subject": "Limen \u2014 Development"
+      },
+      "collection": "orientations",
+      "id": "limen",
+      "reason": "La lectura del benchmark aporta restricciones y l\u00edmites de realizaci\u00f3n; no convierte experimento en iteraci\u00f3n de producto.",
+      "sources": [
+        {
+          "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+        },
+        {
+          "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+        }
+      ],
+      "summary": "A\u00f1adir observaciones y distinguir evidencia experimental de cierre de producto."
+    },
+    {
+      "after": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "proposal",
+        "sources": [
+          {
+            "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+          },
+          {
+            "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+            "locator": "https://github.com/vslices/agent-skills/issues/18"
+          },
+          {
+            "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+          }
+        ],
+        "text": "Aprovechar las restricciones y evidencia experimental disponibles para delimitar un objetivo verificable de MVP, separar pendientes de investigaci\u00f3n y decidir qu\u00e9 realizaciones son necesarias, sin asumir modelos aptos para aceptaci\u00f3n autom\u00e1tica."
+      },
+      "before": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "proposal",
+        "sources": [
+          {
+            "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+          },
+          {
+            "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+            "locator": "https://github.com/vslices/agent-skills/issues/18"
+          }
+        ],
+        "text": "Examinar qu\u00e9 objetivo y l\u00edmites tendr\u00eda una primera realizaci\u00f3n/MVP y qu\u00e9 decisiones provisionales son necesarias; no comprometer alcance sin autoridad ni asumir modalidad."
+      },
+      "collection": "nextParticipation",
+      "id": "planning-scope",
+      "reason": "La lectura del benchmark aporta restricciones y l\u00edmites de realizaci\u00f3n; no convierte experimento en iteraci\u00f3n de producto.",
+      "sources": [
+        {
+          "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+        },
+        {
+          "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+        }
+      ],
+      "summary": "Revisar propuesta de Planning a partir del benchmark."
+    }
+  ],
+  "from": {
+    "revision": 1,
+    "sha256": "897f5daf0bbde76653017c0110b6b8fc13e3cb5df11174bd1a6acb3b4ce2ae81"
+  },
+  "kind": "vslices-lifecycle-evolution",
+  "outcome": "changed",
+  "reason": "La lectura del benchmark aporta restricciones y l\u00edmites de realizaci\u00f3n; no convierte experimento en iteraci\u00f3n de producto.",
+  "recordedAt": "2026-12-23T06:27:48.575919+00:00",
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Recorrido de evaluaci\u00f3n del Lifecycle Navigator, no registro operacional del producto Vitae",
+    "id": "vitae-evaluation"
+  },
+  "sources": [
+    {
+      "detail": "Cierre de evaluaci\u00f3n experimental de 3456 ejecuciones; candidatos para validaci\u00f3n m\u00f3vil/navegador, no producci\u00f3n sin revisi\u00f3n; sin evaluaci\u00f3n humana independiente.",
+      "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md"
+    },
+    {
+      "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+      "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+    }
+  ],
+  "summary": "Incorporar evidencia experimental y revisar la participaci\u00f3n propuesta.",
+  "to": {
+    "revision": 2,
+    "sha256": "8bde7507fc70ce80bf73a15434a45b8273c38d20b3cb87f6355fd17e5d762791"
+  },
+  "useId": "d895a3ef46dd4fb5a6179c68229be90a"
+}

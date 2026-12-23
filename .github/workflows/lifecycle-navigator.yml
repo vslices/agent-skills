@@ -7,6 +7,7 @@ on:
       - 'plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py'
       - '.agents/plugins/marketplace.json'
       - 'tests/test_lifecycle_interoperability.py'
+      - 'evaluations/lifecycle-navigator/**'
       - '.github/workflows/lifecycle-navigator.yml'
   pull_request:
     paths:
@@ -14,6 +15,7 @@ on:
       - 'plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py'
       - '.agents/plugins/marketplace.json'
       - 'tests/test_lifecycle_interoperability.py'
+      - 'evaluations/lifecycle-navigator/**'
       - '.github/workflows/lifecycle-navigator.yml'
 permissions:
   contents: read
