@@ -5,6 +5,8 @@ description: Descubrir, navegar, reconstruir y mantener continuidad situada de e
 
 # VSlices Participation Navigator
 
+Version: `0.1.0-preview.2`
+
 Un esfuerzo es una unidad de continuidad del trabajo, no necesariamente un proyecto, ticket, fase o sesión. Puede iniciarse o descubrirse. Registrar trabajo no lo constituye ni obliga a continuarlo. La participación es una relación situada y la contribución es un aporte ocurrido, con atribución diferenciada. Consultar [semántica](references/semantics.md) para distinguir estos conceptos y sus límites.
 
 ## Orientación de uso
