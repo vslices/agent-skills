@@ -1,0 +1,35 @@
+name: Participation navigator tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/vslices-participation/skills/vslices-participation-navigator/**'
+      - 'plugins/vslices-knowledge/skills/vslices-docs-standard/scripts/provenance.py'
+      - '.agents/plugins/marketplace.json'
+      - 'plugins/vslices-participation/plugin.json'
+      - 'tests/skill_location.py'
+      - 'tests/test_participation_interoperability.py'
+      - 'evaluations/participation-navigator/**'
+      - '.github/workflows/participation-navigator.yml'
+  pull_request:
+    paths:
+      - 'plugins/vslices-participation/skills/vslices-participation-navigator/**'
+      - 'plugins/vslices-knowledge/skills/vslices-docs-standard/scripts/provenance.py'
+      - '.agents/plugins/marketplace.json'
+      - 'plugins/vslices-participation/plugin.json'
+      - 'tests/skill_location.py'
+      - 'tests/test_participation_interoperability.py'
+      - 'evaluations/participation-navigator/**'
+      - '.github/workflows/participation-navigator.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s "$(python tests/skill_location.py vslices-participation-navigator)/scripts" -p 'test_*.py' -v
+      - run: python tests/test_participation_interoperability.py -v

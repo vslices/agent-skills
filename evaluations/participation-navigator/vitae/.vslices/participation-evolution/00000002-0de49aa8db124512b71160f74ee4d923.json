@@ -1,0 +1,105 @@
+{
+  "actor": {
+    "id": "recorder",
+    "name": "Fixture recorder"
+  },
+  "changes": [
+    {
+      "after": {
+        "description": "Synthetic representation; no real commitment asserted",
+        "id": "effort",
+        "name": "Vitae \u2014 primera realizaci\u00f3n",
+        "origin": {
+          "attributedTo": [
+            "person"
+          ],
+          "description": "Synthetic recognition",
+          "kind": "discovered",
+          "recognizedAt": "2026-12-20",
+          "recordedAt": "2026-12-23",
+          "references": [
+            {
+              "locator": "fixture:synthetic-evidence"
+            }
+          ],
+          "startedAt": null
+        },
+        "purpose": {
+          "claimId": "claim",
+          "kind": "reference"
+        },
+        "references": [
+          {
+            "description": "Context only",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md"
+          }
+        ],
+        "status": "paused"
+      },
+      "before": {
+        "description": "Synthetic representation; no real commitment asserted",
+        "id": "effort",
+        "name": "Vitae \u2014 primera realizaci\u00f3n",
+        "origin": {
+          "attributedTo": [
+            "person"
+          ],
+          "description": "Synthetic recognition",
+          "kind": "discovered",
+          "recognizedAt": "2026-12-20",
+          "recordedAt": "2026-12-23",
+          "references": [
+            {
+              "locator": "fixture:synthetic-evidence"
+            }
+          ],
+          "startedAt": null
+        },
+        "purpose": {
+          "claimId": "claim",
+          "kind": "reference"
+        },
+        "references": [
+          {
+            "description": "Context only",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md"
+          }
+        ],
+        "status": "active"
+      },
+      "collection": "efforts",
+      "entityId": "effort",
+      "reason": "Synthetic decision",
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ]
+    }
+  ],
+  "from": {
+    "digest": "b30e34283d1de382bf773344bdb3e7277b73bc291a54d21532e8d2ded2d7cd52",
+    "revision": 1
+  },
+  "id": "evolution-0de49aa8db124512b71160f74ee4d923",
+  "kind": "vslices-participation-evolution",
+  "outcome": "changed",
+  "reason": "Fixture",
+  "recordedAt": "2026-12-23T11:01:59.904070+00:00",
+  "references": [
+    {
+      "locator": "fixture:synthetic-evidence"
+    }
+  ],
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Vitae \u2014 synthetic contract evaluation plus bounded evidence; not operational state"
+  },
+  "stateId": "fixture-vitae",
+  "summary": "Synthetic pause without automatic participation change",
+  "to": {
+    "digest": "399b8019590989e6529dc1c9bcab4ea1964935896f14a88d79e8d6d59951b167",
+    "revision": 2
+  },
+  "useId": "0de49aa8db124512b71160f74ee4d923"
+}

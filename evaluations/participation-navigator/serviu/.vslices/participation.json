@@ -1,0 +1,194 @@
+{
+  "actors": {
+    "serviu-other": {
+      "description": "Synthetic actor",
+      "id": "serviu-other",
+      "kind": "human",
+      "name": "Fixture person",
+      "references": []
+    },
+    "serviu-person": {
+      "description": "Synthetic actor",
+      "id": "serviu-person",
+      "kind": "human",
+      "name": "Fixture person",
+      "references": []
+    }
+  },
+  "claims": {
+    "serviu-claim": {
+      "attributedTo": [
+        "serviu-person"
+      ],
+      "description": "Synthetic proposal: review continuity before selecting next action",
+      "id": "serviu-claim",
+      "kind": "proposal",
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ]
+    }
+  },
+  "contributions": {
+    "serviu-contrib": {
+      "attributions": [
+        {
+          "actorId": "serviu-person",
+          "description": "Dise\u00f1o"
+        },
+        {
+          "actorId": "serviu-other",
+          "description": "Review"
+        }
+      ],
+      "description": "Synthetic review of constraints with separated attribution",
+      "effortId": "serviu-effort",
+      "id": "serviu-contrib",
+      "intention": null,
+      "kind": "experiment",
+      "occurredAt": {
+        "description": null,
+        "from": "2026-12-20",
+        "to": "2026-12-22"
+      },
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ],
+      "result": "Unsuccessful"
+    }
+  },
+  "efforts": {
+    "serviu-effort": {
+      "description": "Synthetic representation; no real commitment asserted",
+      "id": "serviu-effort",
+      "name": "SERVIU \u2014 continuidad de entrega",
+      "origin": {
+        "attributedTo": [
+          "serviu-person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "purpose": {
+        "claimId": "serviu-claim",
+        "kind": "reference"
+      },
+      "references": [
+        {
+          "description": "Context only",
+          "locator": "https://github.com/vslices/agent-skills/issues/24"
+        }
+      ],
+      "status": "paused"
+    },
+    "serviu-other-effort": {
+      "description": "Synthetic representation; no real commitment asserted",
+      "id": "serviu-other-effort",
+      "name": "SERVIU \u2014 revisi\u00f3n de restricciones",
+      "origin": {
+        "attributedTo": [
+          "serviu-person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "purpose": {
+        "claimId": "serviu-claim",
+        "kind": "reference"
+      },
+      "references": [
+        {
+          "description": "Context only",
+          "locator": "https://github.com/vslices/agent-skills/issues/24"
+        }
+      ],
+      "status": "active"
+    }
+  },
+  "id": "fixture-serviu",
+  "kind": "vslices-participation",
+  "participations": {
+    "serviu-part": {
+      "actorId": "serviu-person",
+      "authority": [],
+      "commitments": [
+        {
+          "claimId": "serviu-claim",
+          "kind": "reference"
+        }
+      ],
+      "description": "Synthetic participation",
+      "effortId": "serviu-effort",
+      "id": "serviu-part",
+      "origin": {
+        "attributedTo": [
+          "serviu-person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ],
+      "responsibilities": [],
+      "roles": [
+        {
+          "kind": "inline",
+          "value": {
+            "description": "Dise\u00f1o"
+          }
+        }
+      ],
+      "status": "active"
+    }
+  },
+  "relations": {
+    "serviu-rel": {
+      "attributedTo": [
+        "serviu-person"
+      ],
+      "description": "Synthetic dependency",
+      "id": "serviu-rel",
+      "kind": "dependsOn",
+      "references": [],
+      "sourceEffortId": "serviu-effort",
+      "targetEffortId": "serviu-other-effort",
+      "validFrom": "2026-12-20",
+      "validUntil": null
+    }
+  },
+  "revision": 2,
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "SERVIU \u2014 synthetic contract evaluation only"
+  }
+}

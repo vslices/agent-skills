@@ -1,0 +1,4 @@
+interface:
+  display_name: "VSlices Participation Navigator"
+  short_description: "Navega y conserva continuidad situada del trabajo."
+  default_prompt: "Usa $vslices-participation-navigator para recuperar o mantener esfuerzos, participaciones y contribuciones con procedencia."

@@ -1,0 +1,271 @@
+{
+  "actors": {
+    "other": {
+      "description": "Synthetic actor",
+      "id": "other",
+      "kind": "human",
+      "name": "Fixture person",
+      "references": []
+    },
+    "person": {
+      "description": "Synthetic actor",
+      "id": "person",
+      "kind": "human",
+      "name": "Fixture person",
+      "references": []
+    },
+    "vitae-evaluation-author": {
+      "description": "Identificador de atribuci\u00f3n tal como figura en el informe; no implica autoridad ni compromiso.",
+      "id": "vitae-evaluation-author",
+      "kind": "inferential",
+      "name": "Limen \u2014 Development",
+      "references": [
+        {
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md",
+          "revision": "e146a4a5fbb9839538cfa1d71e5960f621f177ca",
+          "selector": "L1-L14"
+        }
+      ]
+    }
+  },
+  "claims": {
+    "claim": {
+      "attributedTo": [
+        "person"
+      ],
+      "description": "Synthetic proposal: review continuity before selecting next action",
+      "id": "claim",
+      "kind": "proposal",
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ]
+    },
+    "vitae-scope-observation": {
+      "attributedTo": [],
+      "description": "El documento de alcance establece prop\u00f3sito y autoridad personal; contempla persistencia local por defecto y modo ef\u00edmero. No acredita una realizaci\u00f3n terminada.",
+      "id": "vitae-scope-observation",
+      "kind": "observed",
+      "references": [
+        {
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md",
+          "revision": "e146a4a5fbb9839538cfa1d71e5960f621f177ca",
+          "selector": "L19-L42"
+        }
+      ]
+    }
+  },
+  "contributions": {
+    "contrib": {
+      "attributions": [
+        {
+          "actorId": "person",
+          "description": "Dise\u00f1o"
+        },
+        {
+          "actorId": "other",
+          "description": "Review"
+        }
+      ],
+      "description": "Synthetic experiment with separated attribution",
+      "effortId": "effort",
+      "id": "contrib",
+      "intention": null,
+      "kind": "experiment",
+      "occurredAt": {
+        "description": null,
+        "from": "2026-12-20",
+        "to": "2026-12-22"
+      },
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ],
+      "result": "Unsuccessful"
+    },
+    "vitae-benchmark-report": {
+      "attributions": [
+        {
+          "actorId": "vitae-evaluation-author",
+          "description": "Evaluaci\u00f3n seg\u00fan atribuci\u00f3n expl\u00edcita del informe."
+        }
+      ],
+      "description": "Informe de evaluaci\u00f3n sem\u00e1ntica fechado 20 de diciembre que identifica a Limen \u2014 Development como evaluador.",
+      "effortId": "vitae-benchmark-observed",
+      "id": "vitae-benchmark-report",
+      "intention": null,
+      "kind": "review",
+      "occurredAt": null,
+      "references": [
+        {
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md",
+          "revision": "e146a4a5fbb9839538cfa1d71e5960f621f177ca",
+          "selector": "L1-L14"
+        }
+      ],
+      "result": "El informe registra 3.456 ejecuciones \u00fanicas y explicita que el juicio no fue una revisi\u00f3n humana independiente ni ciega."
+    }
+  },
+  "efforts": {
+    "effort": {
+      "description": "Synthetic representation; no real commitment asserted",
+      "id": "effort",
+      "name": "Vitae \u2014 primera realizaci\u00f3n",
+      "origin": {
+        "attributedTo": [
+          "person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "purpose": {
+        "claimId": "claim",
+        "kind": "reference"
+      },
+      "references": [
+        {
+          "description": "Context only",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md"
+        }
+      ],
+      "status": "paused"
+    },
+    "other-effort": {
+      "description": "Synthetic representation; no real commitment asserted",
+      "id": "other-effort",
+      "name": "Vitae \u2014 experimentaci\u00f3n",
+      "origin": {
+        "attributedTo": [
+          "person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "purpose": {
+        "claimId": "claim",
+        "kind": "reference"
+      },
+      "references": [
+        {
+          "description": "Context only",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md"
+        }
+      ],
+      "status": "active"
+    },
+    "vitae-benchmark-observed": {
+      "description": "Esfuerzo reconocido retrospectivamente desde el informe de evaluaci\u00f3n. Estado de continuaci\u00f3n desconocido; no equivale al MVP.",
+      "id": "vitae-benchmark-observed",
+      "name": "Vitae \u2014 benchmark sem\u00e1ntico local",
+      "origin": {
+        "attributedTo": [],
+        "description": "Reconocido desde evidencia documental; no se infiere intenci\u00f3n original.",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-23",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md",
+            "revision": "e146a4a5fbb9839538cfa1d71e5960f621f177ca",
+            "selector": "L1-L14"
+          }
+        ],
+        "startedAt": null
+      },
+      "purpose": null,
+      "references": [
+        {
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/research/small-models/experiments/2026-12-20-ollama-semantic-benchmark/README.md",
+          "revision": "e146a4a5fbb9839538cfa1d71e5960f621f177ca",
+          "selector": "L1-L14"
+        }
+      ],
+      "status": "unknown"
+    }
+  },
+  "id": "fixture-vitae",
+  "kind": "vslices-participation",
+  "participations": {
+    "part": {
+      "actorId": "person",
+      "authority": [],
+      "commitments": [
+        {
+          "claimId": "claim",
+          "kind": "reference"
+        }
+      ],
+      "description": "Synthetic participation",
+      "effortId": "effort",
+      "id": "part",
+      "origin": {
+        "attributedTo": [
+          "person"
+        ],
+        "description": "Synthetic recognition",
+        "kind": "discovered",
+        "recognizedAt": "2026-12-20",
+        "recordedAt": "2026-12-23",
+        "references": [
+          {
+            "locator": "fixture:synthetic-evidence"
+          }
+        ],
+        "startedAt": null
+      },
+      "references": [
+        {
+          "locator": "fixture:synthetic-evidence"
+        }
+      ],
+      "responsibilities": [],
+      "roles": [
+        {
+          "kind": "inline",
+          "value": {
+            "description": "Dise\u00f1o"
+          }
+        }
+      ],
+      "status": "active"
+    }
+  },
+  "relations": {
+    "rel": {
+      "attributedTo": [
+        "person"
+      ],
+      "description": "Synthetic dependency",
+      "id": "rel",
+      "kind": "dependsOn",
+      "references": [],
+      "sourceEffortId": "effort",
+      "targetEffortId": "other-effort",
+      "validFrom": "2026-12-20",
+      "validUntil": null
+    }
+  },
+  "revision": 2,
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Vitae \u2014 synthetic contract evaluation plus bounded evidence; not operational state"
+  }
+}
