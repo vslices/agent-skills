@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-docs-standard",
-  "version": "0.1.0-preview.3",
+  "version": "0.1.0-preview.4",
   "description": "Realizar o continuar una continuidad documental usando VSlices Docs Standard cuando el usuario solicita documentar conocimiento, organizar artefactos o ejecutar un Continuity Path.",
   "author": {
     "name": "VSlices"
@@ -11,7 +11,9 @@
     "com.openai": {
       "interface": {
         "displayName": "VSlices Docs Standard",
-        "shortDescription": "Realizar o continuar una continuidad documental usando VSlices Docs Standard cuando el usuario solicita documentar conocimiento, organizar artefactos o ejecutar un Continuity Path."
+        "shortDescription": "Realizar o continuar una continuidad documental usando VSlices Docs Standard cuando el usuario solicita documentar conocimiento, organizar artefactos o ejecutar un Continuity Path.",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   }

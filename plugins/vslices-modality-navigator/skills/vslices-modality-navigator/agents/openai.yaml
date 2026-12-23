@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
   display_name: "VSlices Modality Navigator"
   short_description: "Selección y continuidad de modalidad"
   default_prompt: "Usa $vslices-modality-navigator para recuperar y reconsiderar justificadamente la modalidad de este alcance."

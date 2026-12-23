@@ -1,3 +1,5 @@
 interface:
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
   display_name: "LanguageExt Development"
   short_description: "Compose functional results and effects using verified LanguageExt APIs"

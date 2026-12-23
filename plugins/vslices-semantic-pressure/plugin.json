@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-semantic-pressure",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "description": "Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente.",
   "author": {
     "name": "VSlices"
@@ -11,7 +11,9 @@
     "com.openai": {
       "interface": {
         "displayName": "VSlices Semantic Pressure",
-        "shortDescription": "Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente."
+        "shortDescription": "Aplicar deliberadamente Semantic Pressure de VSlices cuando el usuario solicita iniciar o continuar esa exploración sobre una orientación de resolución, una continuidad o un contexto incrementable existente.",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   }

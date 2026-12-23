@@ -1,3 +1,5 @@
 interface:
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
   display_name: "VSlices System Realizations Modeling"
   short_description: "Modelado colaborativo de system realizations"

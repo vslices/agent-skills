@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-system-realizations-modeling",
-  "version": "0.1.0-preview.3",
+  "version": "0.1.0-preview.4",
   "description": "Modelar realizaciones de sistemas mediante Spaces, Features, Capabilities y su organización semántica, secuencial y arquitectónica.",
   "author": {
     "name": "VSlices"
@@ -11,7 +11,9 @@
     "com.openai": {
       "interface": {
         "displayName": "VSlices System Realizations Modeling",
-        "shortDescription": "Modelar realizaciones de sistemas mediante Spaces, Features, Capabilities y su organización semántica, secuencial y arquitectónica."
+        "shortDescription": "Modelar realizaciones de sistemas mediante Spaces, Features, Capabilities y su organización semántica, secuencial y arquitectónica.",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   }

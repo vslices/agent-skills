@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-capability-development",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "description": "Realizar contratos y proveedores de capacidades y verificar obligaciones de implementación.",
   "author": {
     "name": "VSlices"
@@ -11,7 +11,9 @@
     "com.openai": {
       "interface": {
         "displayName": "VSlices Capability Development",
-        "shortDescription": "Realizar capacidades y verificar sus proveedores"
+        "shortDescription": "Realizar capacidades y verificar sus proveedores",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   }

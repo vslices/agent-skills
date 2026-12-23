@@ -1,3 +1,5 @@
 interface:
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
   display_name: "VSlices Spaces Development"
   short_description: "Model semantic Spaces from explicit concepts and invariants"
