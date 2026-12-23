@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "id": "recorder",
+    "name": "Fixture recorder"
+  },
+  "changes": [],
+  "from": {
+    "digest": "7a3b278f6f3c0712d029a3cc94dc5f55587a3918a69f51777f5e3285486223d3",
+    "revision": 2
+  },
+  "id": "evolution-636c5f06312945a99c5693def5b93480",
+  "kind": "vslices-participation-evolution",
+  "outcome": "unchanged",
+  "reason": "Fixture",
+  "recordedAt": "2026-12-23T11:00:59.830611+00:00",
+  "references": [
+    {
+      "locator": "fixture:synthetic-evidence"
+    }
+  ],
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "SERVIU \u2014 synthetic contract evaluation only"
+  },
+  "stateId": "fixture-serviu",
+  "summary": "Synthetic reentry, no material change",
+  "to": {
+    "digest": "7a3b278f6f3c0712d029a3cc94dc5f55587a3918a69f51777f5e3285486223d3",
+    "revision": 2
+  },
+  "useId": "636c5f06312945a99c5693def5b93480"
+}

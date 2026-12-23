@@ -38,7 +38,7 @@ El [issue #17](https://github.com/vslices/agent-skills/issues/17) registra la ex
 
 ## Orientación de la participación (preview)
 
-[Participation Guide](plugins/vslices-participation/skills/vslices-participation-guide/SKILL.md) proporciona criterios situados de roles, autoridad, autonomía, capacidades, actuación y colaboración. No mantiene estado propio ni sustituye Participation Navigator (#24, en diseño). Procedencia y evaluación: #26.
+[Participation Guide](plugins/vslices-participation/skills/vslices-participation-guide/SKILL.md) proporciona criterios situados de roles, autoridad, autonomía, capacidades, actuación y colaboración. No mantiene estado propio ni sustituye Participation Navigator (#24, preview). Procedencia y evaluación: #26.
 
 ## Navegadores de continuidad (preview)
 
@@ -46,8 +46,9 @@ El [issue #17](https://github.com/vslices/agent-skills/issues/17) registra la ex
 | --- | --- |
 | [Lifecycle Navigator](plugins/vslices-participation/skills/vslices-lifecycle-navigator/SKILL.md) | Orientar participación responsable respecto de Orientation (Method) y las cinco fases (Design); mantener JSON vigente y evolución JSON independiente por uso, con edición incremental, consultas, diagnóstico y auditoría. |
 | [Modality Navigator](plugins/vslices-participation/skills/vslices-modality-navigator/SKILL.md) | Explicar las modalidades de Design y orientar su selección/mantenimiento/cambio por Method; conservar estado y evolución independientes, con edición incremental y auditoría. |
+| [Participation Navigator](plugins/vslices-participation/skills/vslices-participation-navigator/SKILL.md) | Recuperar y mantener continuidad de esfuerzos, participaciones y contribuciones; estado y evolución reconstruibles, descubrimiento y navegación distribuida con procedencia. |
 
-Lifecycle no selecciona modalidad; Modality no administra fases ni iteraciones. Los navegadores conservan estados independientes y pueden referenciar evidencia ajena sin obligar sincronización ni pipeline. Sus evoluciones son evidencia para Docs Standard en una acción separada. Contratos preview: [#18](https://github.com/vslices/agent-skills/issues/18), [#19](https://github.com/vslices/agent-skills/issues/19); normalización: [#20](https://github.com/vslices/agent-skills/issues/20).
+Lifecycle no selecciona modalidad; Modality no administra fases ni iteraciones. Los navegadores conservan estados independientes y pueden referenciar evidencia ajena sin obligar sincronización ni pipeline. Participation mantiene continuidad operacional situada, no determina modalidad ni fase. Sus evoluciones son evidencia para Docs Standard en una acción separada. Contratos preview: [#18](https://github.com/vslices/agent-skills/issues/18), [#19](https://github.com/vslices/agent-skills/issues/19); Participation: [#24](https://github.com/vslices/agent-skills/issues/24); normalización: [#20](https://github.com/vslices/agent-skills/issues/20).
 
 ## Modelado especializado y recuperación de conocimiento
 
@@ -103,6 +104,8 @@ Las mejoras de las Skills y su justificación se registran en [notas/](notas/REA
 ## Estado
 
 **23-12-2026 — reorganización:** cuatro plugins de distribución (`vslices-participation`, `vslices-knowledge`, `vslices-modeling`, `vslices-development`), 14 Skills existentes; Participation Navigator permanece en diseño. La instalación de los nuevos identificadores debe verificarse en el host.
+
+**23-12-2026 — Participation Navigator:** realización preview de #24; 15 skills en cuatro plugins. La evaluación de host y longitudinal permanece pendiente.
 
 **23-12-2026:** Participation Guide preview.1 incorpora criterios derivados de 67 respuestas de Semantic Pressure; catálogo fuente de 13 plugins y 14 Skills. Evaluación conductual pendiente.
 

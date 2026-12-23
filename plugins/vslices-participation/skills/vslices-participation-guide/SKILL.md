@@ -18,7 +18,7 @@ Aplicar criterios situados, no una secuencia obligatoria. La participación no e
 
 ## Composición y límites
 
-Consultar Knowledge Reader, Lifecycle Navigator y Modality Navigator según necesidad, sin secuencia obligatoria. Participation Navigator (#24, en diseño) administra continuidad operacional; esta guía no crea sus registros ni exige su disponibilidad. Docs Standard consolida conocimiento en una acción separada. La definición del agente de sesión corresponde a #25. No otorgar permisos, imponer orquestación ni sustituir fuentes normativas.
+Consultar Knowledge Reader, Lifecycle Navigator y Modality Navigator según necesidad, sin secuencia obligatoria. Participation Navigator (#24, preview) administra continuidad operacional; esta guía no crea sus registros ni exige su disponibilidad. Docs Standard consolida conocimiento en una acción separada. La definición del agente de sesión corresponde a #25. No otorgar permisos, imponer orquestación ni sustituir fuentes normativas.
 
 ## Referencias
 

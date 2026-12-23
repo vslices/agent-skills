@@ -1,0 +1,32 @@
+{
+  "actor": {
+    "id": "recorder",
+    "name": "Fixture recorder"
+  },
+  "changes": [],
+  "from": {
+    "digest": "399b8019590989e6529dc1c9bcab4ea1964935896f14a88d79e8d6d59951b167",
+    "revision": 2
+  },
+  "id": "evolution-4294915469694e2a81f6c44d00564006",
+  "kind": "vslices-participation-evolution",
+  "outcome": "unchanged",
+  "reason": "Fixture",
+  "recordedAt": "2026-12-23T11:01:59.912002+00:00",
+  "references": [
+    {
+      "locator": "fixture:synthetic-evidence"
+    }
+  ],
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Vitae \u2014 synthetic contract evaluation plus bounded evidence; not operational state"
+  },
+  "stateId": "fixture-vitae",
+  "summary": "Synthetic reentry, no material change",
+  "to": {
+    "digest": "399b8019590989e6529dc1c9bcab4ea1964935896f14a88d79e8d6d59951b167",
+    "revision": 2
+  },
+  "useId": "4294915469694e2a81f6c44d00564006"
+}
