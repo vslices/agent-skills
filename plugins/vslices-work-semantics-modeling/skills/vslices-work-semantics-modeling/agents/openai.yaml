@@ -1,5 +1,5 @@
 interface:
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.svg"
   display_name: "VSlices Work Semantics Modeling"
   short_description: "Modelado colaborativo de work semantics"

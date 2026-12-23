@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-capability-development",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "description": "Realizar contratos y proveedores de capacidades y verificar obligaciones de implementación.",
   "author": {
     "name": "VSlices"

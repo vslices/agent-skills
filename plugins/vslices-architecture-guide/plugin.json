@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-architecture-guide",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "description": "Distribución de responsabilidades e integración de soluciones VSlices.",
   "author": {
     "name": "VSlices"

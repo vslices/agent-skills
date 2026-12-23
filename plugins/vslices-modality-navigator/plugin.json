@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vslices-modality-navigator",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "description": "Orientación para selección, mantenimiento y cambio de modalidad de VSlices; estado vigente y evolución por uso.",
   "author": {
     "name": "VSlices"

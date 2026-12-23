@@ -1,6 +1,6 @@
 interface:
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.svg"
   display_name: "VSlices Capability Development"
   short_description: "Realizar contratos y proveedores de capacidades"
   default_prompt: "Usa $vslices-capability-development para realizar y verificar esta capacidad con sus contratos y fuentes."

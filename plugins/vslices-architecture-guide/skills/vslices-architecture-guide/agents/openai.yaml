@@ -1,5 +1,5 @@
 interface:
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
+  icon_small: "../../assets/icon.svg"
+  icon_large: "../../assets/icon.svg"
   display_name: "VSlices Architecture Guide"
   short_description: "Arquitectura de Services, Products y Composition"
