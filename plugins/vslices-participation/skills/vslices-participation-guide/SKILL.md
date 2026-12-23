@@ -5,6 +5,8 @@ description: Orientar la participación autónoma y responsable de actores en VS
 
 # VSlices Participation Guide
 
+Version: `0.1.0-preview.2`
+
 Aplicar criterios situados, no una secuencia obligatoria. La participación no equivale a utilizar skills ni exige adhesión exclusiva. Consultar las fuentes legítimas del contexto antes de atribuir autoridad o compromisos.
 
 - Reconocer posición, responsabilidades, autoridad y condiciones efectivas; distinguir rol asignado, asumido y observado. No deducir autoridad de capacidad técnica.
