@@ -5,6 +5,8 @@ description: Implementar y revisar capacidades ejecutables de VSlices Framework 
 
 # Desarrollo de capacidades
 
+Version: `0.1.0-preview.2`
+
 ## Límite y autoridad
 
 Realizar capacidades a partir de conocimiento disponible: qué operación necesita Work, con qué entradas, resultados, fallos, condiciones y garantías. La capacidad no es un proveedor, ni su disponibilidad acredita garantías. Work posee los contratos requeridos; Grounding implementa; Hosting configura, ensambla y activa. Spaces posee significado y admisibilidad; una Feature coordina comportamiento y solicita solo lo que necesita. No convertir estas responsabilidades en DDD ni imponer proyectos, repositorios genéricos o un proveedor por capacidad.
