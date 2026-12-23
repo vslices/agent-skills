@@ -16,3 +16,11 @@
 | No compatible transfer | Report blocker without inferential reconstruction |
 
 These are acceptance scenarios, not claims of executed tests.
+
+## Checkpoint acceptance additions (#40)
+- Raw binary upload, local deletion, materialization and SHA-256 comparison: observed pass for 113578 bytes.
+- Fresh execution/session recovery with manifest and original scripts: pending.
+- Four validated increments with delayed canonical publication: pending.
+- Missing/corrupt/divergent checkpoint rejection: pending.
+- Canonical GitHub-to-runtime exact byte recovery: pending.
+- Verified publication and retirement of owned checkpoints: pending.
