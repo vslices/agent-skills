@@ -35,3 +35,5 @@ La fecha, responsables, referencias y decisiones pendientes se incorporan cuando
 - [2026-12-23 — Lifecycle Navigator preview.1](2026-12-23-lifecycle-navigator.md)
 
 - [2026-12-23 — Modality Navigator preview.1](2026-12-23-modality-navigator.md)
+
+- [Reorganización de distribución](2026-12-23-four-plugin-distribution.md)

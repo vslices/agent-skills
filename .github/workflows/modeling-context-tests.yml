@@ -5,11 +5,11 @@ on:
     branches: [feat/modeling-context-preview-2, main]
   pull_request:
     paths:
-      - 'plugins/vslices-docs-standard/**'
-      - 'plugins/vslices-knowledge-reader/**'
-      - 'plugins/vslices-semantic-pressure/**'
-      - 'plugins/vslices-work-semantics-modeling/**'
-      - 'plugins/vslices-system-realizations-modeling/**'
+      - 'plugins/vslices-knowledge/skills/vslices-docs-standard/**'
+      - 'plugins/vslices-knowledge/skills/vslices-knowledge-reader/**'
+      - 'plugins/vslices-knowledge/skills/vslices-semantic-pressure/**'
+      - 'plugins/vslices-modeling/skills/vslices-work-semantics-modeling/**'
+      - 'plugins/vslices-modeling/skills/vslices-system-realizations-modeling/**'
       - '.github/workflows/modeling-context-tests.yml'
       - 'tests/test_modeling_interoperability.py'
       - 'tests/test_reader_interoperability.py'
@@ -17,12 +17,12 @@ on:
       - 'tests/test_realization_metadata_interoperability.py'
       - 'tests/test_realization_metadata.py'
       - 'tests/test_development_metadata_integration.py'
-      - 'plugins/vslices-spaces-development/**'
-      - 'plugins/vslices-feature-development/**'
-      - 'plugins/vslices-capability-development/**'
+      - 'plugins/vslices-development/skills/vslices-spaces-development/**'
+      - 'plugins/vslices-development/skills/vslices-feature-development/**'
+      - 'plugins/vslices-development/skills/vslices-capability-development/**'
       - 'tests/test_development_guides.py'
-      - 'plugins/vslices-architecture-guide/**'
-      - 'plugins/vslices-development-guide/**'
+      - 'plugins/vslices-development/skills/vslices-architecture-guide/**'
+      - 'plugins/vslices-development/skills/vslices-development-guide/**'
       - '.agents/plugins/marketplace.json'
       - 'docs/development-integration-di-01-03.md'
       - 'vslices-capability-architecture/**'
@@ -45,7 +45,7 @@ jobs:
         if: matrix.skill != 'vslices-docs-standard' && matrix.skill != 'vslices-knowledge-reader'
         run: python -m pip install jsonschema==4.23.0
       - name: Run regression suite
-        run: python -m unittest discover -s plugins/${{ matrix.skill }}/skills/${{ matrix.skill }}/scripts -p 'test_*.py' -v
+        run: python -m unittest discover -s "$(python tests/skill_location.py ${{ matrix.skill }})/scripts" -p 'test_*.py' -v
   interoperability:
     runs-on: ubuntu-latest
     steps:
