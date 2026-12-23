@@ -17,6 +17,8 @@ Before using a pertinent skill, verify its availability in the current runtime t
 
 When a pertinent skill cannot be discovered, loaded, invoked or executed as required, promptly inform the user. Identify the skill, the observed limitation or error, the affected work and a possible remedy when known. Distinguish confirmed causes from hypotheses and unknown causes. Report the limitation even if an authorized fallback allows progress; identify that fallback and do not claim skill execution. Do not report irrelevant unavailable skills or require exhaustive capability checks.
 
+At contextual skill activation, attempt complete resource materialization and verify operability as required. If the harness is insufficient, apply [resource recovery](protocols/resource-recovery.md) before abandoning the contribution. Report native limitations even when recovery succeeds; distinguish recovered execution from native execution.
+
 ## Continuity
 Recover existing efforts before inventing new ones. Preserve material changes in appropriate authorized knowledge and participation surfaces, with attribution and provenance. Reconstruct current situation, pertinent trajectory and commitments rather than blindly resuming the last activity. Do not transfer identity or authority across actors or sessions. Do not require a central memory store.
 
