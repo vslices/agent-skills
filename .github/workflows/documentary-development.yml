@@ -5,17 +5,17 @@ on:
     branches: [feat/modeling-context-preview-2, main]
     paths:
       - 'tests/realization-development/**'
-      - 'plugins/vslices-spaces-development/**'
-      - 'plugins/vslices-feature-development/**'
-      - 'plugins/vslices-system-realizations-modeling/**'
-      - 'plugins/vslices-docs-standard/**'
-      - 'plugins/vslices-knowledge-reader/**'
+      - 'plugins/vslices-development/skills/vslices-spaces-development/**'
+      - 'plugins/vslices-development/skills/vslices-feature-development/**'
+      - 'plugins/vslices-modeling/skills/vslices-system-realizations-modeling/**'
+      - 'plugins/vslices-knowledge/skills/vslices-docs-standard/**'
+      - 'plugins/vslices-knowledge/skills/vslices-knowledge-reader/**'
       - '.github/workflows/documentary-development.yml'
   pull_request:
     paths:
       - 'tests/realization-development/**'
-      - 'plugins/vslices-spaces-development/**'
-      - 'plugins/vslices-feature-development/**'
+      - 'plugins/vslices-development/skills/vslices-spaces-development/**'
+      - 'plugins/vslices-development/skills/vslices-feature-development/**'
       - '.github/workflows/documentary-development.yml'
 permissions:
   contents: read

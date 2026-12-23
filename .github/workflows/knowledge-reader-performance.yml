@@ -3,11 +3,11 @@ name: Knowledge reader performance regression
 on:
   push:
     paths:
-      - 'plugins/vslices-knowledge-reader/**'
+      - 'plugins/vslices-knowledge/skills/vslices-knowledge-reader/**'
       - '.github/workflows/knowledge-reader-performance.yml'
   pull_request:
     paths:
-      - 'plugins/vslices-knowledge-reader/**'
+      - 'plugins/vslices-knowledge/skills/vslices-knowledge-reader/**'
       - '.github/workflows/knowledge-reader-performance.yml'
   workflow_dispatch:
 jobs:
@@ -19,4 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python plugins/vslices-knowledge-reader/skills/vslices-knowledge-reader/scripts/performance_regression.py
+      - run: python plugins/vslices-knowledge/skills/vslices-knowledge-reader/scripts/performance_regression.py

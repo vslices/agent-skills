@@ -3,6 +3,7 @@ import json
 import re
 import unittest
 from pathlib import Path
+from skill_location import resolve_skill
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ("vslices-architecture-guide", "vslices-development-guide")
@@ -16,11 +17,11 @@ class DevelopmentGuideDistribution(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         for name in GUIDES:
             with self.subTest(name=name):
-                entry = next(e for e in entries if e["name"] == name)
-                self.assertEqual(entry["source"], {"source": "local", "path": "./plugins/" + name})
-                plugin = ROOT / "plugins" / name
+                plugin = resolve_skill(name).parent.parent
+                entry = next(e for e in entries if e["name"] == plugin.name)
+                self.assertEqual(entry["source"], {"source": "local", "path": "./plugins/" + plugin.name})
                 manifest = json.loads((plugin / "plugin.json").read_text())
-                self.assertEqual(manifest["name"], name)
+                self.assertEqual(manifest["name"], plugin.name)
                 skill = plugin / "skills" / name
                 instruction = (skill / "SKILL.md").read_text()
                 frontmatter = instruction.split("---", 2)[1]

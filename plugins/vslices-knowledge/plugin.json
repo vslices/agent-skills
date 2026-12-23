@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vslices-knowledge",
+  "version": "0.1.0-preview.1",
+  "description": "VSlices knowledge: distribución de capacidades independientes.",
+  "author": {
+    "name": "VSlices"
+  },
+  "repository": "https://github.com/vslices/agent-skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VSlices Knowledge",
+        "shortDescription": "Capacidades de knowledge",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

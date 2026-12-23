@@ -1,10 +1,11 @@
 """KR-11: actual writer APIs, independent reader process."""
 import json, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from skill_location import resolve_skill
 
 ROOT=Path(__file__).resolve().parents[1]
 def scripts(skill):
-    return ROOT/'plugins'/skill/'skills'/skill/'scripts'
+    return resolve_skill(skill)/'scripts'
 sys.path.insert(0,str(scripts('vslices-docs-standard')))
 from artifacts import operate as register
 from targets import operate as target

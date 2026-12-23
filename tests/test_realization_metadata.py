@@ -2,12 +2,13 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+from skill_location import resolve_skill
 import sys
 import subprocess
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'plugins/vslices-development-guide/skills/vslices-development-guide/scripts'))
+sys.path.insert(0,str(resolve_skill("vslices-development-guide") / "scripts"))
 import realization_metadata as m
 
 
