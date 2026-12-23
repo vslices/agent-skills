@@ -36,6 +36,10 @@ La autoridad sobre hechos, significado y decisiones permanece en sus fuentes y r
 
 El [issue #17](https://github.com/vslices/agent-skills/issues/17) registra la exploración de Skills de responsabilidad individual, Skills derivadoras que orienten la selección y composición de capacidades, y definiciones de agentes a partir de roles y responsabilidades. Los pipelines se estudian como recorridos orientativos según escenarios reales, no como secuencias obligatorias. Esta dirección está en exploración; no implica que las Skills derivadoras, los roles o los agentes estén ya definidos o implementados.
 
+## Orientación de la participación (preview)
+
+[Participation Guide](plugins/vslices-participation-guide/skills/vslices-participation-guide/SKILL.md) proporciona criterios situados de roles, autoridad, autonomía, capacidades, actuación y colaboración. No mantiene estado propio ni sustituye Participation Navigator (#24, en diseño). Procedencia y evaluación: #26.
+
 ## Navegadores de continuidad (preview)
 
 | Skill | Responsabilidad |
@@ -97,6 +101,8 @@ Las mejoras de las Skills y su justificación se registran en [notas/](notas/REA
 - Es una capacidad independiente de Semantic Pressure. La generación autónoma de nuevos Continuity Paths se ha diferido al [issue #4](https://github.com/vslices/agent-skills/issues/4). La evaluación con agentes reales figuraba pendiente en esta primera realización; no extrapolar ese estado histórico al catálogo actual.
 
 ## Estado
+
+**23-12-2026:** Participation Guide preview.1 incorpora criterios derivados de 67 respuestas de Semantic Pressure; catálogo fuente de 13 plugins y 14 Skills. Evaluación conductual pendiente.
 
 **23-12-2026:** Lifecycle Navigator preview.2 y Modality Navigator preview.1 incorporan continuidad y operaciones deterministas; el catálogo fuente contiene 12 plugins y 13 Skills. Pendiente comprobación de disponibilidad instalada y evaluación conductual de los navegadores.
 
