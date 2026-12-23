@@ -3,7 +3,9 @@ name: vslices-modality-navigator
 description: Orientar selección, mantenimiento y reconsideración de modalidades de VSlices y mantener estado vigente y evolución JSON. Usar cuando sea necesario justificar Context-First, Problem-First o Slice-First frente a incertidumbre, prioridades, evidencia, viabilidad o continuidad; retomar una decisión o revisar una modalidad. No convertir una propuesta en decisión, imponer fases ni elegir automáticamente.
 ---
 
-# VSlices Modality Navigator — preview.1
+# VSlices Modality Navigator
+
+Version: `0.1.0-preview.2`
 
 ## Responsabilidad y autoridad
 
