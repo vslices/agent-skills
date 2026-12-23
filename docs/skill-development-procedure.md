@@ -142,7 +142,7 @@ Si la Skill define un artefacto intercambiable, especificar su responsabilidad, 
 
 Si depende de recursos de otra Skill, declarar la necesidad concreta, cómo localizarla en el entorno consumidor y qué limitaciones resultan si no está disponible. No recrear mecanismos ni exigir una invocación si ya existe una entrada completa. Una capacidad de lectura puede mantener caché derivada sin adquirir custodia de escritura del conocimiento.
 
-Si realiza o verifica software, delimitar contratos, correspondencias, hallazgos y pruebas por responsabilidad. Las tres Skills de desarrollo tienen un contrato común de [metadatos de realización y retroalimentación](../plugins/vslices-development-guide/skills/vslices-development-guide/references/realization-metadata.md); no extrapolarlo a todas las Skills. Un digest o una prueba estructural no acredita equivalencia semántica.
+Si realiza o verifica software, delimitar contratos, correspondencias, hallazgos y pruebas por responsabilidad. Las tres Skills de desarrollo tienen un contrato común de [metadatos de realización y retroalimentación](../plugins/vslices-development/skills/vslices-development-guide/references/realization-metadata.md); no extrapolarlo a todas las Skills. Un digest o una prueba estructural no acredita equivalencia semántica.
 
 ### Estado persistente y continuidad
 
