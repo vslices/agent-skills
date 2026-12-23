@@ -33,3 +33,5 @@ La fecha, responsables, referencias y decisiones pendientes se incorporan cuando
 - [2026-10-31 — Modelo canónico de lectura y contratos de fuentes](2026-10-31-canonical-product-read-model-and-source-contract.md)
 
 - [2026-12-23 — Lifecycle Navigator preview.1](2026-12-23-lifecycle-navigator.md)
+
+- [2026-12-23 — Modality Navigator preview.1](2026-12-23-modality-navigator.md)
