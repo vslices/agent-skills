@@ -8,6 +8,8 @@ description: >-
 
 # Desarrollo de Spaces
 
+Version: `0.1.0-preview.2`
+
 ## Propósito y alcance
 
 Convertir **material conceptual ya disponible** (concepto, reglas, evidencia, invariantes y transiciones) en definiciones semánticas de Spaces. Si el material es insuficiente, explicitar las preguntas o supuestos pendientes: no inventar reglas de dominio. El modelado conceptual de la solución pertenece a `vslices-system-realizations-modeling` cuando corresponda.

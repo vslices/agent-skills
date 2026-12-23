@@ -5,6 +5,8 @@ description: Comprender y aplicar la distribución de responsabilidades de soluc
 
 # VSlices Architecture Guide
 
+Version: `0.1.0-preview.2`
+
 ## Autoridad y alcance
 
 Consultar la [orientación de Framework](https://github.com/the-alive-lab/vslices/blob/main/products/framework/README.md), el [patrón Service–Product–Composition](https://github.com/the-alive-lab/vslices/blob/main/products/framework/service-product-nexus.md) y los contratos vigentes de los participantes (por ejemplo, RESPONSIBILITIES.md). Distinguir decisión aprobada, propuesta, realización observada y verificación. Esta guía no reasigna ownership ni obliga a distribuir sistemas. Para diseñar una solución aún no determinada, usar System Realizations Modeling cuando corresponda; para su organización interna, consultar vslices-development-guide.

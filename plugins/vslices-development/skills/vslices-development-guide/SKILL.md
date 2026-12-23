@@ -5,6 +5,8 @@ description: Comprender y aplicar la organización interna del desarrollo con VS
 
 # VSlices Development Guide
 
+Version: `0.1.0-preview.2`
+
 ## Autoridad y alcance
 
 Consultar [Framework conceptual](https://github.com/the-alive-lab/vslices/blob/main/products/framework/README.md), la [realización .NET](https://github.com/vslices/framework) y los contratos/versiones del consumidor. Framework posee sus conceptos; Language Specification articula su expresión sin transferir esa autoridad. No confundir concepto, forma de lenguaje, ley estructural y comportamiento verificado. La correspondencia exacta Framework–Language Specification sigue abierta.

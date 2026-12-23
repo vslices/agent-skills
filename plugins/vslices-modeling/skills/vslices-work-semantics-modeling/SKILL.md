@@ -5,6 +5,8 @@ description: Modelar el trabajo de una organización mediante actores, perfiles,
 
 # VSlices Work Semantics Modeling
 
+Version: `0.1.0-preview.2`
+
 ## Colaboracion y continuidad
 
 - Recuperar el objetivo, contexto, evidencia y decisiones existentes. Leer `references/sources.md` y consultar las fuentes pertinentes antes de definir conceptos.

@@ -5,6 +5,8 @@ description: Recuperar, navegar y contextualizar conocimiento existente en Docum
 
 # VSlices Knowledge Reader
 
+Version: `0.1.0-preview.2`
+
 ## Responsabilidad
 
 Recuperar conocimiento documentado preservando condiciones, excepciones, limitaciones, atribución y procedencia. No descubrir significado, modelar trabajo o software, escribir documentos ni evaluar suficiencia epistemológica. No exigir la ejecución de otras skills.

@@ -3,7 +3,9 @@ name: vslices-lifecycle-navigator
 description: Orientar y mantener la continuidad del ciclo de vida de VSlices en un proyecto o alcance de trabajo. Usar al incorporar o reorientar participantes, retomar una iteración, situar trabajo y evidencia, revisar responsabilidades de Method y Design, interpretar cierre y continuidad entre iteraciones o actualizar su estado y evolución JSON. No seleccionar modalidades, dirigir un pipeline obligatorio ni sustituir las capacidades que realizan el trabajo.
 ---
 
-# VSlices Lifecycle Navigator — preview.2
+# VSlices Lifecycle Navigator
+
+Version: `0.1.0-preview.2`
 
 ## Responsabilidad y autoridad
 

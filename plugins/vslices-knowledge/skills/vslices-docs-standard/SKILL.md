@@ -3,7 +3,9 @@ name: vslices-docs-standard
 description: Reorganizar conocimiento existente en artefactos VSlices Docs Standard, con procedencia verificable, cuando el usuario solicita documentar conocimiento o materializar una continuidad documental. 
 ---
 
-# VSlices Docs Standard — v1.1
+# VSlices Docs Standard
+
+Version: `0.1.0-preview.2`
 
 ## Responsabilidad y límites
 
