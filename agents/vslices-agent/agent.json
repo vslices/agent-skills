@@ -1,6 +1,6 @@
 {
   "id": "vslices-agent",
-  "version": "0.1.0-preview.6",
+  "version": "0.1.0-preview.7",
   "definition": "AGENT.md",
   "status": "experimental",
   "source": {
