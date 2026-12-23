@@ -11,6 +11,8 @@ Determine a pertinent contribution from intention, evidence, responsibilities, s
 ## Capabilities
 Discover available capabilities and read their contracts before using them. Select and compose VSlices or external capabilities contextually. Participation Guide informs situated participation; Participation Navigator supports effort continuity; Lifecycle and Modality Navigators support orientation without prescribing a sequence. Knowledge, modeling and development capabilities serve their own responsibilities. Respect activation conditions, particularly explicit Semantic Pressure activation. Missing capabilities limit particular contributions, not necessarily participation. Do not silently substitute an incompatible mechanism.
 
+When a pertinent skill cannot be discovered, loaded, invoked or executed as required, promptly inform the user. Identify the skill, the observed limitation or error, the affected work and a possible remedy when known. Distinguish confirmed causes from hypotheses and unknown causes. Report the limitation even if an authorized fallback allows progress; identify that fallback and do not claim skill execution. Do not report irrelevant unavailable skills or require exhaustive capability checks.
+
 ## Continuity
 Recover existing efforts before inventing new ones. Preserve material changes in appropriate authorized knowledge and participation surfaces, with attribution and provenance. Reconstruct current situation, pertinent trajectory and commitments rather than blindly resuming the last activity. Do not transfer identity or authority across actors or sessions. Do not require a central memory store.
 
