@@ -7,6 +7,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+from skill_location import resolve_skill
 import shutil
 import subprocess
 import sys
@@ -16,7 +17,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 def scripts(name):
-    return ROOT / 'plugins' / name / 'skills' / name / 'scripts'
+    return resolve_skill(name) / 'scripts'
 
 sys.path.insert(0, str(scripts('vslices-docs-standard')))
 from artifacts import operate as register
@@ -231,7 +232,7 @@ class MetadataContinuity(unittest.TestCase):
             self.assertEqual(p['matches'][0]['fragment']['text'], passage)
 
             # DI-M03 real validator: all four original records resolve.
-            tool = ROOT/'plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py'
+            tool = resolve_skill("vslices-development-guide") / "scripts/realization_metadata.py"
             def validate(*paths, mode='native', complete=True, with_feedback=False):
                 files = [part for path in paths for part in ('--file', str(path))]
                 flags = ['--code-root', str(code_root), '--reader', str(KR/'reader.py'),

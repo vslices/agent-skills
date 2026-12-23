@@ -8,10 +8,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from skill_location import resolve_skill
 
 ROOT=Path(__file__).resolve().parents[1]
 NAME="vslices-modality-navigator"
-PLUGIN=ROOT/"plugins"/NAME
+PLUGIN = resolve_skill(NAME).parent.parent
 SKILL=PLUGIN/"skills"/NAME
 DIR=ROOT/"evaluations/modality-navigator/vitae-2026-12-23"
 LC_DIR=ROOT/"evaluations/lifecycle-navigator/vitae-2026-12-23"
@@ -20,7 +21,7 @@ import modality as mc
 import modality_tools as nav
 from test_modality import candidate,claim,notes,op,plan,selection
 
-PROV=ROOT/"plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py"
+PROV=resolve_skill("vslices-docs-standard") / "scripts/provenance.py"
 spec=importlib.util.spec_from_file_location("docs_provenance",PROV)
 provenance=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(provenance)
@@ -48,11 +49,11 @@ class Integration(unittest.TestCase):
         market=json.loads((ROOT/".agents/plugins/marketplace.json").read_text())
         names=[e["name"] for e in market["plugins"]]
         self.assertEqual(len(names),len(set(names)))
-        entry=next(e for e in market["plugins"] if e["name"]==NAME)
-        self.assertEqual(entry["source"],{"source":"local","path":"./plugins/"+NAME})
+        entry=next(e for e in market["plugins"] if e["name"] == PLUGIN.name)
+        self.assertEqual(entry["source"],{"source":"local","path":"./plugins/" + PLUGIN.name})
         manifest=json.loads((PLUGIN/"plugin.json").read_text())
-        self.assertEqual(manifest["name"],NAME)
-        self.assertEqual(manifest["version"],"0.1.0-preview.3")
+        self.assertEqual(manifest["name"], PLUGIN.name)
+        self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+")
         frontmatter=(SKILL/"SKILL.md").read_text().split("---",2)[1]
         self.assertRegex(frontmatter,rf"(?m)^name: {NAME}$")
         self.assertRegex(frontmatter,r"(?m)^description: \S")

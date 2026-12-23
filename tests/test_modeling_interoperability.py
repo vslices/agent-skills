@@ -4,13 +4,14 @@ import importlib.util
 import json
 import unittest
 from pathlib import Path
+from skill_location import resolve_skill
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('semantic-pressure', 'work-semantics-modeling', 'system-realizations-modeling', 'docs-standard')
 
 def folder(kind):
     name = 'vslices-' + kind
-    return ROOT / 'plugins' / name / 'skills' / name
+    return resolve_skill(name)
 
 def module(kind):
     file = folder(kind) / 'scripts' / ('provenance.py' if kind == 'docs-standard' else 'external_provenance.py')

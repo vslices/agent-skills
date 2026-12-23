@@ -1,13 +1,16 @@
 """Prepare a synthetic realization solely through actual SRM/DS/KR contracts."""
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from skill_location import resolve_skill
 import subprocess
 import sys
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
 def scripts(name):
-    return ROOT/'plugins'/name/'skills'/name/'scripts'
+    return resolve_skill(name)/'scripts'
 sys.path.insert(0,str(scripts('vslices-docs-standard')))
 from artifacts import operate as register
 from targets import operate as target

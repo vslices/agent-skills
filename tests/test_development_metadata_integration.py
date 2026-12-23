@@ -1,6 +1,7 @@
 """Repository/distribution structure, not automatic installation or agent behavior."""
 import json
 from pathlib import Path
+from skill_location import resolve_skill
 import re
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ GUIDE='vslices-development-guide'
 DEV=('vslices-spaces-development','vslices-feature-development','vslices-capability-development')
 
 def plugin(name):
-    return ROOT/'plugins'/name
+    return resolve_skill(name).parent.parent
 
 def skill(name):
     return plugin(name)/'skills'/name
@@ -25,9 +26,9 @@ class DevelopmentMetadataIntegration(unittest.TestCase):
         entries={x['name']:x for x in marketplace['plugins']}
         self.assertEqual(len(entries),len(marketplace['plugins']))
         for name in (*DEV,GUIDE,'vslices-knowledge-reader'):
-            self.assertEqual(entries[name]['source']['path'],'./plugins/'+name)
+            self.assertEqual(entries[plugin(name).name]['source']['path'],'./plugins/'+plugin(name).name)
             manifest=json.loads((plugin(name)/'plugin.json').read_text())
-            self.assertEqual(manifest['name'],name)
+            self.assertEqual(manifest['name'],plugin(name).name)
         self.assertEqual(list((ROOT/'plugins').glob('*/skills/*/scripts/realization_metadata.py')),
                          [skill(GUIDE)/'scripts/realization_metadata.py'])
         self.assertFalse((ROOT/'tools/realization_metadata.py').exists())
@@ -55,12 +56,12 @@ class DevelopmentMetadataIntegration(unittest.TestCase):
             root=Path(d)
             installed=root/'installed'
             catalog={}
-            for name in names:
+            for name in sorted({plugin(n).name for n in names}):
                 archive=root/(name+'.zip')
                 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
-                    for source in sorted(plugin(name).rglob('*')):
+                    for source in sorted((ROOT/'plugins'/name).rglob('*')):
                         if source.is_file() and '__pycache__' not in source.parts:
-                            z.write(source,source.relative_to(plugin(name)))
+                            z.write(source,source.relative_to(ROOT/'plugins'/name))
                 target=installed/name
                 with zipfile.ZipFile(archive) as z:
                     self.assertIsNone(z.testzip())
@@ -79,13 +80,13 @@ class DevelopmentMetadataIntegration(unittest.TestCase):
                             resolved=(doc.parent/link.split('#',1)[0]).resolve()
                             self.assertTrue(resolved.is_relative_to(target.resolve()),(doc,link))
                             self.assertTrue(resolved.is_file(),(doc,link))
-            self.assertEqual(set(catalog),set(names)|{'language-ext-development'})
+            self.assertEqual(set(catalog),set(names)|{'language-ext-development','vslices-docs-standard','vslices-semantic-pressure'})
             for name in DEV:
                 instructions=(catalog[name]/'SKILL.md').read_text()
                 for dependency in ('language-ext-development',GUIDE,'vslices-knowledge-reader'):
                     self.assertIn(dependency,instructions)
                     self.assertIn(dependency,catalog)
-            self.assertEqual(catalog['language-ext-development'].parent.parent.name,GUIDE)
+            self.assertEqual(catalog['language-ext-development'].parent.parent.name,plugin(GUIDE).name)
             for resource in ('fin-composition.md','optiont-effects.md','v5-operators.md'):
                 self.assertTrue((catalog['language-ext-development']/'references'/resource).is_file())
             report=root/'feedback.json'

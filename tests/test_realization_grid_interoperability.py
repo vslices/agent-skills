@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+from skill_location import resolve_skill
 import subprocess
 import sys
 import tempfile
@@ -9,7 +10,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 def scripts(name):
-    return ROOT/'plugins'/name/'skills'/name/'scripts'
+    return resolve_skill(name)/'scripts'
 sys.path.insert(0,str(scripts('vslices-docs-standard')))
 from artifacts import operate as register
 from targets import operate as target
