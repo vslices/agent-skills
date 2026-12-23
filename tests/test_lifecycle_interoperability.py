@@ -14,6 +14,7 @@ PLUGIN = ROOT / "plugins" / NAME
 SKILL = PLUGIN / "skills" / NAME
 sys.path.insert(0, str(SKILL / "scripts"))
 import lifecycle as lc
+import lifecycle_tools as nav
 from test_lifecycle import candidate, claim, notes
 
 PROV = ROOT / "plugins/vslices-docs-standard/skills/vslices-docs-standard/scripts/provenance.py"
@@ -31,7 +32,7 @@ class LifecycleIntegration(unittest.TestCase):
         self.assertEqual(entry["source"], {"source": "local", "path": "./plugins/" + NAME})
         manifest = json.loads((PLUGIN / "plugin.json").read_text())
         self.assertEqual(manifest["name"], NAME)
-        self.assertEqual(manifest["version"], "0.1.0-preview.1")
+        self.assertEqual(manifest["version"], "0.1.0-preview.2")
         frontmatter = (SKILL / "SKILL.md").read_text().split("---", 2)[1]
         self.assertRegex(frontmatter, rf"(?m)^name: {NAME}$")
         self.assertRegex(frontmatter, r"(?m)^description: \S")
@@ -62,6 +63,56 @@ class LifecycleIntegration(unittest.TestCase):
         ref = provenance.cite_json("json", p.name, event, f"/changes/{change_idx}/after")
         self.assertEqual(provenance.resolve_json(ref, event)["kind"], "proposal")
         provenance.validate_sources([ref], [(p.name, event)])
+
+    def test_vitae_incremental_transition_is_exact_and_smaller(self):
+        directory = ROOT / "evaluations/lifecycle-navigator/vitae-2026-12-23"
+        paths = list((directory / "lifecycle-evolution").glob("*.json"))
+        history = lc.ordered_events(paths)
+        initialized, changed, unchanged = [event for _, event in history]
+        before = lc.replay(None, initialized)
+        target = lc.replay(before, changed)
+        plan = {k: changed[k] for k in nav.META}
+        plan["operations"] = []
+        for c in changed["changes"]:
+            op = {k: c[k] for k in ("collection", "id", "summary", "reason", "sources")}
+            old, new = c["before"], c["after"]
+            self.assertIsNotNone(old)
+            self.assertIsNotNone(new)
+            # Preserve the historical values exactly. Use append for a retained claim prefix.
+            edits = []
+            for k in sorted(new):
+                if old[k] == new[k]:
+                    continue
+                if isinstance(old[k], list) and new[k][:len(old[k])] == old[k]:
+                    edits.extend({"op": "append", "pointer": nav.pointer(k), "value": value}
+                                 for value in new[k][len(old[k]):])
+                else:
+                    edits.append({"op": "replace", "pointer": nav.pointer(k), "value": new[k]})
+            plan["operations"].append({**op, "op": "update", "edits": edits})
+        c, n, after, delta, _, _ = nav.prepare_operations(before, plan)
+        self.assertEqual(after, target)
+        self.assertEqual(lc.evolution(before, after, delta, n, changed["useId"], changed["recordedAt"]), changed)
+        legacy_bytes = len(lc.canonical(c)) + len(lc.canonical(n))
+        operation_bytes = len(lc.canonical(plan))
+        self.assertLess(operation_bytes, legacy_bytes)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "lifecycle.json"
+            lc.save_atomic(path, before)
+            preview = nav.preview_operations(path, lc.digest(before), plan)
+            full_preview = {"state": after, "evolution": lc.evolution(before, after, delta, n, "preview", changed["recordedAt"])}
+            self.assertLess(len(lc.canonical(preview)), len(lc.canonical(full_preview)))
+            saved = nav.apply_operations(path, lc.digest(before), plan, preview["planSha256"])
+            self.assertEqual(saved["to"], lc.endpoint(target))
+            self.assertEqual(lc.load(saved["evolutionPath"])["changes"], changed["changes"])
+            self.assertEqual(lc.current(path), target)
+        report = nav.audit(directory / "lifecycle.json")
+        self.assertEqual(report["current"], report["reconstructed"])
+        self.assertEqual(report["status"], "structurally-consistent")
+        # No source mutations or network resolution; unbound real locators are unverified.
+        self.assertEqual(nav.sources_report(directory / "lifecycle.json", include_history=True)["status"], "unverified")
+        print("Vitae canonical UTF-8 bytes: "
+              f"legacy input={legacy_bytes}; operation input={operation_bytes}; "
+              f"legacy preview={len(lc.canonical(full_preview))}; compact preview={len(lc.canonical(preview))}")
 
     def test_real_evolution_as_generic_documentary_source(self):
         with tempfile.TemporaryDirectory() as tmp:

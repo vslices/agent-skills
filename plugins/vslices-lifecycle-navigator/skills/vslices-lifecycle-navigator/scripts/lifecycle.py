@@ -123,22 +123,26 @@ def validate(state, candidate=False):
         require(isinstance(items, dict), f"{collection}: object keyed by stable IDs required")
         for key, item in items.items():
             identifier(key, collection + ".id")
-            if collection == "iterations":
-                iteration(item, key)
-            elif collection == "orientations":
-                exact(item, ("perspective", "subject", "iterationIds", "claims"), key)
-                choice(item["perspective"], {"actor", "team"}, key + ".perspective")
-                string(item["subject"], key + ".subject")
-                array(item["iterationIds"], key + ".iterationIds")
-                for ref in item["iterationIds"]:
-                    identifier(ref, key + ".iterationId")
-                    require(ref in state["iterations"], f"{key}: unknown iteration {ref}")
-                require(len(set(item["iterationIds"])) == len(item["iterationIds"]), f"{key}: duplicate iteration reference")
-                claims(item["claims"], key + ".claims")
-                require(bool(item["claims"]), f"{key}: orientation needs claims")
-            else:
-                claim(item, key)
+            validate_record(state, collection, key, item)
     return state
+
+
+def validate_record(state, collection, key, item):
+    if collection == "iterations":
+        iteration(item, key)
+    elif collection == "orientations":
+        exact(item, ("perspective", "subject", "iterationIds", "claims"), key)
+        choice(item["perspective"], {"actor", "team"}, key + ".perspective")
+        string(item["subject"], key + ".subject")
+        array(item["iterationIds"], key + ".iterationIds")
+        for ref in item["iterationIds"]:
+            identifier(ref, key + ".iterationId")
+            require(ref in state["iterations"], f"{key}: unknown iteration {ref}")
+        require(len(set(item["iterationIds"])) == len(item["iterationIds"]), f"{key}: duplicate iteration reference")
+        claims(item["claims"], key + ".claims")
+        require(bool(item["claims"]), f"{key}: orientation needs claims")
+    else:
+        claim(item, key)
 
 
 def reject_duplicates(pairs):
@@ -232,12 +236,23 @@ def evolution(before, after, changes, notes, use_id, recorded_at=None):
             "changes": [{**c, **by_key[(c["collection"], c["id"])]} for c in changes]}
 
 
+def validate_endpoint(value, label, nullable=False):
+    if value is None and nullable:
+        return
+    exact(value, ("revision", "sha256"), label)
+    require(type(value["revision"]) is int and value["revision"] >= 1, label + ": invalid revision")
+    require(isinstance(value["sha256"], str) and re.fullmatch(r"[a-f0-9]{64}", value["sha256"]),
+            label + ": invalid SHA-256")
+
+
 def replay(before, event):
     exact(event, ("schemaVersion", "kind", "useId", "scope", "recordedAt", "from", "to", "outcome",
                   "actor", "summary", "reason", "sources", "changes"), "evolution")
     require(event["schemaVersion"] == VERSION and event["kind"] == "vslices-lifecycle-evolution", "unknown evolution contract")
     identifier(event["useId"], "useId")
     scope(event["scope"])
+    validate_endpoint(event["from"], "from", nullable=True)
+    validate_endpoint(event["to"], "to")
     if before is not None:
         validate(before)
         require(before["scope"] == event["scope"], "evolution scope mismatch")
@@ -259,7 +274,7 @@ def replay(before, event):
             records[key] = change["after"]
         notes["changes"].append({k: change[k] for k in ("collection", "id", "summary", "reason", "sources")})
     after, delta = prepare(before, candidate)
-    require(evolution(before, after, delta, notes, event["useId"], event["recordedAt"]) == event, "evolution not congruent with derived destination")
+    require(canonical(evolution(before, after, delta, notes, event["useId"], event["recordedAt"])) == canonical(event), "evolution not congruent with derived destination")
     return after
 
 
@@ -402,16 +417,39 @@ def recover(path):
 
 
 
-def from_history(paths):
-    state = None
+def ordered_events(paths):
+    """Order state-producing edges then self-loops at each revision; reject forks/gaps."""
+    events = []
     seen = set()
     for path in paths:
         event = load(path)
+        require(isinstance(event, dict), f"invalid evolution: {path}")
+        identifier(event.get("useId"), "useId")
         require(event["useId"] not in seen, "duplicate evolution use")
-        state = replay(state, event)
         seen.add(event["useId"])
+        to = event.get("to")
+        require(isinstance(to, dict) and type(to.get("revision")) is int and to["revision"] >= 1,
+                f"invalid destination revision: {path}")
+        choice(event.get("outcome"), {"initialized", "changed", "unchanged"}, "outcome")
+        string(event.get("recordedAt"), "recordedAt")
+        events.append((Path(path), event))
+    return sorted(events, key=lambda pair: (pair[1]["to"]["revision"],
+                  pair[1]["outcome"] == "unchanged", pair[1]["recordedAt"], pair[1]["useId"]))
+
+
+def replay_events(events):
+    state = None
+    for path, event in events:
+        try:
+            state = replay(state, event)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise ValueError(f"{path}: invalid history edge (possible gap/fork): {exc}") from exc
     require(state is not None, "initialization required")
     return state
+
+
+def from_history(paths):
+    return replay_events(ordered_events(paths))
 
 
 def restore(path, paths):
@@ -451,7 +489,12 @@ def main():
     p.add_argument("state", type=Path)
     p.add_argument("evolutions", nargs="+", type=Path)
     p = sub.add_parser("replay")
-    p.add_argument("evolutions", nargs="+", type=Path, help="ordered from initialization; repeated no-op uses may share revision")
+    p.add_argument("evolutions", nargs="+", type=Path, help="retained evolutions including initialization, any order")
+    # Make the CLI and helpers share the same core module when executed as a script.
+    if __name__ == "__main__":
+        sys.modules.setdefault("lifecycle", sys.modules[__name__])
+    from lifecycle_tools import add_commands, dispatch
+    add_commands(sub)
     args = parser.parse_args()
     try:
         if args.command == "read":
@@ -472,13 +515,15 @@ def main():
             result = {"status": "structurally-consistent", "to": endpoint(base)}
         elif args.command == "restore":
             result = restore(args.state, args.evolutions)
-        else:
+        elif args.command == "replay":
             result = from_history(args.evolutions)
+        else:
+            result = dispatch(args)
         print(json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False))
     except (ValueError, OSError, KeyError, TypeError, AttributeError, OverflowError) as exc:
         print(f"lifecycle: {exc}", file=sys.stderr)
         return 1
-    return 0
+    return 1 if isinstance(result, dict) and result.get("status") == "invalid" else 0
 
 
 if __name__ == "__main__":

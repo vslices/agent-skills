@@ -25,3 +25,10 @@ La publicación de estas salidas de evaluación en Agent Skills fue autorizada e
 La posibilidad de representar evidencia situada sin inventar una identidad de iteración es necesaria: el contrato no exige llenar artificialmente phases ni crear una iteración si el agrupamiento es desconocido. La información conceptual disponible y un experimento técnico no prueban que se haya planificado o cerrado un MVP. La siguiente participación es una propuesta y no una decisión de selección/cambio de modalidad. El estado contiene la posición de un actor, no un acuerdo de equipo inferido.
 
 Pendientes: evaluación por agentes independientes (sin respuestas anticipadas; con/sin skill), validación de instalación efectiva del marketplace, reentrada en sesión independiente y prueba documental completa de una evolución, comparación con Serviu, revisión de suficiencia del formato y del mecanismo de persistencia. El test de interoperabilidad existente sí demuestra citas exactas a JSON genérico, no la calidad de un documento generado.
+
+
+## Regresión preview.2
+
+Los archivos originales de estado y evolución no se modifican. `tests/test_lifecycle_interoperability.py` reproduce la transición histórica revisión 1→2 a partir de un plan incremental con las mismas anotaciones y evidencias. Comprueba igualdad exacta del resultado y del evento al igualar sus metadatos de registro, y aplica el plan solo en un directorio temporal. El audit de la cadena local reproduce el digest publicado.
+
+Tamaño canonicalizado de entradas: 8299 B (candidato + notas) frente a 5328 B (plan). Preview: 15894 B (completo) frente a 1275 B (compacto). Son bytes, no una medición de tokens, tiempo/coste del modelo ni desempeño semántico.
