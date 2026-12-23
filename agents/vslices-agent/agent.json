@@ -1,0 +1,40 @@
+{
+  "id": "vslices-agent",
+  "version": "0.1.0-preview.1",
+  "definition": "AGENT.md",
+  "status": "experimental",
+  "source": {
+    "url": "https://github.com/the-alive-lab/vslices/blob/dd3274a0f9e39e4cd1929abd187d2727d8984cfc/research/semantic-pressure/semantic-pressure-agente-vslices-r2.json",
+    "revision": 3,
+    "topics": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ]
+  },
+  "capabilityGroups": [
+    {
+      "id": "vslices-participation",
+      "required": false,
+      "activation": "contextual"
+    },
+    {
+      "id": "vslices-knowledge",
+      "required": false,
+      "activation": "contextual"
+    },
+    {
+      "id": "vslices-modeling",
+      "required": false,
+      "activation": "contextual"
+    },
+    {
+      "id": "vslices-development",
+      "required": false,
+      "activation": "contextual"
+    }
+  ]
+}
