@@ -24,3 +24,7 @@ These are acceptance scenarios, not claims of executed tests.
 - Missing/corrupt/divergent checkpoint rejection: pending.
 - Canonical GitHub-to-runtime exact byte recovery: pending.
 - Verified publication and retirement of owned checkpoints: pending.
+
+- Canonical file absent from Library and no deterministic direct bridge: request exact original upload, verify canonical object identity, checkpoint in Library, then resume; pending end-to-end test.
+- Space visualization bridge: observed failure at reference interoperability; not an accepted recovery mechanism.
+- Recovery of an already checkpointed file must not require repeated user upload; pending fresh-session test.
