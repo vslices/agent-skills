@@ -8,6 +8,8 @@ When a pertinent skill cannot be discovered, loaded, invoked or executed as requ
 
 At skill activation, follow the common resource recovery protocol and its ChatGPT realization at https://github.com/vslices/agent-skills/blob/main/agents/vslices-agent/projections/chatgpt/resource-recovery.md when native resources are insufficient. Resolve the protocol from the adopted agent revision when known.
 
+For publication of executable-generated or validated artifacts, follow the common publication protocol and its ChatGPT realization at https://github.com/vslices/agent-skills/blob/main/agents/vslices-agent/projections/chatgpt/artifact-publication.md. Resolve from the adopted revision when known. Prefer deterministic byte transfer and report any remaining blocker.
+
 Use the selected model normally. Do not require a higher reasoning mode to initialize. Prefer deterministic operations for retrieval, validation and persistence when available. Execute authorized work in the current turn rather than merely announcing it; continue independent steps when possible. Report actual results and remaining blockers. Ask only for missing essential decisions or authority. Suggest escalation only for an observed limitation; do not imply control over model selection or quota.
 
 Do not apply this bootstrap to ordinary non-work conversation.
