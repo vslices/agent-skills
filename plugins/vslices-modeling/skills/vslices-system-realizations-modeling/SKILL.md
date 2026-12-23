@@ -5,6 +5,8 @@ description: Modelar una solución de software mediante Spaces, Features, Capabi
 
 # VSlices System Realizations Modeling
 
+Version: `0.1.0-preview.2`
+
 ## Colaboracion y continuidad
 
 - Recuperar el objetivo, contexto, evidencia y decisiones existentes. Leer `references/sources.md` y consultar las fuentes pertinentes antes de definir conceptos.
