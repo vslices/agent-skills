@@ -1,11 +1,11 @@
 # DI-M03 — Validación determinista de correspondencias de realización
 
-Fecha: 2026-12-21. Contrato: DI-M01; reportes de retroalimentación: DI-M02. Mecanismo común experimental originalmente en `tools/realization_metadata.py`; DI-M04 lo traslada a [Development Guide](../plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py). Se conserva una implementación. Instalación efectiva en DI-13.
+Fecha: 2026-12-21. Contrato: DI-M01; reportes de retroalimentación: DI-M02. Mecanismo común experimental originalmente en `tools/realization_metadata.py`; DI-M04 lo traslada a [Development Guide](../plugins/vslices-development/skills/vslices-development-guide/scripts/realization_metadata.py). Se conserva una implementación. Instalación efectiva en DI-13.
 
 ## Uso
 
 ```sh
-python plugins/vslices-development-guide/skills/vslices-development-guide/scripts/realization_metadata.py \
+python plugins/vslices-development/skills/vslices-development-guide/scripts/realization_metadata.py \
   --code-root src \
   --file Product.Spaces/RequestedUnits.cs \
   --file Product.Work/AssessRequest.cs \
