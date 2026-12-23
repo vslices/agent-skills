@@ -74,10 +74,12 @@ jobs:
                   if path.name.lower() != "skill.md" or path.parts[0] != "plugins":
                       continue
                   content = archive.read(name).decode("utf-8")
-                  match = re.search(r"(?im)^Version:\\s*`?([^\\s`]+)", content)
+                  match = re.search(r"(?im)^Version:\s*`?([^\s`]+)", content)
+                  if not match:
+                      raise SystemExit(f"Missing skill version: {name}")
                   root = str(path.parent)
                   skills.append({"name": path.parent.name, "plugin": path.parts[1],
-                                 "version": match.group(1) if match else None,
+                                 "version": match.group(1),
                                  "entrypoint": name,
                                  "files": [n for n in names if n.startswith(root + "/") and not n.endswith("/")]})
               if not skills:
