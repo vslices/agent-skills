@@ -5,7 +5,9 @@ import unittest
 
 from provenance import cite_json, resolve_json, validate_sources
 
-PLUGINS = Path(__file__).resolve().parents[4]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / 'tests'))
+from skill_location import resolve_skill
 
 class ProvenanceTests(unittest.TestCase):
     def test_real_upstream_context_examples(self):
@@ -17,7 +19,7 @@ class ProvenanceTests(unittest.TestCase):
         for kind, pointer, ids in cases:
             with self.subTest(kind=kind):
                 name = 'vslices-' + kind
-                path = PLUGINS / name / 'skills' / name / 'assets' / 'context.example.json'
+                path = resolve_skill(name) / 'assets' / 'context.example.json'
                 snapshot = json.loads(path.read_text(encoding='utf-8'))
                 source = cite_json(kind, str(path), snapshot, pointer)
                 self.assertEqual([a['id'] for a in source['anchors']], ids)

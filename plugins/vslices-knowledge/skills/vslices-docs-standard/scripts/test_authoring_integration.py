@@ -10,7 +10,9 @@ from targets import operate as target
 from interrogation import start_document, add_question, answer, answer_fragments, limit
 from provenance import cite_json, resolve_json
 
-PLUGINS = Path(__file__).resolve().parents[4]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / 'tests'))
+from skill_location import resolve_skill
 
 class AuthoringIntegrationTests(unittest.TestCase):
     def setUp(self):
@@ -86,7 +88,7 @@ class AuthoringIntegrationTests(unittest.TestCase):
         for kind, label, pointer, original, wording in cases:
             name = 'vslices-' + kind
             locator = name + '/assets/context.example.json'
-            snapshot = json.loads((PLUGINS / name / 'skills' / name / 'assets/context.example.json').read_text(encoding='utf-8'))
+            snapshot = json.loads((resolve_skill(name) / 'assets/context.example.json').read_text(encoding='utf-8'))
             snapshots[locator] = snapshot
             ref = cite_json(kind, locator, snapshot, pointer)
             value = resolve_json(ref, snapshot)
