@@ -29,6 +29,8 @@ jobs:
           set -euo pipefail
           if [ -n "$REQUESTED_REF" ]; then
             versions=$(jq -cn --arg ref "$REQUESTED_REF" '[$ref]')
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            versions=$(jq -cn --arg ref "$GITHUB_SHA" '[$ref]')
           else
             versions=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
               --jq '.[] | select(.draft == false) | .tag_name' | jq -Rsc 'split("\n") | map(select(length > 0)) | unique')
@@ -61,7 +63,29 @@ jobs:
           jq -n --arg ref "$SOURCE_REF" --arg commit "$commit" \
             --arg repository "$GITHUB_REPOSITORY" \
             '{ref:$ref,commit:$commit,repository:$repository}' > distribution/manifest.json
-          (cd distribution && sha256sum source.zip > SHA256SUMS)
+          python3 - <<'PY'
+          import json, re, zipfile
+          from pathlib import PurePosixPath
+          with zipfile.ZipFile("distribution/source.zip") as archive:
+              names = archive.namelist()
+              skills = []
+              for name in sorted(names):
+                  path = PurePosixPath(name)
+                  if path.name.lower() != "skill.md" or path.parts[0] != "plugins":
+                      continue
+                  content = archive.read(name).decode("utf-8")
+                  match = re.search(r"(?im)^Version:\\s*`?([^\\s`]+)", content)
+                  root = str(path.parent)
+                  skills.append({"name": path.parent.name, "plugin": path.parts[1],
+                                 "version": match.group(1) if match else None,
+                                 "entrypoint": name,
+                                 "files": [n for n in names if n.startswith(root + "/") and not n.endswith("/")]})
+              if not skills:
+                  raise SystemExit("No plugin skills found")
+              with open("distribution/skills.json", "w") as out:
+                  json.dump(skills, out, indent=2)
+          PY
+          (cd distribution && sha256sum source.zip manifest.json skills.json > SHA256SUMS)
           key=$(printf '%s' "$SOURCE_REF" | sha256sum | cut -c1-16)
           echo "name=vslices-skills-$commit-$key" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4

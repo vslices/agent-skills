@@ -1,0 +1,9 @@
+# ChatGPT resource recovery
+
+Apply the common [protocol](../../protocols/resource-recovery.md) when native skill resources cannot be materialized. Discover the available GitHub connector and execution capabilities. List nonexpired Actions artifacts at https://api.github.com/repos/vslices/agent-skills/actions/artifacts (paginate as necessary). Distribution names begin with vslices-skills- and include the source commit. Select by trusted source revision, not simply newest creation date.
+
+Download using the connector's workflow artifact download operation. Verify that the returned file is actually accessible in the execution filesystem. Compare its SHA-256 with GitHub's artifact digest; verify source.zip against SHA256SUMS and inspect manifest.json and skill inventory. Reject mismatches. Inspect archive paths before extraction: reject absolute paths, traversal, symlinks and unsafe entries; extract into a fresh isolated directory. Resolve the skill by plugin, name, version and revision, checking its original contract and complete resource tree. Run a relevant minimal check with the available runtime. Cache by verified commit and recheck accessibility on reuse.
+
+The inventory is inside the artifact; it is not a remote searchable version index. When installed revision is unknown, inspect trusted metadata and candidate inventories without executing candidates; do not assume version equality proves revision equality. Older packages without inventory require equivalent verified inspection of the source tree. If no compatible artifact exists or filesystem access fails, report the blocker. Do not fabricate files or verification results.
+
+Evidence: workflow run 51418189949, artifact 17699351950, source commit c89c4633b7339ec5eab0c5ce647c224ef640fff7. Binary download was observed; full regression validation remains pending.
