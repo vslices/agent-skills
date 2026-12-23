@@ -1,0 +1,3 @@
+# Codex primary-session projection
+
+AGENTS.md is a generated copy of the common definition. Codex loads applicable AGENTS.md instructions at session start (https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide). For an opt-in test, copy it to a disposable workspace root that has no existing AGENTS.md; otherwise review and integrate with existing instructions manually. Install desired VSlices plugins separately through the existing marketplace. Start Codex in that workspace and give a normal work intention. Do not overwrite existing instructions or alter permissions. This is a primary-session instruction projection, not a selectable custom agent or subagent. Runtime loading and behavior remain untested.
