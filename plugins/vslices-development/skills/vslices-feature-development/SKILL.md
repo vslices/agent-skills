@@ -9,6 +9,8 @@ description: >-
 
 # Desarrollo de Features en VSlices
 
+Version: `0.1.0-preview.2`
+
 ## Alcance
 
 Una Feature es una operación ejecutable de **Work**. Interpreta un Request, utiliza capacidades representadas por un Algebra y produce un `Eff<ALG, Response>`. No reemplaza el modelado de Spaces ni la realización de efectos que corresponde a Grounding.
