@@ -1,0 +1,152 @@
+{
+  "actor": "Limen \u2014 Development (recorrido de evaluaci\u00f3n, no estado operacional)",
+  "changes": [
+    {
+      "after": {
+        "claims": [
+          {
+            "attributedTo": "Vitae, documento de alcance",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              }
+            ],
+            "text": "Existe definici\u00f3n documental del prop\u00f3sito, responsabilidades y l\u00edmites del producto."
+          },
+          {
+            "attributedTo": "Hern\u00e1n / issue #18",
+            "kind": "observed",
+            "sources": [
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "El escenario declara PoCs existentes y ausencia de planificaci\u00f3n del MVP."
+          },
+          {
+            "attributedTo": "Limen \u2014 Development",
+            "kind": "interpretation",
+            "sources": [
+              {
+                "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+                "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+              },
+              {
+                "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+                "locator": "https://github.com/vslices/agent-skills/issues/18"
+              }
+            ],
+            "text": "Existe comprensi\u00f3n relevante reutilizable; no corresponde reiniciar Understanding por la sola incorporaci\u00f3n del navegador. No se ha establecido identidad ni cierre de una iteraci\u00f3n de Design."
+          }
+        ],
+        "iterationIds": [],
+        "perspective": "actor",
+        "subject": "Limen \u2014 Development"
+      },
+      "before": null,
+      "collection": "orientations",
+      "id": "limen",
+      "reason": "Inicializaci\u00f3n de alcance de evaluaci\u00f3n ante estado ausente.",
+      "sources": [
+        {
+          "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+        },
+        {
+          "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+          "locator": "https://github.com/vslices/agent-skills/issues/18"
+        }
+      ],
+      "summary": "Recuperar comprensi\u00f3n y l\u00edmites; separar conocimiento del actor de acuerdo de equipo."
+    },
+    {
+      "after": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "unknown",
+        "sources": [
+          {
+            "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+            "locator": "https://github.com/vslices/agent-skills/issues/18"
+          }
+        ],
+        "text": "No se ha establecido el alcance o identidad de una iteraci\u00f3n de Design a registrar; no atribuir retrospectivamente una iteraci\u00f3n."
+      },
+      "before": null,
+      "collection": "openQuestions",
+      "id": "iteration-scope",
+      "reason": "Inicializaci\u00f3n de alcance de evaluaci\u00f3n ante estado ausente.",
+      "sources": [
+        {
+          "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+        },
+        {
+          "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+          "locator": "https://github.com/vslices/agent-skills/issues/18"
+        }
+      ],
+      "summary": "Mantener desconocida la identidad de iteraci\u00f3n."
+    },
+    {
+      "after": {
+        "attributedTo": "Limen \u2014 Development",
+        "kind": "proposal",
+        "sources": [
+          {
+            "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+            "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+          },
+          {
+            "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+            "locator": "https://github.com/vslices/agent-skills/issues/18"
+          }
+        ],
+        "text": "Examinar qu\u00e9 objetivo y l\u00edmites tendr\u00eda una primera realizaci\u00f3n/MVP y qu\u00e9 decisiones provisionales son necesarias; no comprometer alcance sin autoridad ni asumir modalidad."
+      },
+      "before": null,
+      "collection": "nextParticipation",
+      "id": "planning-scope",
+      "reason": "Inicializaci\u00f3n de alcance de evaluaci\u00f3n ante estado ausente.",
+      "sources": [
+        {
+          "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+          "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+        },
+        {
+          "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+          "locator": "https://github.com/vslices/agent-skills/issues/18"
+        }
+      ],
+      "summary": "Registrar propuesta de participaci\u00f3n orientada a Planning, no decisi\u00f3n."
+    }
+  ],
+  "from": null,
+  "kind": "vslices-lifecycle-evolution",
+  "outcome": "initialized",
+  "reason": "Inicializaci\u00f3n de alcance de evaluaci\u00f3n ante estado ausente.",
+  "recordedAt": "2026-12-23T06:27:48.461987+00:00",
+  "schemaVersion": "0.1.0",
+  "scope": {
+    "description": "Recorrido de evaluaci\u00f3n del Lifecycle Navigator, no registro operacional del producto Vitae",
+    "id": "vitae-evaluation"
+  },
+  "sources": [
+    {
+      "detail": "El documento define prop\u00f3sito, autoridad personal, l\u00edmites, privacidad, autonom\u00eda y cuestiones abiertas; distingue orientaciones t\u00e9cnicas de garant\u00edas verificadas.",
+      "locator": "https://github.com/the-alive-lab/vitae/blob/e146a4a5fbb9839538cfa1d71e5960f621f177ca/docs/domain/scope.md#prop\u00f3sito"
+    },
+    {
+      "detail": "Escenario de evaluaci\u00f3n: producto conceptualmente definido, pruebas de concepto existentes, MVP a\u00fan no planificado.",
+      "locator": "https://github.com/vslices/agent-skills/issues/18"
+    }
+  ],
+  "summary": "Recuperar contexto documentado sin inventar iteraci\u00f3n.",
+  "to": {
+    "revision": 1,
+    "sha256": "897f5daf0bbde76653017c0110b6b8fc13e3cb5df11174bd1a6acb3b4ce2ae81"
+  },
+  "useId": "4e534a3ad8ff42a5ab27da9511adb0eb"
+}

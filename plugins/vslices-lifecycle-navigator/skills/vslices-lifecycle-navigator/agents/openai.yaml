@@ -1,0 +1,4 @@
+interface:
+  display_name: "VSlices Lifecycle Navigator"
+  short_description: "Orientación y continuidad del ciclo de vida"
+  default_prompt: "Usa $vslices-lifecycle-navigator para recuperar y actualizar la continuidad de este proyecto."

@@ -36,6 +36,14 @@ La autoridad sobre hechos, significado y decisiones permanece en sus fuentes y r
 
 El [issue #17](https://github.com/vslices/agent-skills/issues/17) registra la exploración de Skills de responsabilidad individual, Skills derivadoras que orienten la selección y composición de capacidades, y definiciones de agentes a partir de roles y responsabilidades. Los pipelines se estudian como recorridos orientativos según escenarios reales, no como secuencias obligatorias. Esta dirección está en exploración; no implica que las Skills derivadoras, los roles o los agentes estén ya definidos o implementados.
 
+## Navegadores de continuidad (preview)
+
+| Skill | Responsabilidad |
+| --- | --- |
+| [Lifecycle Navigator](plugins/vslices-lifecycle-navigator/skills/vslices-lifecycle-navigator/SKILL.md) | Orientar participación responsable respecto de Orientation (Method) y las cinco fases (Design); mantener JSON vigente y evolución JSON independiente por uso, con edición incremental, consultas, diagnóstico y auditoría. |
+
+El navegador no selecciona modalidad ni impone un pipeline. Su evolución es evidencia para Docs Standard en una acción separada. Contrato de persistencia preview y evaluación en Vitae/Serviu: [#18](https://github.com/vslices/agent-skills/issues/18); normalización: [#20](https://github.com/vslices/agent-skills/issues/20).
+
 ## Modelado especializado y recuperación de conocimiento
 
 | Skill | Responsabilidad |
@@ -89,7 +97,9 @@ Las mejoras de las Skills y su justificación se registran en [notas/](notas/REA
 
 ## Estado
 
-**22-12-2026:** el marketplace contiene 10 plugins y 11 Skills (LanguageExt Development se distribuye dentro de Development Guide). Las 11 fueron descubiertas en el catálogo de Skills de una sesión de ChatGPT y se consultaron sus instrucciones principales. Esto acredita disponibilidad en esa sesión, no validación integral, paridad exacta con main ni disponibilidad en todos los entornos. Los pipelines, roles y agentes permanecen en exploración (#17).
+**23-12-2026:** incorporación de Lifecycle Navigator en preview.2 (operaciones deterministas y compatibilidad con los JSON 0.1.0). El catálogo fuente contiene 11 plugins y 12 Skills; pendiente comprobación de disponibilidad instalada y evaluación conductual del navegador.
+
+**22-12-2026:** el marketplace contenía 10 plugins y 11 Skills (LanguageExt Development se distribuye dentro de Development Guide). Las 11 fueron descubiertas en el catálogo de Skills de una sesión de ChatGPT y se consultaron sus instrucciones principales. Esto acredita disponibilidad en esa sesión, no validación integral, paridad exacta con main ni disponibilidad en todos los entornos. Los pipelines, roles y agentes permanecen en exploración (#17).
 
 **Antecedente — 30-10-2026:** primeros borradores de ambas Skills publicados con referencias y casos de evaluación. **No instaladas ni evaluadas todavía con agentes reales**. Spaces, Work y Grounding pertenecen conceptualmente a VSlices Framework; Language Specification articula su expresión en el lenguaje sin asumir ownership. No adoptar como norma definitiva los nombres de las dimensiones sin contrastarlos con el vocabulario canónico.
 
