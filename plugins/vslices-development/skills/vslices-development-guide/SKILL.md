@@ -1,11 +1,12 @@
 ---
 name: vslices-development-guide
-description: Comprender y aplicar la organización interna del desarrollo con VSlices Framework: Spaces, Work, Grounding, Hosting, módulos, dependencias, namespaces, proyectos y pruebas por responsabilidad. Usar al organizar o revisar código de un participante VSlices, elegir ubicaciones de implementación o ensamblar realizaciones; no sustituir el modelado semántico ni los contratos de desarrollo especializado.
+description: >-
+  Comprender y aplicar la organización interna del desarrollo con VSlices Framework: Spaces, Work, Grounding, Hosting, módulos, dependencias, namespaces, proyectos y pruebas por responsabilidad. Usar al organizar o revisar código de un participante VSlices, elegir ubicaciones de implementación o ensamblar realizaciones; no sustituir el modelado semántico ni los contratos de desarrollo especializado.
 ---
 
 # VSlices Development Guide
 
-Version: `0.1.0-preview.2`
+Version: `0.1.0-preview.3`
 
 ## Autoridad y alcance
 
