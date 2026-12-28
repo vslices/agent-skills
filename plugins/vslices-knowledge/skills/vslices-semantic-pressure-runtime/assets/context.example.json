@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "example",
+  "contextId": "example",
+  "revision": 0,
+  "previousRevision": null,
+  "activity": {
+    "id": "activity-example",
+    "phase": "awaitingOrientation"
+  },
+  "orientation": {
+    "id": "orientation-example",
+    "text": "Comprender el proceso de registro de actividades",
+    "confirmed": false,
+    "history": []
+  },
+  "topics": [
+    {
+      "id": "topic-1",
+      "title": "Inscripción",
+      "summary": {
+        "id": "summary-1",
+        "text": "Queda abierta la definición del orden de inscripción.",
+        "citations": [
+          "question-1"
+        ],
+        "history": []
+      },
+      "questions": [
+        {
+          "id": "question-1",
+          "text": "¿Cómo se establece el orden de inscripción?",
+          "history": [],
+          "currentAnswerId": null,
+          "answers": [
+            {
+              "id": "answer-1",
+              "state": "Pending",
+              "effect": "answersQuestion",
+              "text": "Posiblemente según orden de llegada.",
+              "author": "Agente (propuesta)",
+              "provenance": "Hipótesis, no aprobada",
+              "citations": [],
+              "history": []
+            }
+          ]
+        }
+      ],
+      "subtopics": []
+    }
+  ],
+  "pendingConsequences": [],
+  "events": [],
+  "sources": []
+}
