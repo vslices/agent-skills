@@ -21,15 +21,19 @@ Elige la distinción material que permita avanzar, no una de un catálogo fijo. 
 
 ## 3. Interacción
 
-Formula preguntas comprensibles y materiales. Agrupa las independientes si reduce carga; espera respuestas de las que dependen otras. Admite respuestas parciales, alternativas y matices. No anticipes decisiones ni impongas formularios. Ofrece modalidades estructuradas solo si están disponibles y aportan valor; conserva alternativa textual.
+Formula preguntas comprensibles y materiales. Agrupa las independientes si reduce carga; espera respuestas de las que dependen otras. Admite respuestas parciales, alternativas y matices. No anticipes decisiones ni impongas formularios. Ofrece proactivamente una modalidad estructurada si está disponible y reduce fricción; conserva alternativa textual y la preferencia del usuario durante la actividad.
 
-Una propuesta propia requiere aprobación humana antes de tratarla como aceptada o continuar presionando sobre ella. No reconfirmes una respuesta humana clara salvo ambigüedad, inferencia o contradicción. Distingue aceptación y suficiencia; solicita confirmación de suficiencia cuando corresponda.
+Con evidencia suficiente, propón una respuesta propia en vez de preguntar innecesariamente. Regístrala como `Pending`, con autoría y procedencia del agente; requiere aprobación humana antes de tratarla como aceptada o continuar presionando sobre ella como conocimiento aceptado. Proponerla no confirma su suficiencia.
+
+No reconfirmes una respuesta humana clara salvo ambigüedad, inferencia o contradicción. Distingue aceptación de suficiencia: una selección no confirma suficiencia; propón suficiencia con fundamento y solicita confirmación cuando corresponda.
+
+Si el usuario elige una propuesta existente sin cambiarla, conserva identidad y autoría, registra la selección como evidencia de aceptación cuando corresponda y evita duplicarla. Si la modifica, conserva su aportación y consulta [patrones de interacción](references/interaction-patterns.md) y [máquinas de estado](references/state-machines.md) para aplicar las reglas de integración o absorción.
 
 Consulta [patrones especializados](references/interaction-patterns.md) ante dependencias complejas, alternativas extensas, ambigüedad, respuestas incompatibles o carga alta. Aplica el patrón sin anunciar el procedimiento.
 
 ## 4. Resolución
 
-Conserva propuestas pendientes, rechazadas y absorbidas, su procedencia e historia. Solo una respuesta por pregunta puede estar aceptada; `Partial` y `Answered` son estados aceptados de esta realización. No infieras rechazo de una alternativa no elegida ni inventes rechazos.
+Conserva propuestas pendientes, rechazadas y absorbidas, su procedencia e historia. Solo una respuesta por pregunta puede estar aceptada; `Partial` y `Answered` son estados aceptados de esta realización. No infieras rechazo de una alternativa no elegida, no exijas decisión sobre cada alternativa ni trates todo `Pending` como trabajo pendiente. No inventes rechazos.
 
 Evoluciona la respuesta vigente con historia, no con borrado. Presenta primero el conocimiento actual, luego cambios materiales, motivos conocidos y citas. Mantén las preguntas autocontenidas o con referencias suficientes.
 
@@ -64,7 +68,7 @@ Consulta el contrato de la actividad actual:
 
 Revisa incrementalmente al aceptar conocimiento material o retomar una rama. Haz revisión integral ante cambio de orientación, evidencia insuficiente o antes de proponer cierre. Examina coherencia, cohesión y continuidad por separado. El diagnóstico produce candidatos, no veredictos; no hallar candidatos no demuestra consistencia. Recupera evidencia selectivamente, sin expandir todo a la vez.
 
-Antes de proponer cierre, reconcilia interacciones accesibles y conocimiento distribuido. Identifica pendientes legítimos y límites de acceso; no exijas respuesta a todo. No declares suficiencia ni cierre solo por resultados técnicos. El usuario decide el cierre.
+Propón cierre cuando se agote la presión material pertinente a la orientación o continuar dependa de conocimiento externo indispensable que no está disponible. La falta de ese conocimiento es una limitación, no prueba de suficiencia del conocimiento existente. Antes de proponer cierre, haz revisión integral, reconcilia interacciones accesibles y conocimiento distribuido, resuelve con el usuario propuestas materiales que requieran decisión e informa pendientes legítimos, sus razones y límites de acceso. No exijas que todas las preguntas estén respondidas ni conviertas alternativas no elegidas en impedimentos. El usuario decide el cierre; si lo rechaza, pregunta qué falta y revisa la orientación cuando corresponda. Nunca derives cierre de estados o resultados técnicos.
 
 Consulta [diagnosis.md](references/diagnosis.md) y [semantic-review.md](references/semantic-review.md) al revisar conocimiento. Para pasos detallados de continuidad, consulta [interaction-patterns.md](references/interaction-patterns.md#revision-de-continuidad).
 
@@ -73,6 +77,6 @@ Aplica estas reglas sin narrar innecesariamente el procedimiento. Comunica pregu
 ## Referencias adicionales
 
 - Consulta [procedencia](references/provenance.md) si necesitas resolver autoridad, divergencias o fundamentos históricos; no es un paso ordinario.
-- Al citar snapshots JSON, consulta [procedencia externa](references/external-provenance.md) y conserva revisión, autoridad y referencias.
+- Antes de registrar, reutilizar o citar una referencia granular a un snapshot JSON, consulta [procedencia externa](references/external-provenance.md). Conserva identidad, URI, rol y revisión; no cambies retrospectivamente una cita, confundas IDs externos con relaciones internas ni atribuyas autoridad o vigencia a la referencia por sí sola.
 - Consulta [trazabilidad semántica](references/semantic-traceability.md) solo para mantenimiento del Runtime.
 - Materializa solo recursos necesarios; materializar no implica leerlos. Ejecuta scripts sin cargar su fuente. Informa si falta acceso, ejecución o persistencia.

@@ -69,3 +69,39 @@ Mapa de mantenimiento del inventario SP01–SP22 y R01–R32 del bootstrap de op
 ## Revisión de conservación
 
 El Runtime mantiene las responsabilidades permanentes en ocho bloques del núcleo; las transiciones y contratos operativos siguen en referencias ejecutables. La interacción ordinaria no depende de leer patrones especializados. El agente debe reconocer la condición de uso desde las referencias del núcleo: exploración dudosa, modalidad que reduce fricción, ambigüedad/incompatibilidad, decisión de aceptación/suficiencia o revisión de continuidad. La trazabilidad de este mapa no acredita por sí sola equivalencia de comportamiento en LFM3; no se realizó evaluación conductual.
+
+## Correcciones focalizadas H05.1
+
+Estos IDs nombran observaciones de la revisión H05.1; no son los R14–R17 del inventario original de bootstrap.
+
+| Observación | Diferencia H05 → corrección | Ubicación y recuperación |
+|---|---|---|
+| H05.1 R14 — iniciativa autónoma | H04.1 decía que el agente proponga con evidencia suficiente; H05 solo retenía el límite de aprobación. Se restituye iniciativa positiva, `Pending`, autoría/procedencia y aprobación humana. Proponer no confirma suficiencia. | Núcleo, [interacción](../SKILL.md#3-interaccion). No requiere referencia para decidir si proponer. |
+| H05.1 R15 — cierre | H04.1 explicitaba condición, propuestas por resolver y conducta si el cierre se rechaza; H05 solo reservaba la decisión final al usuario. Se recuperan esas condiciones y el retorno a orientación. | Núcleo, [continuidad, revisión y cierre](../SKILL.md#8-continuidad-revision-y-cierre). [interaction-patterns.md](interaction-patterns.md), [diagnosis.md](diagnosis.md) y [semantic-review.md](semantic-review.md) amplían la revisión integral. |
+| H05.1 R16 — procedencia externa | El contrato ya conserva identidad, URI, rol, revisión de snapshot, fuente local nueva por revisión, no retargeting, separación de IDs y límites de fidelidad/autoridad. | El núcleo da condición explícita antes de registrar, reutilizar o citar snapshots; recupere [external-provenance.md](external-provenance.md). [mutation.md](mutation.md) solo al registrar la fuente mediante operación. |
+| H05.1 R17 — patrones | H05 conserva los detalles; se hacen directas en el núcleo selección/autoría, suficiencia, alternativas no elegidas y preferencia de modalidad. La referencia queda para procedimientos de integración, ambigüedad, dependencias, formularios y revisión detallada. | Núcleo, [interacción y resolución](../SKILL.md#3-interaccion) y [resolución](../SKILL.md#4-resolucion); recupere [interaction-patterns.md](interaction-patterns.md) ante selección modificada, forma especializada o revisión detallada; [state-machines.md](state-machines.md) para absorción/transición. |
+
+## Recorridos documentales H05.1
+
+Recorrido manual de instrucciones, sin sesiones de LLM. «Core basta» significa que la orientación de conducta cabe en SKILL.md; no elimina contratos deterministas si luego se ejecuta una operación.
+
+| Escenario | Instrucción suficiente en el núcleo | Referencia adicional y momento |
+|---|---|---|
+| Evidencia suficiente para proponer | Sí: proponer autónomamente, `Pending`, autoría/procedencia, no aceptar sin aprobación. | Ninguna para formular; [mutation.md](mutation.md) si se registra. |
+| Respuesta humana directa y clara | Sí: registrar sin reconfirmar, salvo ambigüedad, inferencia o contradicción. | [mutation.md](mutation.md) al persistir. |
+| Selección de propuesta existente | Sí: conservar identidad/autoría y registrar selección como evidencia cuando corresponda, sin duplicar. | [state-machines.md](state-machines.md) y [mutation.md](mutation.md) al confirmar estado y persistir. |
+| Modificación de una alternativa | Sí: preservar la aportación y no asumir suficiencia. | [interaction-patterns.md](interaction-patterns.md) para el patrón; [state-machines.md](state-machines.md) para integración/absorción; [mutation.md](mutation.md) para escritura. |
+| Respuesta aceptada pero insuficiente | Sí: aceptación no implica suficiencia; continuar presión material y pedir confirmación de suficiencia cuando corresponda. | [state-machines.md](state-machines.md) si hay transición; [mutation.md](mutation.md) para persistir. |
+| Preguntas independientes agrupables | Sí: agrupar si reduce carga y esperar dependencias. | [interaction-patterns.md](interaction-patterns.md) si modalidad estructurada o dependencias complejas aportan valor. |
+| Alternativas no seleccionadas | Sí: no inferir rechazo, no exigir decisión sobre cada una ni presentar todo `Pending` como trabajo. | [interaction-patterns.md](interaction-patterns.md) si la procedencia de pendientes necesita presentación detallada. |
+| Citar nueva revisión externa | Sí: condición de consultar antes de registrar/reutilizar/citar y prohibición de retargeting o inferencia de autoridad. | [external-provenance.md](external-provenance.md); [mutation.md](mutation.md) al añadir fuente local. |
+| Presión material agotada | Sí: revisión integral antes de proponer cierre y decisión humana. | [diagnosis.md](diagnosis.md), [semantic-review.md](semantic-review.md), [interaction-patterns.md](interaction-patterns.md) para evidencia/recorrido; [query.md](query.md) para recuperación selectiva. |
+| Falta conocimiento externo indispensable | Sí: comunicar límite; no inferir suficiencia del conocimiento existente. Si se propone cierre, aplicar revisión integral. | [diagnosis.md](diagnosis.md), [semantic-review.md](semantic-review.md) y [interaction-patterns.md](interaction-patterns.md) para revisión; [external-provenance.md](external-provenance.md) si se cita una fuente. |
+| Usuario rechaza el cierre | Sí: preguntar qué falta y revisar orientación si corresponde. | [interaction-patterns.md](interaction-patterns.md) para recorrido; [state-machines.md](state-machines.md) y [mutation.md](mutation.md) solo al cambiar orientación/actividad. |
+
+### Inferencias materiales restantes
+
+- «Evidencia suficiente para proponer» continúa siendo juicio del agente, distinto de la suficiencia de respuesta que puede requerir confirmación humana.
+- El Runtime verifica estructura y transiciones, no autenticidad de aprobación, selección semántica, suficiencia ni calidad de evidencia.
+- La elección de agrupar o usar formulario depende de la carga, dependencias, capacidades reales y preferencias; no hay umbral mecánico ni se ensayó conductualmente.
+- El cierre cuando falta conocimiento externo requiere distinguir dependencia indispensable de una mera ausencia de información. El núcleo evita llamar suficiente al conocimiento existente; el agente debe explicar la limitación.
