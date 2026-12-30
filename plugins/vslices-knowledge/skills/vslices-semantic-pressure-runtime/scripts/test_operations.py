@@ -5,19 +5,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from context import query_operations, run_mutation
-from context_model import load
+from context import query_operations, run_mutation, classify_operation_error
+from context_model import load, ContextError
+from runtime_test_support import fixture, AGENT, APPROVED
 
 HERE = Path(__file__).resolve().parent
-AGENT = {'actor':'Limen','reason':'test proposal'}
-APPROVED = {'actor':'user','reason':'explicit test decision',
-            'approval':{'by':'user','reference':'test:decision'}}
-
-def fixture():
-    return {'schemaVersion':'1.0.0','id':'ctx','contextId':'ctx','revision':0,
-        'previousRevision':None,'activity':{'id':'act','phase':'awaitingOrientation'},
-        'orientation':{'id':'ori','text':'Explore','confirmed':False,'history':[]},
-        'topics':[],'pendingConsequences':[],'events':[],'sources':[]}
 
 def mutate(path, *ops):
     run_mutation(path, ops, load(path)['revision'], False)
@@ -67,13 +59,41 @@ class OperationsTests(unittest.TestCase):
     def test_pending_and_allowed_values_are_explicit(self):
         row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
         self.assertEqual(row['missing'],['metadata.actor','metadata.reason','metadata.approval'])
-        to = next(p for p in row['parameters'] if p['name']=='to')
+        to = next(p for p in row['parameters'] if p['path']=='to')
         self.assertEqual(to['allowedValues'],['Absorbed','Answered','Partial','Rejected'])
 
     def test_approval_is_not_an_argument_value(self):
         row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
         self.assertNotIn('metadata',row['arguments'])
         self.assertEqual(row['authorization'],'human_approval')
+
+    def test_parameter_contract_is_explicit_and_not_inferred_from_probe(self):
+        row=next(x for x in self.operations('A') if x['operation']=='transition:Answered')
+        by_path={p['path']:p for p in row['parameters']}
+        self.assertEqual(by_path['to']['type'],'string')
+        self.assertIn('Answered',by_path['to']['allowedValues'])
+        self.assertEqual(by_path['metadata.approval']['when'],'human approval')
+        self.assertIn('metadata.approval.by',by_path)
+
+    def test_transition_probe_text_is_not_reusable(self):
+        # Move the answer into an accepted state, then inspect an Incongruent transition.
+        mutate(self.path,transition('A','Answered'))
+        row=next(x for x in self.operations('A') if x['operation']=='transition:Incongruent')
+        self.assertNotIn('text',row['arguments'])
+        self.assertIn('text',row['missing'])
+
+    def test_query_filter_limits_candidate_generation(self):
+        result=query_operations(load(self.path),'T',operation='add:question')
+        self.assertEqual([x['operation'] for x in result['operations']],['add:question'])
+        moves=query_operations(load(self.path),'T',operation='move',destination='T')
+        self.assertEqual(moves['operations'],[])
+
+    def test_error_classification_ignores_communicative_text(self):
+        first=classify_operation_error(ContextError('requires approval',code='authorization_required',
+            requirements=['metadata.approval'],authorization='human_approval'))
+        second=classify_operation_error(ContextError('different wording',code='authorization_required',
+            requirements=['metadata.approval'],authorization='human_approval'))
+        self.assertEqual(first,second)
 
     def test_get_projections_preserve_full_recovery_and_revision(self):
         before = self.path.read_bytes()
@@ -95,6 +115,7 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(compact['revision'],operational['revision'])
         self.assertIn('status',compact['operations'][0])
         self.assertNotIn('arguments',compact['operations'][0])
+        self.assertIn('authorization',compact['operations'][0])
         self.assertIn('arguments',operational['operations'][0])
 
     def test_mutation_compact_full_and_dry_run_are_distinct(self):
@@ -119,7 +140,9 @@ class OperationsTests(unittest.TestCase):
     def test_absorption_reports_prerequisite_and_accepted_answer(self):
         row = next(x for x in self.operations('A') if x['operation']=='transition:Absorbed')
         self.assertEqual(row['status'],'conditional')
-        self.assertTrue(any('accepted answer' in requirement for requirement in row['requirements']))
+        self.assertTrue(any(isinstance(requirement,dict) and requirement.get('code')=='accepted_answer_required' for requirement in row['requirements']))
+        self.assertNotIn('Probe',json.dumps(row['arguments']))
+        self.assertNotIn('(probe)',json.dumps(row['arguments']))
 
     def test_illegal_transition_stays_illegal(self):
         mutate(self.path, transition('A','Rejected'))
@@ -134,7 +157,9 @@ class OperationsTests(unittest.TestCase):
             'proposal':'second','originAnswerIds':['A'],'dependsOn':['C1']},'metadata':AGENT})
         row = next(x for x in self.operations('C2') if x['operation']=='transition:Approved')
         self.assertEqual(row['status'],'conditional')
-        self.assertIn('approval',row['requirements'][0])
+        self.assertEqual(row['authorization'],'human_approval')
+        self.assertIn('metadata.approval',row['missing'])
+        self.assertTrue(any(isinstance(r,dict) and r.get('code')=='dependencies_pending' for r in row['requirements']))
 
     def test_stale_revision_is_still_rejected_after_query(self):
         before = load(self.path)['revision']

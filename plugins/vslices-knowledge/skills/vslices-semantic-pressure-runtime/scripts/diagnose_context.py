@@ -73,14 +73,14 @@ def diagnose(context, previous=None, scope=None, context_file=None, result_proje
             request('summary',i,['coherence','continuity'],'Does the summary reflect current knowledge and distinguish history?',[i,t['id'],*refs(k,o),*[q['id'] for q in t['questions']]])
         elif k=='consequence':
             request('consequence',i,['coherence','cohesion'],'Do origins justify the proposal, scope and dependencies?',[i,*refs(k,o)])
-    if previous is None:
+    if effective=='full':
         request('context',context['id'],['coherence','continuity'],'Review cross-topic tensions and distributed knowledge; inspect history and available evidence.',[ori,*[i for i,(k,o,p,t) in index.items() if k=='topic']])
     subject_ids=list(dict.fromkeys(i for r in reviews for i in r['subjectIds']))
     expand=result_projection=='full'
     subjects={i:projection(index[i][0],index[i][1],expand) for i in subject_ids}
     evidence_requests=[] if result_projection=='compact' else [
         {'entityId':i,'command':'get','arguments':{'file':str(context_file) if context_file else '<context-file>',
-        'id':i,'--projection':'operational'}} for i in subject_ids]
+        'id':i,'--projection':'full'}} for i in subject_ids]
     affected=[i for i in index if i in selected and i not in changed]
     legacy_scope='full' if effective=='full' else 'incremental-candidates'
     return dict(contextId=context['id'],revision=context['revision'],previousRevision=previous['revision'] if previous else None,

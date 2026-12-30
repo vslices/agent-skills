@@ -34,6 +34,8 @@ python scripts/validate_context.py session.json --previous session-v0.json
 
 `get` sin `--expand` devuelve el elemento sin arrays descendientes; `list` y `search` retornan IDs y proyecciones breves. `history` incluye eventos asociados. Referencias a otra orientación/contexto no son válidas en v1.
 
+`get --projection full` devuelve la entidad completa sin consultar operaciones. El diagnóstico usa este contrato para recuperar evidencia sin evaluar mutaciones. `operations --projection compact` conserva disponibilidad, requisitos y `authorization`, omitiendo parámetros/argumentos detallados. Para contratos completos use `--projection operational`; `--operation` y `--to` acotan candidatos antes de evaluarlos. Los errores exponen `code`, `requirements` y `authorization` por separado del mensaje.
+
 ## Modificaciones tipadas y evidencia
 
 Todas las modificaciones requieren `--expected-revision N`, un JSON vía `--input ruta.json` (o `--input -` para stdin), y aceptan `--dry-run`. Devuelven revisión, IDs afectados o error. Un error deja el archivo intacto. Cada escritura válida incrementa una sola revisión y registra eventos.

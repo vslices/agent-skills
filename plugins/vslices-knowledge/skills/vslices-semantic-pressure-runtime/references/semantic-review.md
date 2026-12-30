@@ -34,6 +34,8 @@ Use the diagnostic as a read-only projection of the same context, not a second s
 
 After material changes use `python scripts/diagnose_context.py CURRENT.json --previous PRIOR.json --scope incremental --projection operational`. The report includes changed/affected/candidate IDs, structural selection reasons, pending dimensions and executable `get` arguments for selective evidence retrieval. Its explicit reference and containment edges are not exhaustive semantic dependencies. If no reliable prior snapshot is available, evidence is insufficient or orientation changed, the report declares the limitation and uses full scope. Before closure use `--scope full` and reconcile accessible original interactions; disclose missing evidence. Compact reports omit evidence retrieval commands; operational and full reports include them. Full projection expands candidate subjects but does not change the selected diagnostic scope.
 
+Incremental comparison cannot encounter a deleted prior entity through the supported mutation contract: `validate(current, previous)` requires every prior ID to remain in the current index. Relationship changes remain visible through the union of old and new edges.
+
 Use `validate_context.py FILE --schema` when jsonschema is available to verify complete structural conformance. Without it report only runtime invariants verified. Do not treat a successful structural check as semantic truth.
 
 ## Example

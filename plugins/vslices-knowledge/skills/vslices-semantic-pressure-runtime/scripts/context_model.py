@@ -27,7 +27,11 @@ TRANSITIONS = {
 }
 
 class ContextError(ValueError):
-    pass
+    def __init__(self, message, code='invalid_operation', requirements=None, authorization='none'):
+        super().__init__(message)
+        self.code = code
+        self.requirements = list(requirements or [])
+        self.authorization = authorization
 
 def require(condition, message):
     if not condition:
@@ -36,14 +40,24 @@ def require(condition, message):
 def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
+def requires_approval(action, kind, obj, target=None):
+    if action == 'move': return True
+    if action == 'edit': return kind == 'summary' or kind == 'answer' and obj.get('state') in ACCEPTED
+    if action == 'transition':
+        return (kind == 'answer' and target in ACCEPTED + ('Rejected','Absorbed','Incongruent','Incorrect')
+                or kind in ('orientation','consequence')
+                or kind == 'activity' and target == 'closed')
+    return False
+
 def evidence(meta, approval=False):
     require(isinstance(meta, dict) and nonempty(meta.get('actor')) and nonempty(meta.get('reason')),
             'change requires metadata with nonempty actor and reason')
     if approval:
-        require(isinstance(meta.get('approval'), dict)
+        if not (isinstance(meta.get('approval'), dict)
                 and nonempty(meta['approval'].get('by'))
-                and nonempty(meta['approval'].get('reference')),
-                'this change requires approval {by, reference}; presence is not authentication')
+                and nonempty(meta['approval'].get('reference'))):
+            raise ContextError('this change requires approval {by, reference}; presence is not authentication',
+                code='authorization_required',requirements=['metadata.approval'],authorization='human_approval')
 
 def derive(question):
     answers = question['answers']
