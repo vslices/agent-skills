@@ -70,7 +70,7 @@ Revisa incrementalmente al aceptar conocimiento material o retomar una rama. Haz
 
 Propón cierre cuando se agote la presión material pertinente a la orientación o continuar dependa de conocimiento externo indispensable que no está disponible. La falta de ese conocimiento es una limitación, no prueba de suficiencia del conocimiento existente. Antes de proponer cierre, haz revisión integral, reconcilia interacciones accesibles y conocimiento distribuido, resuelve con el usuario propuestas materiales que requieran decisión e informa pendientes legítimos, sus razones y límites de acceso. No exijas que todas las preguntas estén respondidas ni conviertas alternativas no elegidas en impedimentos. El usuario decide el cierre; si lo rechaza, pregunta qué falta y revisa la orientación cuando corresponda. Nunca derives cierre de estados o resultados técnicos.
 
-Consulta [diagnosis.md](references/diagnosis.md) y [semantic-review.md](references/semantic-review.md) al revisar conocimiento. Para pasos detallados de continuidad, consulta [interaction-patterns.md](references/interaction-patterns.md#revision-de-continuidad).
+Consulta [diagnosis.md](references/diagnosis.md) y [semantic-review.md](references/semantic-review.md) al revisar conocimiento. Para pasos detallados de continuidad, consulta [interaction-patterns.md](references/interaction-patterns.md#revisión-de-continuidad).
 
 Aplica estas reglas sin narrar innecesariamente el procedimiento. Comunica preguntas, alternativas, decisiones, resultados y limitaciones materiales.
 
