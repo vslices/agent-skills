@@ -339,7 +339,7 @@ def query_operations(data, entity_id=None, operation=None):
             'authorization':authorization,'requirements':requirements})
     return {'revision':data['revision'],'entityId':entity_id,'operations':operations}
 
-def run_mutation(path, operations, expected, dry_run):
+def run_mutation(path, operations, expected, dry_run, result_mode='compact'):
     with lock(path):
         before = load(path)
         if expected is None:
@@ -355,8 +355,15 @@ def run_mutation(path, operations, expected, dry_run):
         validate(data, before)
         if not dry_run:
             atomic_save(path, data)
-        return {'ok': True, 'dryRun': dry_run, 'revision': data['revision'],
-                'previousRevision': before['revision'], 'affectedIds': list(dict.fromkeys(affected))}
+        result = {'ok': True, 'dryRun': dry_run, 'persisted': not dry_run,
+                'revision': data['revision'], 'previousRevision': before['revision'],
+                'affectedIds': list(dict.fromkeys(affected))}
+        result['states'] = {ident: (derive(visit(data)[ident][1]) if visit(data)[ident][0] == 'question'
+                          else visit(data)[ident][1].get('state', visit(data)[ident][1].get('phase')))
+                            for ident in result['affectedIds'] if ident in visit(data)}
+        if result_mode == 'full':
+            result['context'] = data
+        return result
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -370,7 +377,11 @@ def main():
             s.add_argument('id')
         if cmd == 'operations':
             s.add_argument('id', nargs='?'); s.add_argument('--operation')
-        if cmd in ('get',): s.add_argument('--expand', action='store_true')
+        if cmd == 'get': s.add_argument('--expand', action='store_true')
+        if cmd in ('get', 'operations'):
+            s.add_argument('--projection', choices=('compact','operational','full'), default=None)
+        if cmd in ('add','edit','transition','move','apply'):
+            s.add_argument('--result', choices=('compact','full'), default='compact')
         if cmd in ('list',):
             s.add_argument('--type'); s.add_argument('--state'); s.add_argument('--topic')
         if cmd == 'search': s.add_argument('--text', required=True)
@@ -402,7 +413,11 @@ def main():
         index = visit(data)
         if a.command == 'get':
             kind, obj, *_ = item(data, a.id)
-            emit({'type':kind, 'value':projection(kind, obj, a.expand)})
+            level = a.projection or ('full' if a.expand else 'compact')
+            result = {'type':kind,'value':projection(kind,obj,level == 'full')}
+            if level == 'operational':
+                result['operations'] = query_operations(data,a.id)['operations']
+            emit(result)
         elif a.command == 'list':
             out = []
             for ident, (kind, obj, parent, topic) in index.items():
@@ -438,7 +453,12 @@ def main():
                   'events':[projection('event',ev,True) for ev in data['events']
                             if a.id in ev['targetIds']]})
         elif a.command == 'operations':
-            emit(query_operations(data, a.id, a.operation))
+            result = query_operations(data, a.id, a.operation)
+            if a.projection == 'compact':
+                result['operations'] = [{k:v for k,v in op.items()
+                    if k in ('entityId','entityType','entityState','operation','status','requirements')}
+                    for op in result['operations']]
+            emit(result)
         else:
             if a.command == 'apply':
                 payload = read_input(a.input)
@@ -457,7 +477,7 @@ def main():
                     for extra in ('text','into'): 
                         if extra in payload: op[extra] = payload[extra]
                 operations = [op]
-            emit(run_mutation(a.file,operations,a.expected_revision,a.dry_run))
+            emit(run_mutation(a.file,operations,a.expected_revision,a.dry_run,a.result))
     except (ContextError, KeyError, ValueError, OSError, json.JSONDecodeError) as ex:
         emit({'ok':False,'error':str(ex)})
         return 1

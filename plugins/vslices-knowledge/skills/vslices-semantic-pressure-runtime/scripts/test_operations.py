@@ -75,6 +75,39 @@ class OperationsTests(unittest.TestCase):
         self.assertNotIn('metadata',row['arguments'])
         self.assertEqual(row['authorization'],'human_approval')
 
+    def test_get_projections_preserve_full_recovery_and_revision(self):
+        before = self.path.read_bytes()
+        outputs = {}
+        for level in ('compact','operational','full'):
+            outputs[level] = json.loads(subprocess.check_output([sys.executable,str(HERE/'context.py'),
+                'get',str(self.path),'Q','--projection',level],text=True))
+        self.assertEqual(before,self.path.read_bytes())
+        self.assertNotIn('answers',outputs['compact']['value'])
+        self.assertIn('operations',outputs['operational'])
+        self.assertIn('answers',outputs['full']['value'])
+        self.assertEqual(outputs['full']['value']['id'],'Q')
+
+    def test_operations_compact_keeps_state_status_and_revision(self):
+        compact = json.loads(subprocess.check_output([sys.executable,str(HERE/'context.py'),
+            'operations',str(self.path),'A','--projection','compact'],text=True))
+        operational = json.loads(subprocess.check_output([sys.executable,str(HERE/'context.py'),
+            'operations',str(self.path),'A','--projection','operational'],text=True))
+        self.assertEqual(compact['revision'],operational['revision'])
+        self.assertIn('status',compact['operations'][0])
+        self.assertNotIn('arguments',compact['operations'][0])
+        self.assertIn('arguments',operational['operations'][0])
+
+    def test_mutation_compact_full_and_dry_run_are_distinct(self):
+        op = {'op':'edit','id':'Q','changes':{'text':'Changed?'},'metadata':AGENT}
+        before = self.path.read_bytes()
+        dry = run_mutation(self.path,[op],load(self.path)['revision'],True,'compact')
+        self.assertFalse(dry['persisted'])
+        self.assertEqual(before,self.path.read_bytes())
+        full = run_mutation(self.path,[op],load(self.path)['revision'],False,'full')
+        self.assertTrue(full['persisted'])
+        self.assertIn('context',full)
+        self.assertEqual(full['context']['topics'][0]['questions'][0]['text'],'Changed?')
+
     def test_query_and_execution_share_transition_rules(self):
         row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
         self.assertEqual(row['status'],'conditional')
