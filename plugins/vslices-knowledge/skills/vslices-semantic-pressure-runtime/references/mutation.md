@@ -32,19 +32,95 @@ Cuando `operations` indique aprobación requerida, la entrada debe incluir evide
 
 La presencia de la forma no autentica por sí misma la decisión.
 
-## Reutilizar un contrato
+## Invocación directa y consulta de operaciones
 
-Consulta primero si necesitas identificar requisitos o argumentos: `python scripts/context.py operations session.json answer-2 --operation transition:Answered --projection operational`. Copia `arguments` como miembro de `operations` en un input de `apply`; rellena únicamente `missing` con datos reales. La aprobación no se obtiene de la consulta.
+`operations` es una consulta opcional para resolver incertidumbre dependiente del contexto. Si ya conoces el comando, sus parámetros e IDs, la revisión vigente y que se satisfacen sus precondiciones y autorizaciones, invoca directamente el comando de mutación. La consulta no es un paso obligatorio y no autoriza una decisión semántica.
+
+Los argumentos en `operations[].arguments` se pueden copiar como miembro en `apply`; `missing` identifica rutas que faltan. Añade metadata real y cualquier aprobación humana recibida. Nunca inventes una aprobación. Tanto la consulta previa como los argumentos copiados pueden quedar obsoletos: la mutación vuelve a cargar y validar el contexto y compara `--expected-revision` antes de persistir.
+
+### Ejemplos directos
+
+Cada ejemplo muestra el JSON completo pasado por `--input`; `N` representa la revisión que el agente conoce como vigente. El archivo de entrada se guarda, por ejemplo, como `input.json`.
+
+Añadir tema al contexto, tema `ctx`:
+
+```json
+{"value":{"type":"topic","id":"T1","title":"Acceso"},"metadata":{"actor":"Limen","reason":"Registrar el tema solicitado"}}
+```
+
+```sh
+python scripts/context.py add session.json ctx --input input.json --expected-revision N
+```
+
+Añadir pregunta al tema `T1`:
+
+```json
+{"value":{"type":"question","id":"Q1","text":"¿Qué acceso se necesita?"},"metadata":{"actor":"Limen","reason":"Registrar la pregunta solicitada"}}
+```
+
+```sh
+python scripts/context.py add session.json T1 --input input.json --expected-revision N
+```
+
+Añadir respuesta propuesta a `Q1` (se crea en estado `Pending`):
+
+```json
+{"value":{"type":"answer","id":"A1","text":"Acceso de solo lectura","author":"Limen","provenance":"conversation:message-42"},"metadata":{"actor":"Limen","reason":"Registrar la propuesta"}}
+```
+
+```sh
+python scripts/context.py add session.json Q1 --input input.json --expected-revision N
+```
+
+Editar texto de la pregunta `Q1`:
+
+```json
+{"changes":{"text":"¿Qué nivel de acceso se necesita?"},"metadata":{"actor":"Limen","reason":"Precisar la pregunta solicitada"}}
+```
+
+```sh
+python scripts/context.py edit session.json Q1 --input input.json --expected-revision N
+```
+
+Una transición semántica requiere conocer el estado y destino admisible. Para una transición `answer-2` a `Answered` cuya consulta marque aprobación humana requerida, la entrada solo puede incluir una aprobación efectivamente proporcionada por la autoridad humana:
+
+```json
+{"metadata":{"actor":"user","reason":"Suficiencia confirmada","approval":{"by":"user","reference":"conversation:message-42"}}}
+```
+
+```sh
+python scripts/context.py transition session.json answer-2 --to Answered --input input.json --expected-revision N
+```
+
+Para agrupar contratos ya conocidos, `apply` recibe argumentos como operaciones tipadas:
+
+```json
+{"operations":[{"op":"edit","id":"Q1","changes":{"text":"¿Qué nivel de acceso se necesita?"},"metadata":{"actor":"Limen","reason":"Precisar la pregunta solicitada"}}]}
+```
+
+```sh
+python scripts/context.py apply session.json --input input.json --expected-revision N --result compact
+```
+
+### Consultar y reutilizar
+
+Si necesitas conocer disponibilidad, parámetros, valores permitidos o requisitos del estado actual, consulta, por ejemplo:
+
+```sh
+python scripts/context.py operations session.json answer-2 --operation transition:Answered --projection operational
+```
+
+Con `revision: 8` y `arguments: {"op":"transition","id":"answer-2","to":"Answered"}`, copia esos argumentos a `operations` y completa solo los campos pendientes con datos válidos. `metadata.approval` debe proceder de la autoridad humana, nunca de la consulta. Ejemplo de lote cuando la aprobación ya fue proporcionada:
 
 ```json
 {"operations":[{"op":"transition","id":"answer-2","to":"Answered","metadata":{"actor":"user","reason":"Suficiencia confirmada","approval":{"by":"user","reference":"conversation:message-42"}}}]}
 ```
 
 ```sh
-python scripts/context.py apply session.json --input batch.json --expected-revision 8 --result compact
+python scripts/context.py apply session.json --input input.json --expected-revision 8 --result compact
 ```
 
-La revisión debe ser la del contexto que se acaba de consultar. El comando vuelve a cargar y validar el archivo bajo lock, compara `--expected-revision`, aplica el lote a una copia y valida la transacción antes de persistir. Una consulta anterior no reserva estado ni autoriza la operación.
+La consulta y la mutación son comandos separados: `operations` no reserva estado y la ejecución revalida bajo lock, compara la revisión esperada, aplica a una copia y valida la transacción antes de persistir.
 
 ## Resultado y simulación
 

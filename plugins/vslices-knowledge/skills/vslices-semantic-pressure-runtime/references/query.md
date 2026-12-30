@@ -36,7 +36,7 @@ python scripts/context.py operations <file> [id] [--operation <operation>] [--to
 
 `--operation` limita por nombre exacto como `transition:Answered`, `edit` o `move`. `--to` limita destinos de movimientos y solo aplica a `move`. La proyección predeterminada es `operational`.
 
-- `compact`: revisión, entidad, operación, disponibilidad, requisitos y `authorization`; no construye contratos detallados.
+- `compact`: revisión y, por operación, `entityId`, `entityType`, `entityState`, `operation`, `status`, `missing`, `requirements` y `authorization`; no construye contratos detallados.
 - `operational` y `full`: incluyen además `command`, `arguments`, `parameters` y `missing`.
 
 Ejemplo de salida operativa representativa:
@@ -46,3 +46,11 @@ Ejemplo de salida operativa representativa:
 ```
 
 Los IDs y argumentos conocidos se copian a la operación correspondiente. Los contratos describen rutas, tipos, obligatoriedad, condiciones y conjuntos `allowedValues`; un conjunto vacío indica que no hay valor estructural admisible en la revisión consultada. `missing` enumera rutas que el agente debe aportar. `authorization` separa `human_approval` de disponibilidad estructural. Nunca convertir un valor permitido en selección semántica ni fabricar aprobación. La ejecución revalida contra la revisión vigente; ver [mutation.md](mutation.md).
+
+Ejemplo compacto representativo:
+
+```json
+{"revision":8,"entityId":"answer-2","operations":[{"entityId":"answer-2","entityType":"answer","entityState":"Pending","operation":"transition:Answered","status":"conditional","missing":["metadata.actor","metadata.reason","metadata.approval"],"requirements":[{"code":"authorization_required","parameter":"metadata.approval"}],"authorization":"human_approval"}]}
+```
+
+`status` describe disponibilidad estructural; `missing` son campos de entrada pendientes; `requirements` contiene precondiciones/requisitos estructurados; `authorization` declara el tipo de aprobación necesaria. Si necesitas tipos, enum o argumentos rellenables, repite la misma consulta con `--projection operational`.
