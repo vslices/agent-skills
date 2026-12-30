@@ -1,5 +1,15 @@
 # Procedencia, autoridad, revisiones y decisiones técnicas
 
+Esta referencia conserva fundamentos y decisiones históricas de la realización v1. No es una lista adicional de pasos ordinarios. Las obligaciones vigentes están resumidas en el núcleo [SKILL.md](../SKILL.md); la ubicación de responsabilidades trasladadas se registra en [semantic-traceability.md](semantic-traceability.md).
+
+## Interpretación de este registro
+
+- **Instrucción vigente:** regla de comportamiento que el núcleo dirige al agente.
+- **Fundamento/evidencia:** fuente consultada que explica una decisión; no adquiere por ello autoridad normativa.
+- **Decisión de implementación:** elección de la realización v1, no regla universal de Method.
+- **Divergencia no resuelta:** diferencia que se conserva para revisión de la autoridad pertinente; no se resuelve por inferencia.
+- **Propuesta o plan histórico:** alternativa o trabajo previsto que no se debe tratar como instrucción vigente ni como evidencia de ejecución.
+
 ## Fuentes inspeccionadas para v1 (2026-12-01)
 
 - [Semantic Pressure, definición candidata de Method](https://github.com/the-alive-lab/vslices/blob/d12d0d37e3b9ff822f6b5bf7a4d92e93a27f32fe/mechanisms/semantic-pressure.md). Se consultó el contenido de `the-alive-lab/vslices` en `main`, blob `d12d0d37e3b9ff822f6b5bf7a4d92e93a27f32fe`. Es candidato: no transformar su redacción en estándar aprobado.
@@ -29,3 +39,7 @@ La definición candidata de Method admite una continuidad explícita **o reconst
 - Importador histórico que no inventa aprobación para posiciones retrospectivas.
 
 **Limitación:** ni el schema ni las pruebas locales comprueban que las preguntas elegidas sean materiales, que las consecuencias se hayan reconocido completamente ni que un humano haya aprobado realmente; la evaluación conductual comparativa debe registrarse separadamente.
+
+## Planes de evaluación históricos
+
+La propuesta histórica era ejecutar las mismas entradas con y sin skill en sesiones independientes, guardar transcripciones y valorar activación, confirmación, dependencias, iniciativa, aprobación, procedencia, propagación, cierre y calidad del contexto. El primer caso previsto era explorar identidad, cuentas y tenants de Alive ERP, sin predeterminar el dominio. Era un plan, no una instrucción de sesión ni un resultado. El bootstrap de optimización pospuso evidencia experimental; H05 no realiza benchmarks ni evaluación con LLM. No hay resultados comparativos de agente registrados por este cambio. Las pruebas estructurales de Runtime no miden calidad del juicio semántico.

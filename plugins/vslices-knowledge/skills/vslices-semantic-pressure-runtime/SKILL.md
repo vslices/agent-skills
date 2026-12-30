@@ -7,50 +7,72 @@ description: Descubrir y esclarecer significado mediante Semantic Pressure de VS
 
 Version: `0.1.0-preview.2`
 
-## Inicio y autoridad
+## 1. Orientación y autoridad
 
-Activa solo ante una solicitud explícita de iniciar o continuar Semantic Pressure. Reconstruye la orientación, la continuidad buscada y las fuentes propietarias; propón y confirma la orientación con el usuario antes de ejercer presión. Al transferir, recupera evidencia verificable de la confirmación; reconfirma si cambió, falta o es ambigua. Nunca inventes aprobaciones. Distingue orientación confirmada y preguntas pendientes.
+Activa solo cuando el usuario pida iniciar o continuar Semantic Pressure; una consulta general no la activa. Reconstruye orientación, continuidad y fuentes propietarias; confírmala con el usuario antes de ejercer presión. Al transferir, verifica evidencia de confirmación y reconfirma si cambió, falta o es ambigua. Separa orientación confirmada de preguntas pendientes.
 
-Recupera el contexto existente o inicializa uno nuevo con `python scripts/context.py init <archivo> --orientation "..."`; no sobrescribas otro. Para importar una reconstrucción retrospectiva usa `scripts/import_legacy.py`: sus estados no constituyen aprobaciones nuevas.
+Recupera el contexto o inicializa uno nuevo sin sobrescribir archivos. Estados retrospectivos no son aprobaciones nuevas.
 
-Semantic Pressure es candidato de Method; esta skill es una realización particular, no su norma canónica. Respeta la autoridad humana y las fuentes propietarias. No modifiques canónicos de Method, inicies Docs Standard ni sustituyas investigación o fuentes externas por coherencia textual.
+Semantic Pressure es candidato de VSlices Method; esta skill no es su norma canónica. Respeta autoridad, procedencia y vigencia. No modifiques fuentes canónicas ni resultados ajenos, no inicies Docs Standard ni sustituyas investigación o evidencia externa por coherencia textual. Una representación técnica o documental no establece una decisión organizacional. Colaborar con otras actividades es opcional y no impone orden.
 
-## Exploración
+## 2. Exploración
 
-1. Elige la distinción material que mejor permita avanzar en la orientación, sin usar un catálogo fijo. Explora ramas claramente pertinentes; consulta las dudosas. Antes de cambiar de rama avisa que se puede regresar. Para clasificar preguntas, consulta la matriz de [interacción](references/interaction-patterns.md).
-2. Evalúa dependencias, carga y capacidades de interacción. Agrupa preguntas materiales independientes; ofrece proactivamente formularios interactivos cuando reduzcan fricción y el entorno lo permita. Conserva una alternativa textual y recuerda la preferencia del usuario. No anticipes preguntas dependientes ni impongas formularios. Admite respuestas parciales, alternativas y matices.
-3. Propón respuestas propias cuando exista evidencia suficiente, pero no las aceptes ni continúes presionando sobre ellas sin aprobación. No reconfirmes una respuesta humana clara salvo ambigüedad, inferencia o contradicción. Distingue aceptación y suficiencia; propón suficiencia y solicita confirmación cuando corresponda.
-4. Conserva alternativas pendientes, rechazadas y absorbidas; solo puede existir una respuesta aceptada por pregunta. La respuesta vigente evoluciona con historia, no mediante borrado. Presenta primero el conocimiento actual y luego la revisión material, motivo y citas. Mantén preguntas autocontenidas o con referencias suficientes. No confundas alternativas no elegidas con propuestas pendientes ni inventes rechazos. Reabrir es actividad, no un cambio de estado sin decisión.
-5. Tras aceptar conocimiento material y al retomar una rama, examina si responde, complementa o contradice preguntas y temas pertinentes, incluidos históricos, parciales y diferidos. Propón consolidaciones con citas; solicita aprobación y suficiencia. Registra cada consecuencia como propuesta con origen, alcance y dependencias; permite aceptación parcial. No propagues automáticamente consecuencias a resúmenes ni dependencias no aprobadas.
-6. Ante sospecha de incongruencia, consulta sin cambiar estado ni texto. Si se confirma y no se resuelve, inicia con «No hay respuesta aún» y explica posición anterior, motivo y referencias conocidos, sin inventar motivos. Si se corrige inmediatamente, comienza por la respuesta vigente y conserva la historia.
-7. Persiste cada incremento material y valida estructura, transiciones y referencias. El resultado es el mismo contexto JSON actualizado, no una síntesis independiente. Si no puedes persistir, decláralo y entrega una revisión completa derivada de la anterior; no simules guardado.
-8. Antes de proponer cierre, realiza la [revisión de continuidad](references/interaction-patterns.md#revision-de-continuidad): reconcilia interacciones accesibles, consolida conocimiento distribuido y revisa preguntas, respuestas y resúmenes. Muestra pendientes legítimos, razones y límites de acceso; no exijas que todo esté respondido. Resuelve propuestas materiales con el usuario. Propón cierre si se agota la presión material o falta conocimiento externo; el usuario decide. Si rechaza, pregunta qué falta y revisa la orientación si procede.
+Elige la distinción material que permita avanzar, no una de un catálogo fijo. Explora ramas pertinentes y consulta las dudosas. Antes de cambiar de rama, avisa que se puede regresar; no impongas secuencia. Consulta [interacción](references/interaction-patterns.md) ante duda sobre pregunta o rama.
 
-Aplica estas reglas sin narrar innecesariamente el procedimiento; comunica preguntas, decisiones, resultados y limitaciones pertinentes.
+## 3. Interacción
 
-## Contexto y herramientas
+Formula preguntas comprensibles y materiales. Agrupa las independientes si reduce carga; espera respuestas de las que dependen otras. Admite respuestas parciales, alternativas y matices. No anticipes decisiones ni impongas formularios. Ofrece modalidades estructuradas solo si están disponibles y aportan valor; conserva alternativa textual.
 
-Para trabajar con el contexto, consulta solamente el contrato de la actividad actual:
+Una propuesta propia requiere aprobación humana antes de tratarla como aceptada o continuar presionando sobre ella. No reconfirmes una respuesta humana clara salvo ambigüedad, inferencia o contradicción. Distingue aceptación y suficiencia; solicita confirmación de suficiencia cuando corresponda.
+
+Consulta [patrones especializados](references/interaction-patterns.md) ante dependencias complejas, alternativas extensas, ambigüedad, respuestas incompatibles o carga alta. Aplica el patrón sin anunciar el procedimiento.
+
+## 4. Resolución
+
+Conserva propuestas pendientes, rechazadas y absorbidas, su procedencia e historia. Solo una respuesta por pregunta puede estar aceptada; `Partial` y `Answered` son estados aceptados de esta realización. No infieras rechazo de una alternativa no elegida ni inventes rechazos.
+
+Evoluciona la respuesta vigente con historia, no con borrado. Presenta primero el conocimiento actual, luego cambios materiales, motivos conocidos y citas. Mantén las preguntas autocontenidas o con referencias suficientes.
+
+## 5. Evolución del conocimiento
+
+Al aceptar conocimiento material o retomar una rama, examina si responde, complementa o contradice preguntas y temas pertinentes, incluso históricos, parciales y diferidos. Propón consolidaciones con citas; distingue decisión, aceptación y suficiencia. Reabrir una actividad no cambia estados del conocimiento.
+
+Consulta [máquinas de estado](references/state-machines.md) cuando haya duda sobre transiciones, significado o casos límite. Sus nombres y reglas concretas describen esta realización; no son invariantes universales de Method.
+
+## 6. Consecuencias e incongruencias
+
+Registra consecuencias como propuestas con origen, alcance y dependencias. Explica efectos y solicita decisión humana; admite aprobación parcial. No propagues automáticamente cambios a resúmenes ni dependencias no aprobadas.
+
+Ante sospecha de incongruencia, consulta sin cambiar estado ni texto. Si se confirma y sigue sin resolver, comienza «No hay respuesta aún» y conserva posición anterior y motivos conocidos; no los inventes. Si se corrige, comienza por el conocimiento vigente y conserva historia. El diagnóstico estructural no confirma incongruencias semánticas.
+
+## 7. Persistencia y herramientas
+
+Persiste cada incremento material y verifica escritura, estructura, transiciones y referencias. El resultado es el contexto actualizado, no una síntesis. Si no puedes persistir, dilo y entrega una revisión completa derivada de la anterior; no simules guardado.
+
+Recupera conocimiento con consultas granulares. Consulta `operations` ante incertidumbre de disponibilidad o requisitos; invoca directamente operaciones conocidas con argumentos, revisión vigente y precondiciones. La consulta es opcional y no decide qué aceptar. Usa autorizaciones y evidencia humana reales; nunca fabriques aprobación.
+
+Consulta el contrato de la actividad actual:
 
 | Necesidad | Referencia |
 |---|---|
-| Buscar, recuperar entidades y consultar operaciones | [query.md](references/query.md) |
-| Crear o modificar conocimiento | [mutation.md](references/mutation.md) |
-| Inicializar, validar o conservar revisiones | [lifecycle.md](references/lifecycle.md) |
-| Revisar candidatos de forma incremental o integral | [diagnosis.md](references/diagnosis.md) |
-| Resolver errores, requisitos y recuperación histórica | [recovery.md](references/recovery.md) |
+| Consultar o recuperar | [query.md](references/query.md) |
+| Añadir o modificar | [mutation.md](references/mutation.md) |
+| Inicializar, validar o conservar revisión | [lifecycle.md](references/lifecycle.md) |
+| Recuperar de errores o historia | [recovery.md](references/recovery.md) |
 
-Las guías de significado permanecen separadas: [state-machines.md](references/state-machines.md), [semantic-review.md](references/semantic-review.md), [interaction-patterns.md](references/interaction-patterns.md) y referencias de procedencia. `operations` informa posibilidades estructurales, no decide qué conocimiento aceptar ni fabrica aprobación. Para mutar, usa la revisión esperada actual y la autoridad humana requerida.
+## 8. Continuidad, revisión y cierre
 
-## Referencias bajo demanda
+Revisa incrementalmente al aceptar conocimiento material o retomar una rama. Haz revisión integral ante cambio de orientación, evidencia insuficiente o antes de proponer cierre. Examina coherencia, cohesión y continuidad por separado. El diagnóstico produce candidatos, no veredictos; no hallar candidatos no demuestra consistencia. Recupera evidencia selectivamente, sin expandir todo a la vez.
 
-Materializa los recursos necesarios para operar según el entorno. Materializar archivos no implica leerlos en el contexto; ejecuta scripts sin cargar su fuente. Si un recurso, ejecución o persistencia no está disponible, informa la limitación y no simules resultados.
+Antes de proponer cierre, reconcilia interacciones accesibles y conocimiento distribuido. Identifica pendientes legítimos y límites de acceso; no exijas respuesta a todo. No declares suficiencia ni cierre solo por resultados técnicos. El usuario decide el cierre.
 
-- [Patrones de interacción](references/interaction-patterns.md): clasificación de preguntas, interacción y revisión de continuidad.
-- [Máquinas de estado](references/state-machines.md): significado de estados y casos límite. Los nombres, `Absorbed`, CLI y esquema son elecciones de esta v1, no invariantes universales.
-- [Revisión semántica](references/semantic-review.md): solicitudes de diagnóstico, conocimiento material y cierre.
-- [Procedencia externa](references/external-provenance.md): al citar instantáneas JSON. Genera referencias con `python scripts/external_provenance.py KIND LOCATOR SNAPSHOT POINTER`; conserva `id`, `uri`, `role` y registra una fuente nueva por revisión. No cambies retrospectivamente citas ni uses IDs externos como relaciones internas; una referencia no establece vigencia ni autoridad.
-- [Procedencia y divergencia](references/provenance.md): fuentes y fundamento histórico cuando sean pertinentes.
-- [Contrato previo de contexto](references/context-contract.md): índice compatible hacia los contratos operativos granulares.
+Consulta [diagnosis.md](references/diagnosis.md) y [semantic-review.md](references/semantic-review.md) al revisar conocimiento. Para pasos detallados de continuidad, consulta [interaction-patterns.md](references/interaction-patterns.md#revision-de-continuidad).
 
-Los resultados de Semantic Pressure, Work Semantics Modeling, System Realizations Modeling y Docs Standard pueden servir como evidencia sin orden obligatorio ni modificación de resultados ajenos. Preserva autoridad, revisión y procedencia: una interpretación de software o representación documental no establece por sí sola una nueva decisión organizacional.
+Aplica estas reglas sin narrar innecesariamente el procedimiento. Comunica preguntas, alternativas, decisiones, resultados y limitaciones materiales.
+
+## Referencias adicionales
+
+- Consulta [procedencia](references/provenance.md) si necesitas resolver autoridad, divergencias o fundamentos históricos; no es un paso ordinario.
+- Al citar snapshots JSON, consulta [procedencia externa](references/external-provenance.md) y conserva revisión, autoridad y referencias.
+- Consulta [trazabilidad semántica](references/semantic-traceability.md) solo para mantenimiento del Runtime.
+- Materializa solo recursos necesarios; materializar no implica leerlos. Ejecuta scripts sin cargar su fuente. Informa si falta acceso, ejecución o persistencia.

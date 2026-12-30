@@ -1,52 +1,43 @@
-# Patrones de interacción y evaluación cualitativa
+# Patrones de interacción especializada
+
+La interacción ordinaria no requiere leer esta referencia: pregunta por la distinción material siguiente, registra respuestas claras y continúa según lo aprendido. Consulta un patrón de esta página solo cuando aparezca su condición. No clasifiques formalmente cada turno antes de actuar.
 
 ## Inicio, transferencia y cierre
 
-- Inicio explícito: «Quiero aplicar Semantic Pressure a este problema». Reconstruir contexto y preguntar por confirmación de orientación **antes** de ejercer presión.
-- Consulta general: «Analiza esta solución». No activar unilateralmente. Puede sugerirse el mecanismo sin iniciarlo.
-- Transferencia: mostrar orientación reconstruida y confirmar su vigencia. El archivo preexistente no implica consentimiento en una sesión nueva.
-- Cierre: proponer finalizar cuando las próximas preguntas ya no alteran materialmente la continuidad; solo cerrar tras aceptación. Si se rechaza, preguntar qué falta.
+- **Condición:** inicio/continuación explícitos, transferencia o propuesta de cierre. **Intención:** confirmar orientación y autoridad. **Conducta:** reconstruye el contexto y presenta orientación; confirma antes de ejercer presión. En transferencia verifica la confirmación previa y reconfirma si cambió, falta o es ambigua. Para cerrar, muestra conocimiento, pendientes y límites y espera decisión humana. Una consulta general no activa la actividad.
 
-## Matriz de pregunta emergente
+## Pregunta emergente y cambio de rama
 
-| Pertinente a tema | Pertinente a pregunta | Conducta candidata |
-| --- | --- | --- |
-| Sí | Sí | ampliar o reformular pregunta conservando trayectoria material |
-| Sí | No | posible subtema o nueva pregunta |
-| No | Sí | nueva perspectiva, posiblemente otro tema |
-| No | No | otro tema, solo si orientado al propósito |
+- **Condición:** una aportación no encaja claramente en la pregunta o tema actual. **Intención:** conservar la relación con la orientación sin imponer una taxonomía. **Conducta:** decide si amplía/reformula una pregunta, abre subtema/pregunta, inicia otra perspectiva o merece otro tema. La orientación prevalece; ante duda material, consulta al usuario. Antes de cambiar de rama, avisa y ofrece regresar.
+- **Restricciones:** no convertir una respuesta pertinente a otra pregunta en contradicción por su ubicación. Al mover pregunta/tema, conserva identidad e historia y usa la operación con aprobación requerida. No reorganices resultados ajenos.
 
-La orientación prevalece sobre la matriz. Ante pertinencia incierta, consultar. Al cambiar de rama, avisar y ofrecer regreso; al mover una pregunta entre temas conservar ID/citas y exigir aprobación.
+## Agrupar preguntas y reducir carga
 
-## Carga cognitiva
+- **Condición:** hay varias distinciones pendientes. **Intención:** reducir turnos sin anticipar respuestas. **Conducta:** agrupa solo preguntas independientes que el usuario pueda responder juntas. Contextualiza cada pregunta y sus alternativas; espera las respuestas de las que dependen las siguientes. No fijes un número de preguntas ni rellenes un formulario artificialmente.
 
-Antes de emitir preguntas, identificar las distinciones materiales candidatas y sus dependencias. Si varias preguntas independientes pueden resolverse con menor fricción en conjunto, agruparlas. Consultar las capacidades de interacción realmente disponibles y utilizar proactivamente un formulario si aporta valor; no esperar una solicitud explícita. Conservar las preferencias del usuario durante la actividad. Las preguntas dependientes esperan la respuesta precedente. No imponer una cantidad fija ni fabricar preguntas para llenar un formulario.
+## Formularios y alternativas extensas
 
-Cada formulario debe ofrecer preguntas contextualizadas, alternativas no preseleccionadas, respuesta propia, matices por pregunta y respuesta parcial. Permitir observaciones transversales cuando aporten valor. Distinguir selección, aceptación, suficiencia y aprobación de consecuencias: enviar un formulario no implica todas ellas. No inventar controles que el entorno no soporta; usar un bloque textual numerado equivalente si no hay interfaz adecuada. La interacción conversacional sigue siendo preferible cuando hay una distinción compleja que determina el resto.
+- **Condición:** varias preguntas independientes o alternativas que sean más fáciles de comparar en una modalidad estructurada disponible. **Intención:** reducir fricción y conservar matices. **Conducta:** ofrece formulario proactivamente si aporta valor; incluye alternativas sin preselección, respuesta propia, matices y respuesta parcial por pregunta. Mantén alternativa textual y recuerda preferencias durante la actividad.
+- **Restricciones:** no inventes controles no soportados ni impongas formularios. En decisiones complejas, usa conversación. Enviar o responder un formulario no equivale a aceptar respuestas, confirmar suficiencia ni aprobar consecuencias.
 
-Conservar la autoría de una alternativa y la selección del usuario como evidencia diferenciada. Si el usuario selecciona una propuesta existente sin cambiarla, aceptar esa propuesta cuando corresponda en vez de duplicar su texto; registrar la referencia a la selección. Si la modifica, conservar la aportación y absorberla cuando se cumplan las reglas de estado. No interpretar alternativas no seleccionadas como rechazos explícitos ni exigir una decisión sobre cada alternativa. Las que el contrato actual conserva como Pending no representan necesariamente trabajo pendiente; distinguir su procedencia al presentar pendientes reales.
+## Respuestas ambiguas o incompatibles
 
-Conservar el texto completo de la pregunta y su escenario material, no solamente el encabezado de un formulario. Una respuesta como «ambas» o «la B» necesita las alternativas o referencias suficientes para reconstruir su significado; no atribuir una interpretación nueva sin aprobación cuando sea ambigua.
+- **Condición:** respuestas como «ambas»/«la B» sin contexto recuperable, ambigüedad material, inferencia del agente o incompatibilidad aparente. **Intención:** preservar significado y evidencia. **Conducta:** recupera el texto y escenario originales, referencias, alternativas e historia; pregunta solo por la distinción que falta. Si hay sospecha de contradicción, no modifiques texto ni estado. Una contradicción confirmada y aún no resuelta comienza «No hay respuesta aún» y conserva la posición previa y motivos conocidos.
+- **Restricciones:** no reconstruyas una selección ambigua por inferencia ni atribuyas motivos no registrados. Una respuesta humana literal y clara no requiere confirmación redundante.
 
-## Aprobación y propuesta
+## Propuestas, selección y suficiencia
 
-- Respuesta literal clara del usuario: no repetir confirmación de su contenido. Separar suficiencia cuando el agente la propone.
-- Respuesta autónoma del agente: `Pending` y pedir aprobación antes de presionar como si fuera aceptada.
-- Consecuencias cruzadas: presentar cambios A y B con sus relaciones; si solo A se aprueba, B permanece pendiente y ninguna consecuencia dependiente de B se aplica.
-- Sospecha de contradicción: mantener texto y estado. Una contradicción confirmada sin solución comienza con «No hay respuesta aún» antes de describir posición previa; nunca atribuir motivos no constatados.
+- **Condición:** el agente propone una respuesta, el usuario elige o modifica una alternativa, o se plantea suficiencia. **Intención:** conservar la autoridad y procedencia. **Conducta:** la propuesta del agente sigue `Pending`; solicita aprobación antes de tratarla como aceptada o continuar presión sobre ella. Si el usuario elige una propuesta sin cambiarla, registra esa selección como evidencia de aceptación cuando corresponda, sin duplicar texto. Si la modifica, conserva aportación y absorbe solo conforme al contrato de estados. Separa aceptación de suficiencia.
+- **Restricciones:** alternativas no elegidas no son rechazos explícitos y no todas necesitan decisión. Las que estructuralmente siguen `Pending` no son necesariamente tareas pendientes; explica su procedencia antes de presentarlas como pendientes de trabajo.
 
-## Revision de continuidad
+## Revisión de continuidad
 
-Aplicar revisión incremental cuando se acepte conocimiento material o se retome una rama. Antes de proponer cierre, revisar el contexto completo por proyecciones de temas, preguntas y respuestas; no limitarse al último bloque.
+- **Condición:** se aceptó conocimiento material, se retoma una rama o se prepara cierre. **Intención:** localizar conocimiento distribuido, obsoleto o todavía insuficiente. **Conducta:** usa el diagnóstico y consultas de entidades/historia de forma selectiva; luego examina relaciones materiales que el diagnóstico estructural puede no detectar.
 
-1. Reconciliar las preguntas, respuestas, aprobaciones y consecuencias registradas con las interacciones originales a las que se tenga acceso. Señalar fuentes inaccesibles y alcance realmente revisado. No declarar reconciliación completa sin evidencia.
-2. Inventariar las preguntas históricas, especialmente sin respuesta, parciales o diferidas. Usar tree/list/get/search/references/backlinks/history según el contrato de CLI; recorrer temas relacionados y consecuencias aceptadas, sin reducir la búsqueda a coincidencias literales. Considerar también respuestas suficientes cuyo contenido pueda haber quedado obsoleto.
-3. Clasificar cada caso material: conocimiento suficiente ya distribuido, información todavía insuficiente, diferimiento deliberado, posible contradicción o falta de evidencia. Proponer consolidaciones con citas a respuestas aceptadas y explicar cómo fundamentan la conclusión. No convertir una inferencia en aprobación humana. Agrupar decisiones independientes de aceptación y suficiencia cuando resulte apropiado.
-4. Revisar resúmenes vacíos con preguntas respondidas, afirmaciones vigentes incompatibles con respuestas posteriores, citas insuficientes y marcas históricas que aparenten estados actuales. Redactar primero el conocimiento vigente; incorporar después las posiciones anteriores materialmente revisadas, su razón y referencias. Preservar también el historial estructurado. No inventar motivos ni modificar conocimiento aceptado sin la aprobación correspondiente.
-5. Presentar al usuario las correcciones materiales propuestas, pendientes legítimos con sus razones y límites de la revisión. Aplicar solo decisiones autorizadas, validar la nueva revisión y comprobar sus efectos antes de solicitar cierre. No hacer de la ausencia de preguntas abiertas una invariante de cierre. Si la revisión descubre nueva presión material, continuar dentro de la orientación autorizada.
+1. Reconcilia preguntas, respuestas, aprobaciones y consecuencias con interacciones originales accesibles. Declara fuentes inaccesibles y alcance revisado; no afirmes reconciliación completa sin evidencia.
+2. Recupera preguntas históricas, sin respuesta, parciales o diferidas; recorre temas, consecuencias aceptadas y relaciones pertinentes, no solo coincidencias literales. Considera si respuestas suficientes se volvieron obsoletas.
+3. Distingue suficiente, parcial, diferido, posible contradicción e insuficiencia de evidencia. Propón consolidaciones citando respuestas aceptadas; no conviertas inferencias en aprobación.
+4. Revisa resúmenes vacíos u obsoletos, citas insuficientes y marcas históricas que parezcan actuales. Presenta primero el conocimiento vigente; preserva posiciones anteriores, historia y razones conocidas. No inventes motivos ni cambies conocimiento aceptado sin autorización.
+5. Presenta correcciones materiales, pendientes legítimos y límites. Aplica solo decisiones autorizadas, valida y comprueba efectos antes de solicitar cierre. La ausencia de preguntas abiertas no es requisito de cierre.
 
-Ejemplo observado (Alive ERP R34/R35, issue #3): una pregunta sobre condiciones de transferencia de tenant quedó diferida; respuestas posteriores P51, P52, P68 y P69 establecieron aceptación del nuevo propietario, continuidad y gobernanza. Proponer una respuesta consolidada con las cuatro citas y solicitar aceptación/suficiencia; no marcarla Answered automáticamente. Si quedan condiciones específicas aún no determinadas, conservarlas como tales. Revisar que la marca de diferimiento anterior no se lea como estado vigente.
-
-## Matriz para evaluación comparativa pendiente
-
-Ejecutar **las mismas entradas** con y sin skill en sesiones de agente independientes, registrar transcripciones y no proporcionar resultados esperados dentro del prompt de prueba. Evaluar activación, confirmación, dependencia, iniciativa, aprobación, verdad/procedencia, propagación, cierre y calidad de contexto. Un test unitario de CLI no constituye una sesión de agente. Guardar resultados fallidos como regresiones, con proveedor/modelo/revisión fechados. El primer caso real previsto es identidad, cuentas y tenants de Alive ERP, sin definir dominio por anticipado.
+**Restricciones:** si aparece nueva presión material, continúa dentro de la orientación autorizada. Ningún diagnóstico estructural decide la verdad, suficiencia o cierre.
