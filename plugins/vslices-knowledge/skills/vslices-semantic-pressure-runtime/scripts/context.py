@@ -394,9 +394,11 @@ def run_mutation(path, operations, expected, dry_run, result_mode='compact'):
     with lock(path):
         before = load(path)
         if expected is None:
-            raise ContextError('mutation requires --expected-revision')
+            raise ContextError('mutation requires --expected-revision',code='parameter_required',
+                requirements=['--expected-revision'])
         if expected != before['revision']:
-            raise ContextError(f'stale revision: expected {expected}, actual {before["revision"]}')
+            raise ContextError(f'stale revision: expected {expected}, actual {before["revision"]}',
+                code='revision_conflict',requirements=['reload current context and reconsider operation'])
         data = copy.deepcopy(before)
         data['previousRevision'] = before['revision']
         data['revision'] += 1
@@ -527,7 +529,13 @@ def main():
                 operations = [op]
             emit(run_mutation(a.file,operations,a.expected_revision,a.dry_run,a.result))
     except (ContextError, KeyError, ValueError, OSError, json.JSONDecodeError) as ex:
-        emit({'ok':False,'error':str(ex)})
+        if isinstance(ex,ContextError):
+            emit({'ok':False,'code':ex.code,'requirements':ex.requirements,
+                  'authorization':ex.authorization,'error':str(ex)})
+        elif isinstance(ex,OSError):
+            emit({'ok':False,'code':'io_error','requirements':[],'authorization':'none','error':str(ex)})
+        else:
+            emit({'ok':False,'code':'invalid_input','requirements':[],'authorization':'none','error':str(ex)})
         return 1
     return 0
 

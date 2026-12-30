@@ -126,6 +126,18 @@ class OperationsTests(unittest.TestCase):
             requirements=['metadata.approval'],authorization='human_approval'))
         self.assertEqual(first,second)
 
+    def test_cli_mutation_error_exposes_structured_authorization(self):
+        input_path=self.path.parent/'input.json'
+        input_path.write_text(json.dumps({'metadata':AGENT}))
+        completed=subprocess.run([sys.executable,str(HERE/'context.py'),'transition',str(self.path),'A',
+            '--to','Answered','--input',str(input_path),'--expected-revision',str(load(self.path)['revision'])],
+            capture_output=True,text=True)
+        result=json.loads(completed.stdout)
+        self.assertNotEqual(completed.returncode,0)
+        self.assertEqual(result['code'],'authorization_required')
+        self.assertEqual(result['authorization'],'human_approval')
+        self.assertEqual(result['requirements'],['metadata.approval'])
+
     def test_get_projections_preserve_full_recovery_and_revision(self):
         before = self.path.read_bytes()
         outputs = {}
