@@ -274,8 +274,8 @@ def operation_candidates(data, entity_id=None, operation=None, destination=None)
         if kind in ('topic','question'):
             destinations = [i for i,(k,_o,*_r) in index.items() if k == 'topic' and i != ident
                             and (destination is None or i == destination)]
-            for destination in destinations:
-                add(ident, 'move', {'op':'move','id':ident,'to':destination,'metadata':probe_meta})
+            for destination_id in destinations:
+                add(ident, 'move', {'op':'move','id':ident,'to':destination_id,'metadata':probe_meta})
     return out
 
 def query_operations(data, entity_id=None, operation=None, projection='operational', destination=None):
@@ -372,7 +372,11 @@ def operation_parameters(candidate, kind, obj, index):
         field('id','string');
         allowed=sorted(TRANSITIONS[obj['state']]) if kind=='answer' else (['Approved','Rejected'] if kind=='consequence' else ['Confirmed'] if kind=='orientation' else sorted({'exploring':['awaitingApproval','closureProposed'],'awaitingApproval':['exploring','closureProposed'],'closureProposed':['exploring','closed']}.get(obj['phase'],[])))
         field('to','string',allowed=allowed)
-        if candidate.get('to')=='Absorbed': field('into','string',when='accepted answer in same question');field('text','string',when='integrated current answer')
+        if candidate.get('to')=='Absorbed':
+            parent=index[candidate['id']][2]
+            receivers=[a['id'] for a in parent['answers'] if a['id']!=candidate['id'] and a['state'] in ACCEPTED]
+            field('into','string',allowed=receivers,when='accepted answer in same question')
+            field('text','string',when='integrated current answer')
         if candidate.get('to') in ('Incongruent','Incorrect'): field('text','string',when='must begin No hay respuesta aún')
     elif action=='move':
         field('id','string');field('to','string',allowed=[candidate['to']])

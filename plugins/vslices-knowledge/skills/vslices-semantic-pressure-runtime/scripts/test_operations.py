@@ -88,6 +88,37 @@ class OperationsTests(unittest.TestCase):
         moves=query_operations(load(self.path),'T',operation='move',destination='T')
         self.assertEqual(moves['operations'],[])
 
+    def test_move_candidates_match_individual_queries_across_entities(self):
+        mutate(self.path,{'op':'add','parent':'ctx','value':{'type':'topic','id':'T2','title':'Second'},'metadata':AGENT})
+        mutate(self.path,{'op':'add','parent':'T2','value':{'type':'question','id':'Q2','text':'Another?'},'metadata':AGENT})
+        data=load(self.path)
+        global_rows=query_operations(data,operation='move')['operations']
+        global_pairs={(row['entityId'],row['arguments']['to']) for row in global_rows}
+        individual_pairs=set()
+        for ident in ('T','T2','Q','Q2'):
+            individual_pairs.update((row['entityId'],row['arguments']['to']) for row in
+                query_operations(data,ident,operation='move')['operations'])
+        self.assertEqual(global_pairs,individual_pairs)
+        filtered=query_operations(data,operation='move',destination='T2')['operations']
+        self.assertTrue(all(row['arguments']['to']=='T2' for row in filtered))
+
+    def test_absorption_contract_exposes_receiver_ids_or_empty_set(self):
+        row=next(x for x in self.operations('A') if x['operation']=='transition:Absorbed')
+        into=next(p for p in row['parameters'] if p['path']=='into')
+        self.assertEqual(into['allowedValues'],[])
+        mutate(self.path,transition('A','Answered'))
+        mutate(self.path,{'op':'add','parent':'Q','value':{'type':'answer','id':'B','text':'Alternative',
+            'author':'Limen','provenance':'test'},'metadata':AGENT})
+        row=next(x for x in self.operations('B') if x['operation']=='transition:Absorbed')
+        into=next(p for p in row['parameters'] if p['path']=='into')
+        self.assertEqual(into['allowedValues'],['A'])
+        self.assertEqual(row['arguments']['into'],'A')
+        self.assertNotIn('text',row['arguments'])
+        args={**row['arguments'],'text':'Proposal integrated into accepted answer.',
+              'metadata':APPROVED}
+        result=run_mutation(self.path,[args],load(self.path)['revision'],False)
+        self.assertTrue(result['persisted'])
+
     def test_error_classification_ignores_communicative_text(self):
         first=classify_operation_error(ContextError('requires approval',code='authorization_required',
             requirements=['metadata.approval'],authorization='human_approval'))

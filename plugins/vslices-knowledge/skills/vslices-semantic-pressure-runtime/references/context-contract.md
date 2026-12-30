@@ -36,6 +36,8 @@ python scripts/validate_context.py session.json --previous session-v0.json
 
 `get --projection full` devuelve la entidad completa sin consultar operaciones. El diagnóstico usa este contrato para recuperar evidencia sin evaluar mutaciones. `operations --projection compact` conserva disponibilidad, requisitos y `authorization`, omitiendo parámetros/argumentos detallados. Para contratos completos use `--projection operational`; `--operation` y `--to` acotan candidatos antes de evaluarlos. Los errores exponen `code`, `requirements` y `authorization` por separado del mensaje.
 
+Los contratos estructurados expresan conjuntos determinables mediante `allowedValues`, incluidos conjuntos vacíos. En `transition:Absorbed`, `into.allowedValues` son las respuestas aceptadas receptoras de la misma pregunta en la revisión consultada. La mutación vuelve a comprobar que el destino siga cumpliendo la condición y exige el texto integrado y aprobación humana; el conjunto no elige un destino ni concede autorización.
+
 ## Modificaciones tipadas y evidencia
 
 Todas las modificaciones requieren `--expected-revision N`, un JSON vía `--input ruta.json` (o `--input -` para stdin), y aceptan `--dry-run`. Devuelven revisión, IDs afectados o error. Un error deja el archivo intacto. Cada escritura válida incrementa una sola revisión y registra eventos.
