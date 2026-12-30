@@ -305,9 +305,38 @@ def query_operations(data, entity_id=None, operation=None):
             if pending:
                 requirements.append('dependencies must be approved: ' + ','.join(pending))
         state = derive(obj) if kind == 'question' else obj.get('state', obj.get('phase', obj.get('confirmed')))
+        arguments = {k:copy.deepcopy(v) for k,v in candidate.items() if k != 'metadata'}
+        missing = ['metadata.actor', 'metadata.reason']
+        if candidate['op'] == 'add':
+            typ = candidate['value']['type']
+            arguments['value'] = {'type':typ}
+            missing.extend(['value.id'] + (['value.title'] if typ == 'topic' else
+                ['value.text'] if typ == 'question' else ['value.proposal'] if typ == 'consequence' else
+                ['value.uri','value.role'] if typ == 'source' else ['value.text','value.author','value.provenance']))
+        elif candidate['op'] == 'edit':
+            arguments['changes'] = {}
+            missing.append('changes')
+        if candidate['op'] == 'transition' and candidate.get('to') == 'Absorbed':
+            if not any(a['id'] != ident and a['state'] in ACCEPTED for a in _parent['answers']):
+                arguments.pop('into', None)
+                missing.append('into')
+            missing.append('text')
+        if authorization == 'human_approval':
+            missing.append('metadata.approval')
+        params = []
+        for name, value in arguments.items():
+            if name == 'op':
+                continue
+            param = {'name':name,'type':'object' if isinstance(value,dict) else
+                     'array' if isinstance(value,list) else 'integer' if isinstance(value,int) else 'string',
+                     'required':True}
+            if name == 'to' and kind == 'answer':
+                param['allowedValues'] = sorted(TRANSITIONS[obj['state']])
+            params.append(param)
         operations.append({'entityId':ident,'entityType':kind,'entityState':state,
-            'operation':label,'status':status,'authorization':authorization,
-            'requirements':requirements})
+            'operation':label,'command':candidate['op'],'arguments':arguments,
+            'parameters':params,'missing':missing,'status':status,
+            'authorization':authorization,'requirements':requirements})
     return {'revision':data['revision'],'entityId':entity_id,'operations':operations}
 
 def run_mutation(path, operations, expected, dry_run):

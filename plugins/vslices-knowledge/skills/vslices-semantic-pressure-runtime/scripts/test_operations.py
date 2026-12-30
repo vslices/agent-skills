@@ -56,6 +56,25 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(parsed['operations'][0]['status'],'conditional')
         self.assertEqual(parsed['operations'][0]['authorization'],'human_approval')
 
+    def test_arguments_reuse_against_real_mutation_contract(self):
+        row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
+        args = dict(row['arguments'])
+        self.assertEqual(args, {'op':'transition','id':'A','to':'Answered'})
+        args['metadata'] = APPROVED
+        run_mutation(self.path,[args],load(self.path)['revision'],False)
+        self.assertEqual(load(self.path)['topics'][0]['questions'][0]['answers'][0]['state'],'Answered')
+
+    def test_pending_and_allowed_values_are_explicit(self):
+        row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
+        self.assertEqual(row['missing'],['metadata.actor','metadata.reason','metadata.approval'])
+        to = next(p for p in row['parameters'] if p['name']=='to')
+        self.assertEqual(to['allowedValues'],['Absorbed','Answered','Partial','Rejected'])
+
+    def test_approval_is_not_an_argument_value(self):
+        row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
+        self.assertNotIn('metadata',row['arguments'])
+        self.assertEqual(row['authorization'],'human_approval')
+
     def test_query_and_execution_share_transition_rules(self):
         row = next(x for x in self.operations('A') if x['operation']=='transition:Answered')
         self.assertEqual(row['status'],'conditional')
