@@ -200,6 +200,116 @@ def apply_one(data, operation):
         return [ident]
     raise ContextError(f'unknown operation: {action}')
 
+def operation_candidates(data, entity_id=None):
+    """Build read-only probes; apply_one remains the source of execution rules."""
+    index = visit(data)
+    if entity_id:
+        if entity_id not in index:
+            raise ContextError(f'unknown id: {entity_id}')
+        entities = [entity_id]
+    else:
+        entities = [ident for ident, (kind, *_rest) in index.items() if kind != 'event']
+    base = {'actor': 'operations-query', 'reason': 'read-only availability probe'}
+    # Never manufacture approval in a query. A failed probe reports it as a
+    # requirement while the mutation path still checks the real supplied data.
+    probe_meta = base
+    out = []
+    def add(ident, label, op):
+        out.append((ident, label, op))
+    for ident in entities:
+        kind, obj, parent, _topic = index[ident]
+        if kind == 'context':
+            for typ in ('topic', 'consequence', 'source'):
+                value = {'type': typ, 'id': '__availability_probe__'}
+                value.update({'title':'Probe'} if typ == 'topic' else
+                             {'proposal':'Probe'} if typ == 'consequence' else
+                             {'uri':'probe:', 'role':'probe'})
+                add(ident, f'add:{typ}', {'op':'add','parent':ident,'value':value,'metadata':base})
+        if kind == 'topic':
+            for typ in ('topic', 'question'):
+                value = {'type':typ,'id':'__availability_probe__',
+                         'title':'Probe'} if typ == 'topic' else {
+                         'type':'question','id':'__availability_probe__','text':'Probe'}
+                add(ident, f'add:{typ}', {'op':'add','parent':ident,'value':value,'metadata':base})
+        if kind == 'question':
+            add(ident, 'add:answer', {'op':'add','parent':ident,'value':{
+                'type':'answer','id':'__availability_probe__','text':'Probe',
+                'author':'availability-query','provenance':'availability-probe'},'metadata':base})
+        edit_fields = {'orientation': {'text': obj.get('text')}, 'topic': {'title':'Probe'},
+            'question': {'text':'Probe'}, 'summary': {'text':obj.get('text','')},
+            'answer': {'text':obj.get('text','')}, 'consequence': {'proposal':'Probe'},
+            'source': {'uri':obj.get('uri'), 'role':obj.get('role')}}
+        if kind in edit_fields:
+            meta = probe_meta if (kind == 'summary' or kind == 'answer' and obj['state'] in ACCEPTED) else base
+            add(ident, 'edit', {'op':'edit','id':ident,'changes':edit_fields[kind],
+                                'metadata':meta,'approvedConsequenceIds':[]})
+        if kind == 'answer':
+            for target in sorted(TRANSITIONS[obj['state']]):
+                op = {'op':'transition','id':ident,'to':target,'metadata':probe_meta}
+                if target == 'Absorbed':
+                    receiving = next((a for a in parent['answers'] if a['id'] != ident and a['state'] in ACCEPTED), None)
+                    if receiving:
+                        op.update({'into':receiving['id'],'text':receiving['text'] + ' (probe)'})
+                    else:
+                        op.update({'into':'__missing_accepted_answer__','text':'Probe integrated text'})
+                if target in ('Incongruent','Incorrect'):
+                    op['text'] = 'No hay respuesta aún. Probe.'
+                add(ident, f'transition:{target}', op)
+        elif kind == 'consequence':
+            for target in (('Approved','Rejected') if obj['state'] == 'Pending' else ()):
+                add(ident, f'transition:{target}', {'op':'transition','id':ident,'to':target,'metadata':probe_meta})
+        elif kind == 'orientation' and not obj['confirmed']:
+            add(ident, 'transition:Confirmed', {'op':'transition','id':ident,'to':'Confirmed','metadata':probe_meta})
+        elif kind == 'activity':
+            allowed = {'exploring':('awaitingApproval','closureProposed'),
+                       'awaitingApproval':('exploring','closureProposed'),
+                       'closureProposed':('exploring','closed')}
+            for target in allowed.get(obj['phase'], ()):
+                add(ident, f'transition:{target}', {'op':'transition','id':ident,'to':target,'metadata':probe_meta})
+        if kind in ('topic','question'):
+            destinations = [i for i,(k,_o,*_r) in index.items() if k == 'topic' and i != ident]
+            for destination in destinations:
+                add(ident, 'move', {'op':'move','id':ident,'to':destination,'metadata':probe_meta})
+    return out
+
+def query_operations(data, entity_id=None, operation=None):
+    index = visit(data)
+    operations = []
+    for ident, label, candidate in operation_candidates(data, entity_id):
+        if operation and label != operation:
+            continue
+        try:
+            apply_one(copy.deepcopy(data), candidate)
+            status, requirements, authorization = 'available', [], 'none'
+        except ContextError as exc:
+            message = str(exc)
+            if 'requires approval' in message or 'requires approval {' in message:
+                status, requirements, authorization = 'conditional', [message], 'human_approval'
+            elif message == 'unknown id: __missing_accepted_answer__':
+                status, requirements, authorization = 'conditional', [
+                    'requires an accepted answer in the same question and integrated current answer text'], 'none'
+            elif any(token in message for token in ('requires accepted answer', 'dependencies must be approved',
+                    'cannot create a second accepted answer', 'requires sufficient Answered response',
+                    'absorption requires', 'requires integrated current answer text')):
+                status, requirements, authorization = 'conditional', [message], 'none'
+            else:
+                status, requirements, authorization = 'unavailable', [message], 'none'
+        kind, obj, _parent, _topic = index[ident]
+        if label == 'transition:Absorbed' and isinstance(_parent, dict):
+            if not any(a['id'] != ident and a['state'] in ACCEPTED for a in _parent['answers']):
+                requirements.append('requires an accepted answer in the same question')
+            requirements.append('integrated current answer text must be supplied at execution')
+        if label == 'transition:Approved' and kind == 'consequence':
+            pending = [dep for dep in obj.get('dependsOn', [])
+                       if index[dep][1]['state'] != 'Approved']
+            if pending:
+                requirements.append('dependencies must be approved: ' + ','.join(pending))
+        state = derive(obj) if kind == 'question' else obj.get('state', obj.get('phase', obj.get('confirmed')))
+        operations.append({'entityId':ident,'entityType':kind,'entityState':state,
+            'operation':label,'status':status,'authorization':authorization,
+            'requirements':requirements})
+    return {'revision':data['revision'],'entityId':entity_id,'operations':operations}
+
 def run_mutation(path, operations, expected, dry_run):
     with lock(path):
         before = load(path)
@@ -223,12 +333,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     init = sub.add_parser('init'); init.add_argument('file'); init.add_argument('--orientation', required=True)
-    for cmd in ('get', 'list', 'search', 'tree', 'references', 'backlinks', 'history',
+    for cmd in ('get', 'list', 'search', 'tree', 'references', 'backlinks', 'history', 'operations',
                 'add', 'edit', 'transition', 'move', 'apply'):
         s = sub.add_parser(cmd)
         s.add_argument('file')
         if cmd in ('get', 'references', 'backlinks', 'history', 'edit', 'transition', 'move'):
             s.add_argument('id')
+        if cmd == 'operations':
+            s.add_argument('id', nargs='?'); s.add_argument('--operation')
         if cmd in ('get',): s.add_argument('--expand', action='store_true')
         if cmd in ('list',):
             s.add_argument('--type'); s.add_argument('--state'); s.add_argument('--topic')
@@ -296,6 +408,8 @@ def main():
             emit({'id':a.id,'history':obj.get('history', []),
                   'events':[projection('event',ev,True) for ev in data['events']
                             if a.id in ev['targetIds']]})
+        elif a.command == 'operations':
+            emit(query_operations(data, a.id, a.operation))
         else:
             if a.command == 'apply':
                 payload = read_input(a.input)

@@ -30,7 +30,7 @@ Aplica estas reglas sin narrar innecesariamente el procedimiento; comunica pregu
 
 ## Contexto y herramientas
 
-Usa consultas granulares antes de cargar el JSON completo. Lee el [contrato de contexto](references/context-contract.md) cuando necesites argumentos o ejemplos:
+Usa consultas granulares antes de cargar el JSON completo. Para ver operaciones, requisitos y estado sin mutar ni incrementar la revisión, ejecuta `python scripts/context.py operations <archivo> [id] [--operation <nombre>]`; por ejemplo, `python scripts/context.py operations contexto.json Q1 --operation transition:Answered`. La respuesta compacta incluye la revisión, la entidad y cada operación como `available`, `conditional` o `unavailable`, con requisitos y autorización separados. `conditional` no es una aprobación: satisface la autorización humana por los canales establecidos y ejecuta la mutación con `--expected-revision` vigente. Lee el [contrato de contexto](references/context-contract.md) cuando necesites argumentos o ejemplos:
 
 - Consultar: `python scripts/context.py get/list/search/tree/references/backlinks/history ...`. Las proyecciones por ID son pequeñas; el script lee el JSON internamente.
 - Modificar: `add/edit/transition/move/apply`, con JSON de entrada, `--expected-revision`, `--dry-run` y metadatos de actor y razón; aporta aprobación cuando corresponda. El código verifica la estructura de la evidencia, no su autenticidad. Nunca fabriques `approval`.
